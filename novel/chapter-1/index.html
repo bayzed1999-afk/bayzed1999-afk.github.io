@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zombie Earth Fantasy — Chapter 1 | The Morning the World Went Quiet</title>
+<meta name="description" content="Zombie Earth Fantasy Chapter 1 comic — English, বাংলা, हिंदी">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+Bengali:wght@400;700;900&family=Noto+Sans+Devanagari:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07090f;color:#fff;font-family:Inter,'Noto Sans Bengali','Noto Sans Devanagari',sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.94);backdrop-filter:blur(8px);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293b}
+.logo{font-weight:900;letter-spacing:.04em;font-size:14px}.logo span{color:#38bdf8}
+.lang button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#fff;font-weight:800;cursor:pointer}
+.lang button.on{background:#0284c7;border-color:#38bdf8}
+.hero{max-width:760px;margin:0 auto;padding:42px 20px 10px;text-align:center}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:8px 0}.hero p{color:#94a3b8}
+.strip{max-width:760px;margin:0 auto;padding:10px 0 60px}
+.panel{position:relative;margin:0 10px 64px;border:4px solid #000;border-radius:6px;overflow:hidden;background:#111;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.panel.tall{aspect-ratio:9/14}.panel.mid{aspect-ratio:9/11}.panel.short{aspect-ratio:9/8}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bubble{position:absolute;max-width:72%;background:#fff;color:#111;border:3px solid #000;border-radius:50%;padding:18px 22px;font-weight:900;text-align:center;line-height:1.25;font-size:clamp(16px,4.4vw,24px);box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.bubble:after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-right:3px solid #000;border-bottom:3px solid #000;transform:rotate(45deg)}
+.bubble.tl{top:5%;left:5%}.bubble.tl:after{bottom:-14px;left:35%}
+.bubble.tr{top:5%;right:5%}.bubble.tr:after{bottom:-14px;right:35%}
+.bubble.bl{bottom:7%;left:5%}.bubble.bl:after{top:-14px;left:35%;transform:rotate(225deg)}
+.bubble.br{bottom:7%;right:5%}.bubble.br:after{top:-14px;right:35%;transform:rotate(225deg)}
+.bubble.shout{border-radius:18px;transform:rotate(-2deg);background:#fef08a}
+.narr{position:absolute;max-width:82%;background:#fff;color:#111;border:3px double #000;padding:14px 18px;font-weight:800;line-height:1.45;font-size:clamp(15px,4vw,21px)}
+.narr.tl{top:5%;left:5%}.narr.tr{top:5%;right:5%}.narr.bl{bottom:6%;left:5%}.narr.br{bottom:6%;right:5%}
+.sfx{position:absolute;font-weight:900;font-style:italic;font-size:clamp(34px,10vw,72px);color:#fff;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #0284c7;transform:rotate(-6deg)}
+.sfx.tl{top:6%;left:6%}.sfx.br{bottom:8%;right:6%}.sfx.tr{top:6%;right:6%}
+.ad{margin:0 10px 64px;border:2px dashed #334155;border-radius:12px;padding:34px 16px;text-align:center;color:#64748b;background:#0b1120}
+.vote{margin:0 10px;background:#0f172a;border:1px solid #1e3a5f;border-radius:16px;padding:24px;text-align:center}
+.vote button{display:block;width:100%;min-height:52px;margin:10px 0;border-radius:12px;border:1px solid #0369a1;background:#082f49;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+footer{text-align:center;color:#64748b;padding:30px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><script src="../assets/comic-images.js"></script>
+<header><div class="logo">ZOMBIE <span>EARTH</span> FANTASY</div>
+<nav class="lang" aria-label="Language">
+<button data-lang="en" class="on">English</button><button data-lang="bn">বাংলা</button><button data-lang="hi">हिंदी</button>
+</nav></header>
+<section class="hero"><p data-t="ch">Chapter 1</p><h1 data-t="title">The Morning the World Went Quiet</h1><p>28 panels • Scroll ↓</p></section>
+<main class="strip" id="strip"></main>
+<footer>BAYZID MRIDHA — Site Engineer • Storyteller • Writer</footer>
+<script>
+// img, height class, object-position, scale, filter, type, pos, EN, BN, HI
+const P=[
+["1-breakfast.jpg","tall","50% 35%",1,"","narr","tl","The last normal morning of Alex's life began with soy milk and fried dough sticks.","অ্যালেক্সের জীবনের শেষ স্বাভাবিক সকাল শুরু হয়েছিল সয়ামিল্ক আর ভাজা খাবারের গন্ধে।","एलेक्स की ज़िंदगी की आखिरी सामान्य सुबह सोया दूध और तले खाने की खुशबू से शुरू हुई।"],
+["1-breakfast.jpg","mid","30% 25%",1.6,"","bubble","tr","You were playing games again!","তুমি আবার গেম খেলছিলে!","तुम फिर गेम खेल रहे थे!"],
+["1-breakfast.jpg","short","65% 40%",1.9,"","bubble","tl","I was studying...","আমি পড়ছিলাম...","मैं पढ़ रहा था..."],
+["1-breakfast.jpg","short","50% 70%",2.2,"brightness(.85)","sfx","tl","TAP. TAP. TAP.","টক। টক। টক।","टक। टक। टक।"],
+["6-sister.jpg","mid","50% 30%",1.3,"","narr","bl","Three short taps. One long. Yu's secret code: I am here. Come and talk to me.","তিনটা ছোট টোকা। একটা লম্বা। ইউ-এর গোপন কোড: আমি আছি। এসে কথা বলো।","तीन छोटे टैप। एक लंबा। यू का गुप्त कोड: मैं यहाँ हूँ। आकर बात करो।"],
+["6-sister.jpg","mid","50% 20%",1.7,"","bubble","tr","You owe me bubble tea!","তুমি আমাকে বাবল টি খাওয়াবে!","तुम्हें मुझे बबल टी पिलानी है!"],
+["1-breakfast.jpg","mid","50% 50%",1.2,"saturate(1.2)","narr","br","Warm. Noisy. Completely ordinary. He would remember it forever — because it was not special.","উষ্ণ। কোলাহলময়। একদম সাধারণ। সে এটা চিরদিন মনে রাখবে — কারণ এটা বিশেষ ছিল না।","गर्म। शोर भरा। बिल्कुल सामान्य। वह इसे हमेशा याद रखेगा — क्योंकि यह खास नहीं था।"],
+["8-city.jpg","tall","50% 40%",1,"grayscale(.4) brightness(.8)","narr","tl","The first sign was the silence. The song stopped. The scooters stopped.","প্রথম লক্ষণ ছিল নীরবতা। গান থামল। স্কুটার থামল।","पहला संकेत सन्नाटा था। गाना रुका। स्कूटर रुके।"],
+["2-news.jpg","tall","50% 30%",1.2,"hue-rotate(15deg) saturate(1.4)","narr","bl","Then the sky changed — blue and violet light, deep as ocean water.","তারপর আকাশ বদলে গেল — নীল আর বেগুনি আলো, সমুদ্রের মতো গভীর।","फिर आसमान बदल गया — नीली और बैंगनी रोशनी, समुद्र जैसी गहरी।"],
+["6-sister.jpg","short","50% 15%",2,"brightness(.9)","bubble","tl","What is that?","ওটা কী?","वह क्या है?"],
+["3-family.jpg","mid","40% 35%",1.4,"","narr","tr","His father stood so fast his chair fell. His mother grabbed Alex's sleeve.","বাবা এত দ্রুত উঠলেন যে চেয়ার পড়ে গেল। মা অ্যালেক্সের হাতা ধরলেন।","पिता इतनी तेज़ी से उठे कि कुर्सी गिर गई। माँ ने एलेक्स की आस्तीन पकड़ी।"],
+["8-city.jpg","mid","50% 65%",1.6,"contrast(1.15)","narr","tl","Then the coughing started — dozens of people, clawing at their skin.","তারপর কাশি শুরু হলো — ডজন ডজন মানুষ, নিজের চামড়া আঁচড়াচ্ছে।","फिर खांसी शुरू हुई — दर्जनों लोग, अपनी त्वचा नोच रहे थे।"],
+["3-family.jpg","mid","60% 30%",1.8,"","bubble","tl","Stay back. Stay—","পিছনে থাকো। থাকো—","पीछे रहो। रहो—"],
+["3-family.jpg","short","35% 45%",2,"contrast(1.2)","bubble","tr","Call an ambulance! Alex, call!","অ্যাম্বুলেন্স ডাকো! অ্যালেক্স, ডাকো!","एम्बुलेंस बुलाओ! एलेक्स, बुलाओ!"],
+["1-breakfast.jpg","short","70% 75%",2.4,"brightness(.6)","narr","tl","No signal. No network. Only his frightened face on a dead screen.","সিগন্যাল নেই। নেটওয়ার্ক নেই। মৃত স্ক্রিনে শুধু তার ভীত মুখ।","सिग्नल नहीं। नेटवर्क नहीं। मृत स्क्रीन पर सिर्फ़ उसका डरा चेहरा।"],
+["3-family.jpg","mid","50% 55%",1.5,"brightness(.85)","narr","br","His father began coughing too — worse, until he could barely stand.","বাবাও কাশতে শুরু করলেন — আরও খারাপ, দাঁড়াতেই পারছিলেন না।","पिता भी खांसने लगे — और बदतर, खड़े भी नहीं हो पा रहे थे।"],
+["4-runs.jpg","mid","40% 30%",1.6,"","bubble","tl","Don't touch them!","ওদের ছুঁয়ো না!","उन्हें मत छुओ!"],
+["2-news.jpg","mid","50% 45%",1.5,"contrast(1.25)","narr","tl","UNKNOWN VIRUS. COSMIC EVENT. STAY INDOORS.","অজানা ভাইরাস। মহাজাগতিক ঘটনা। ঘরে থাকুন।","अज्ञात वायरस। ब्रह्मांडीय घटना। घर के अंदर रहें।"],
+["3-family.jpg","tall","50% 35%",1.3,"brightness(.7) saturate(.7)","narr","bl","In the kitchen, his mother stopped coughing. That was worse.","রান্নাঘরে মায়ের কাশি থামল। সেটাই ছিল আরও ভয়ংকর।","रसोई में माँ की खांसी रुकी। वही सबसे डरावना था।"],
+["6-sister.jpg","short","50% 18%",2.1,"brightness(.8)","bubble","br","Mum...?","মা...?","माँ...?"],
+["3-family.jpg","mid","55% 40%",1.9,"contrast(1.3) brightness(.9)","sfx","tr","SCREEECH!","চিৎকার!","चीख़!"],
+["4-runs.jpg","tall","50% 40%",1.1,"","bubble","tl","RUN! Run, run, run!","দৌড়াও! দৌড়াও, দৌড়াও!","भागो! भागो, भागो!"],
+["7-chase.jpg","tall","50% 45%",1,"","narr","tl","Outside, Chengdu was a nightmare in daylight. Cars burned. The weak rose — faster than in life.","বাইরে চেংদু ছিল দিনের আলোয় দুঃস্বপ্ন। গাড়ি জ্বলছিল। দুর্বলরা উঠল — জীবনের চেয়েও দ্রুত।","बाहर चेंगदू दिन की रोशनी में दुःस्वप्न था। गाड़ियाँ जल रही थीं। कमज़ोर उठे — ज़िंदगी से भी तेज़।"],
+["7-chase.jpg","mid","45% 35%",1.7,"","bubble","tr","Don't let go!","ছেড়ো না!","छोड़ना मत!"],
+["8-city.jpg","mid","50% 80%",1.8,"brightness(.65)","narr","tl","But the alley ended at a locked gate. Behind them — mother. Father. White eyes.","কিন্তু গলি শেষ হলো বন্ধ গেটে। পিছনে — মা। বাবা। সাদা চোখ।","लेकिन गली बंद गेट पर खत्म हुई। पीछे — माँ। पिता। सफ़ेद आँखें।"],
+["5-power.jpg","tall","50% 40%",1.1,"saturate(1.5)","narr","bl","Something inside Alex broke open. Blue fire rushed through his veins!","অ্যালেক্সের ভিতরে কিছু ভেঙে খুলল। নীল আগুন শিরায় ছুটল!","एलेक्स के अंदर कुछ टूटकर खुला। नीली आग नसों में दौड़ी!"],
+["5-power.jpg","short","55% 30%",2,"saturate(1.4)","bubble","tl","What is this?!","এটা কী?!","यह क्या है?!"],
+["6-sister.jpg","tall","50% 35%",1.2,"brightness(.75) hue-rotate(10deg)","narr","tl","Tap. Tap. Tap. One long. Then Yu's voice whispered — “Alex...”","টক। টক। টক। একটা লম্বা। তারপর ইউ-এর কণ্ঠ ফিসফিস করল — “অ্যালেক্স...”","टक। टक। टक। एक लंबा। फिर यू की आवाज़ फुसफुसाई — “एलेक्स...”"]
+];
+const T={en:{ch:"Chapter 1",title:"The Morning the World Went Quiet",ad:"Advertisement",vote:"Did Yu really remember him?",a:"A — Yes, she is still inside, fighting to come back.",b:"B — No, something else is using her voice to trap him.",next:"Next Chapter →"},
+bn:{ch:"অধ্যায় ১",title:"যে সকালে পৃথিবী নীরব হয়ে গেল",ad:"বিজ্ঞাপন",vote:"ইউ কি সত্যিই তাকে মনে রেখেছে?",a:"A — হ্যাঁ, সে এখনও ভিতরে আছে, ফিরে আসার লড়াই করছে।",b:"B — না, অন্য কিছু তার কণ্ঠ ব্যবহার করে ফাঁদ পাতছে।",next:"পরের অধ্যায় →"},
+hi:{ch:"अध्याय 1",title:"जिस सुबह दुनिया खामोश हो गई",ad:"विज्ञापन",vote:"क्या यू को सच में वह याद है?",a:"A — हाँ, वह अभी भी अंदर है, लौटने की लड़ाई लड़ रही है।",b:"B — नहीं, कोई और उसकी आवाज़ से जाल बिछा रहा है।",next:"अगला अध्याय →"}};
+let lang="en";
+function render(){
+ const s=document.getElementById("strip");s.innerHTML="";
+ P.forEach((p,i)=>{
+  if(i===9||i===19){const ad=document.createElement("div");ad.className="ad";ad.textContent=T[lang].ad;s.appendChild(ad);}
+  const d=document.createElement("section");d.className="panel "+p[1];
+  const txt=lang==="en"?p[7]:lang==="bn"?p[8]:p[9];
+  d.innerHTML=`<img loading="lazy" alt="Panel ${i+1}" src="${window.COMIC_IMGS[p[0]]}" style="object-position:${p[2]};transform:scale(${p[3]});filter:${p[4]||"none"}"><div class="${p[5]} ${p[6]}">${txt}</div>`;
+  s.appendChild(d);
+ });
+ const v=document.createElement("section");v.className="vote";
+ v.innerHTML=`<h2>${T[lang].vote}</h2><button>${T[lang].a}</button><button>${T[lang].b}</button><button>${T[lang].next}</button>`;
+ s.appendChild(v);
+ document.querySelector('[data-t="ch"]').textContent=T[lang].ch;
+ document.querySelector('[data-t="title"]').textContent=T[lang].title;
+ document.documentElement.lang=lang;
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x===b));render();});
+render();
+</script><p style="text-align:center;padding:30px"><a href="../../" style="color:#ffb27a;font-weight:800">← Back to Bayzid Mridha home</a></p></body></html>

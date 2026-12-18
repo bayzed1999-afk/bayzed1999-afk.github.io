@@ -1,1 +1,3 @@
-# bayzed1999-afk.github.io
+# Bayzid Mridha
+
+Stories, Novel & Videos — Zombie Earth Fantasy comic Chapter 1.
