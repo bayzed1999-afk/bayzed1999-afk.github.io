@@ -1,3 +1,3 @@
 # Bayzid Mridha
 
-Stories, Novel & Videos — Zombie Earth Fantasy comic Chapter 1.
+Stories, Comics & Videos — Zombie Earth Fantasy comic Chapter 1.
