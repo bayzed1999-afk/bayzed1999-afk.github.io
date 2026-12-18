@@ -53,10 +53,10 @@ document.body.appendChild(b);}
 label();});})();</script>
 <header><a href="../../../../">BAYZID MRIDHA</a> · <a href="../" id="back">← Episodes</a></header><main>
 <div class="langs"><button data-lang="en">English</button><button data-lang="bn">বাংলা</button><button data-lang="hi">हिंदी</button></div>
-<article class="read"><img class="hero" id="hero" alt=""><p class="tag" id="cat"></p><h1 id="title"></h1><p id="hook"></p><p id="note"></p></article></main>
-<script src="../../../data20.js"></script><script src="../../../thumbs.js"></script><script>
+<article class="read"><img class="hero" id="hero" alt=""><p class="tag" id="cat"></p><h1 id="title"></h1><p id="hook"></p><div id="body"></div><p id="note" style="font-weight:800"></p></article></main>
+<script src="../../../data20.js"></script><script src="../../../thumbs.js"></script><script src="../../../ep1.js"></script><script>
 var s=STORIES20.find(x=>x.slug==='fire-darano');
 var UI={en:'Episode 1 starts here — full chapter publishing in the daily 2-chapter schedule. Next chapter continues exactly where this ends.',bn:'পর্ব ১ এখান থেকে শুরু — প্রতিদিন ২ অধ্যায়ের সূচিতে পুরো অধ্যায় প্রকাশিত হচ্ছে। পরের অধ্যায় ঠিক যেখানে শেষ, সেখান থেকে শুরু।',hi:'एपिसोड 1 यहीं से शुरू — रोज़ 2 अध्याय के शेड्यूल में पूरा अध्याय प्रकाशित हो रहा है। अगला अध्याय वहीं से शुरू होगा जहाँ यह खत्म होता है।'};
-function render(l){localStorage.lang=l;document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));hero.src=THUMBS[s.slug];cat.textContent=s.category[l];title.textContent=s.title[l]+' — '+(l=='bn'?'পর্ব ১':l=='hi'?'एपिसोड 1':'Episode 1');hook.textContent=s.hook[l];note.textContent=UI[l];back.href='../?lang='+l}
+function render(l){localStorage.lang=l;document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));hero.src=THUMBS[s.slug];cat.textContent=s.category[l];title.textContent=s.title[l]+' — '+(l=='bn'?'পর্ব ১':l=='hi'?'एपिसोड 1':'Episode 1');hook.textContent=s.hook[l];body.innerHTML=EP1[s.slug][l].map(x=>'<p>'+x+'</p>').join('');note.textContent=(l=='bn'?'— পর্ব ১ শেষ। পরের পর্ব ঠিক এখান থেকে শুরু হবে।':l=='hi'?'— एपिसोड 1 समाप्त। अगला एपिसोड यहीं से शुरू होगा।':'— End of Episode 1. Next episode starts exactly here.');back.href='../?lang='+l}
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
 render(new URLSearchParams(location.search).get('lang')||localStorage.lang||'bn');</script></body></html>
