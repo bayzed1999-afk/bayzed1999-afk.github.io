@@ -77,6 +77,30 @@ body.dark .sfx{color:#fff!important}
 .series-intro small{color:#7dd3fc!important}.series-intro b{color:#fbbf24!important}
 body.dark [style*="color:#c2410c"]{color:#ffb27a!important}
 body:not(.dark) [style*="color:#ffb27a"]{color:#9a3408!important}
+</style><style id="fit-display-fix">
+/* Fit-to-display: no horizontal overflow on phones, Support Creator stays on screen */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,svg,canvas,table{max-width:100%}
+pre{white-space:pre-wrap;word-break:break-word}
+.grid,.series-grid,.split,.chars{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))!important}
+header,nav{max-width:100%}
+nav{flex-wrap:wrap}
+@media(max-width:760px){
+ nav{gap:6px!important;padding:10px 12px!important}
+ nav .logo{order:1;flex:1 1 auto;min-width:0;font-size:14px!important;letter-spacing:.04em!important;white-space:nowrap;overflow:hidden}
+ nav .menu-btn{order:2;flex:0 0 auto;padding:4px 8px!important}
+ nav .cta{order:3;flex:0 0 auto;white-space:nowrap;padding:9px 12px!important;font-size:12.5px!important;margin-left:auto}
+ nav select{order:4;flex:0 1 150px;max-width:150px;min-height:40px!important;padding:6px 8px!important;font-size:13px}
+ section{padding-left:16px!important;padding-right:16px!important}
+ h1,h2{overflow-wrap:break-word}
+ .toolbar{max-width:100%}
+ .toolbar input{flex:1 1 140px;min-width:0}
+}
+@media(max-width:380px){
+ nav .logo{font-size:12.5px!important}
+ nav .cta{padding:8px 10px!important;font-size:12px!important}
+}
 </style></head><body><script id="theme-fix-js">(function(){try{if(localStorage.theme==='dark')document.body.classList.add('dark')}catch(e){}
 function label(){var b=document.getElementById('themeToggle');if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\uFE0F':'\uD83C\uDF19'}
 document.addEventListener('DOMContentLoaded',function(){
