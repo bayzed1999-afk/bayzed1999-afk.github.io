@@ -41,7 +41,65 @@ footer{background:#0b2028;color:#cfe3e8;text-align:center;padding:36px 20px}
 .coming{background:#fff;border-radius:22px;padding:44px 24px;text-align:center;box-shadow:0 10px 30px #1232}
 .menu-btn{display:none;background:#fff;border:0;font-size:26px;cursor:pointer;padding:6px 10px}.mobile-menu{display:none;flex-direction:column;gap:4px;padding:10px 20px 16px;background:#fff}.mobile-menu.open{display:flex}.mobile-menu a{padding:12px 8px;font-weight:700;border-top:1px solid #e3ecee}.yt-load{position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#000}.yt-load img{width:100%;height:100%;object-fit:cover;opacity:.9}.yt-load span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:54px;text-shadow:0 2px 12px #000}.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}.hero-cta a{padding:13px 22px;border-radius:26px;font-weight:800;background:#c2410c;color:#fff}.hero-cta a.alt{background:#102a33}
 @media(max-width:760px){.menu-btn{display:block}}
-.series-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}.series-card{display:block;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #1232;transition:transform .25s}.series-card:hover{transform:translateY(-4px)}.series-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#102a33}.series-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.series-card:hover .series-thumb img,.series-card.show .series-thumb img{transform:scale(1.06)}.series-intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;color:#fff;background:linear-gradient(transparent 15%,rgba(5,20,28,.92));opacity:0;transform:translateY(12px);transition:.3s;font-size:14.5px;line-height:1.45}.series-intro small{font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7dd3fc}.series-intro b{color:#fbbf24}.series-card:hover .series-intro,.series-card:focus-visible .series-intro,.series-card.show .series-intro{opacity:1;transform:none}.series-name{display:block;padding:16px 18px 2px;font-size:21px;font-weight:900;line-height:1.2;color:#102a33}.series-genre{display:block;padding:2px 18px 16px;color:#5b747e;font-size:13px;font-weight:700}.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px;background:#e8f3f5}.toolbar input,.toolbar select,.toolbar button{padding:11px 14px;border-radius:22px;border:1px solid #b9cdd2;font-weight:700}body.dark{background:#0b2028;color:#e6f2f5}body.dark section,body.dark .card,body.dark .about,body.dark .coming{background:#12303c;color:#e6f2f5}body.dark .lead,body.dark .series-genre{color:#bcd}body.dark .series-name{color:#fff}body.dark header,body.dark .mobile-menu{background:#0f2b36}</style></head><body>
+.series-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}.series-card{display:block;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #1232;transition:transform .25s}.series-card:hover{transform:translateY(-4px)}.series-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#102a33}.series-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.series-card:hover .series-thumb img,.series-card.show .series-thumb img{transform:scale(1.06)}.series-intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;color:#fff;background:linear-gradient(transparent 15%,rgba(5,20,28,.92));opacity:0;transform:translateY(12px);transition:.3s;font-size:14.5px;line-height:1.45}.series-intro small{font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7dd3fc}.series-intro b{color:#fbbf24}.series-card:hover .series-intro,.series-card:focus-visible .series-intro,.series-card.show .series-intro{opacity:1;transform:none}.series-name{display:block;padding:16px 18px 2px;font-size:21px;font-weight:900;line-height:1.2;color:#102a33}.series-genre{display:block;padding:2px 18px 16px;color:#5b747e;font-size:13px;font-weight:700}.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px;background:#e8f3f5}.toolbar input,.toolbar select,.toolbar button{padding:11px 14px;border-radius:22px;border:1px solid #b9cdd2;font-weight:700}body.dark{background:#0b2028;color:#e6f2f5}body.dark section,body.dark .card,body.dark .about,body.dark .coming{background:#12303c;color:#e6f2f5}body.dark .lead,body.dark .series-genre{color:#bcd}body.dark .series-name{color:#fff}body.dark header,body.dark .mobile-menu{background:#0f2b36}</style><style id="theme-fix">
+/* Theme contrast fix: readable text in light and dark mode on every page */
+:root{color-scheme:light}body.dark{color-scheme:dark}
+#themeToggle{position:fixed;right:16px;bottom:16px;z-index:999;width:52px;height:52px;border-radius:50%;border:2px solid #0e7380;background:#fff;color:#102a33;font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+body.dark #themeToggle{background:#12303c;color:#fff;border-color:#7dd3fc}
+/* Light mode on pages designed dark (comic readers): dark text on light ground */
+body:not(.dark){background-color:#f4f8f9;color:#102a33}
+body:not(.dark) header{background-color:rgba(255,255,255,.96);color:#102a33}
+body:not(.dark) .card,body:not(.dark) .read,body:not(.dark) .ep{background-color:#fff;color:#102a33}
+body:not(.dark) .scene,body:not(.dark) .hero p,body:not(.dark) .ad{color:#47636e}
+body:not(.dark) a{color:#0b5f6b}
+body:not(.dark) header a,body:not(.dark) nav a,body:not(.dark) .card a,body:not(.dark) .ep,body:not(.dark) .series-card{color:#102a33}
+body:not(.dark) .lang button{background:#fff;color:#102a33;border-color:#b9cdd2}
+body:not(.dark) .lang button.on{background:#0284c7;color:#fff}
+body:not(.dark) .btn,body:not(.dark) .cta,body:not(.dark) .watch a,body:not(.dark) .subcats a,body:not(.dark) .hero-cta a,body:not(.dark) .langs button{color:#fff}
+/* Dark mode: light text on dark ground everywhere */
+body.dark{background-color:#0b2028!important;color:#eaf4f7!important}
+body.dark header,body.dark nav,body.dark .mobile-menu,body.dark .toolbar{background-color:#0f2b36!important;color:#eaf4f7!important}
+body.dark main,body.dark section,body.dark article{color:#eaf4f7}
+body.dark #novel,body.dark #video{background-color:#0f2b36!important}
+body.dark .card,body.dark .chapter,body.dark .coming,body.dark .about,body.dark .read,body.dark .ep,body.dark .series-card,body.dark .chars figure,body.dark .panel.light,body.dark .ad{background-color:#12303c!important;color:#eaf4f7!important}
+body.dark h1,body.dark h2,body.dark h3,body.dark h4,body.dark h5,body.dark h6,body.dark summary,body.dark figcaption,body.dark label,body.dark td,body.dark th,body.dark .series-name{color:#ffffff!important}
+body.dark p,body.dark li,body.dark .lead,body.dark .card p,body.dark .hero p,body.dark .series-genre,body.dark .scene,body.dark .ad{color:#cfe3e8!important}
+body.dark a{color:#7dd3fc}
+body.dark header a,body.dark nav a,body.dark .mobile-menu a,body.dark .card,body.dark a.card,body.dark a.ep,body.dark a.series-card,body.dark .logo{color:#eaf4f7!important}
+body.dark .tag{color:#ffb27a!important}
+body.dark .pill,body.dark .menu-btn,body.dark .tabs button,body.dark .socials a{background-color:#12303c!important;color:#eaf4f7!important}
+body.dark button{background-color:#12303c;color:#eaf4f7;border:1px solid #3a5a66}
+body.dark .tabs button.active,body.dark .langs button.active{background-color:#c2410c!important;color:#fff!important}
+body.dark .lang button.on{background-color:#0284c7!important;color:#fff!important}
+body.dark .btn,body.dark .cta,body.dark .watch a,body.dark .subcats a,body.dark .hero-cta a,body.dark .langs button{background-color:#0e7380;color:#fff!important}
+body.dark .hero-cta a:first-child,body.dark .cta{background-color:#c2410c;color:#fff!important}
+body.dark .yt-load{background-color:#000!important;border:0}
+body.dark input,body.dark select,body.dark textarea{background-color:#0b2028!important;color:#ffffff!important;border-color:#3a5a66!important}
+body.dark footer{background-color:#07161c!important;color:#cfe3e8!important}
+body.dark .mobile-menu a{border-top-color:#23434f}
+/* Comic speech/narration stays black-on-white in both modes */
+.bubble,.narr{background-color:#fff!important;color:#111!important}
+.bubble *, .narr *{color:#111!important}
+.bubble.shout{background-color:#fef08a!important}
+body.dark .sfx{color:#fff!important}
+.series-intro,body.dark .series-intro{color:#fff!important}
+.series-intro small{color:#7dd3fc!important}.series-intro b{color:#fbbf24!important}
+body.dark [style*="color:#c2410c"]{color:#ffb27a!important}
+body:not(.dark) [style*="color:#ffb27a"]{color:#9a3408!important}
+</style><style id="theme-fix-home">
+.hero h1{background:#f4f8f9;color:#102a33;border-radius:22px;padding:16px 20px}
+.hero p{background:#f4f8f9;color:#47636e;border-radius:16px;padding:10px 16px}
+body.dark .hero{background:linear-gradient(160deg,#0e7380 0 58%,#0b2028 58%)}
+body.dark .hero h1{background:#0b2028;color:#ffffff!important}
+body.dark .hero p{background:#0b2028;color:#cfe3e8!important}
+</style></head><body><script id="theme-fix-js">(function(){try{if(localStorage.theme==='dark')document.body.classList.add('dark')}catch(e){}
+function label(){var b=document.getElementById('themeToggle');if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\uFE0F':'\uD83C\uDF19'}
+document.addEventListener('DOMContentLoaded',function(){
+if(!document.getElementById('darkBtn')&&!document.getElementById('themeToggle')){
+var b=document.createElement('button');b.id='themeToggle';b.type='button';b.setAttribute('aria-label','Toggle dark mode');
+b.onclick=function(){document.body.classList.toggle('dark');try{localStorage.theme=document.body.classList.contains('dark')?'dark':'light'}catch(e){}label()};
+document.body.appendChild(b);}
+label();});})();</script>
 <header><nav><a class="logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">BAYZID MRIDHA</a><a href="#novel">Comics</a><a href="#stories">Stories</a><a href="#video">Videos</a><a href="#latest">Latest</a><a href="#characters">Characters</a><a href="#about">About Me</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button><a class="cta" href="#support">Support Creator</a></nav><div class="mobile-menu" id="mobileMenu"><a href="#novel">Comics</a><a href="#stories">Stories</a><a href="#video">Videos</a><a href="#latest">Latest</a><a href="#characters">Characters</a><a href="#about">About Me</a><a href="#support">Support Creator</a></div></header>
 
 <div class="toolbar"><input id="siteSearch" type="search" placeholder="Search series, episodes…" aria-label="Search site"><select id="langSel" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिंदी</option></select><button id="darkBtn" aria-label="Toggle dark mode">🌙 Dark</button></div><div id="continueBox" style="display:none;max-width:1180px;margin:14px auto;padding:0 20px"></div><div class="hero"><div class="hero-wrap">
