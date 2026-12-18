@@ -118,8 +118,8 @@ label();});})();</script>
 <a href="https://www.tiktok.com/@itsbm011" title="TikTok" aria-label="TikTok"><svg width="24" height="24" viewBox="0 0 24 24" fill="#000"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.7-5.7 6-5.5v3.1c-1.5-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1.1 2.6-2.8V3h3.1z"/></svg></a>
 <a href="https://youtube.com/@ZombieEarthFantasy" title="YouTube" aria-label="YouTube"><svg width="26" height="26" viewBox="0 0 24 24" fill="#ff0000"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.5 12 5.5 12 5.5s-6 0-7.9.6A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15V9l5.2 3z"/></svg></a>
 </div>
-<h1 data-i18n="hero">Zombie Earth Fantasy: read the comic before the videos</h1>
-<p>Site engineer by day, creator by heart. Read the comic ahead of the videos, watch Zombie Earth Fantasy & Wild Pan, and follow daily stories in 3 languages.</p><div class="hero-cta"><a href="#novel">Read the Comics</a><a class="alt" href="#stories">Read Stories</a></div>
+<h1 data-i18n="hero">Comics, Stories &amp; Videos — New Episodes Every Day</h1>
+<p>One home for original comics, daily stories and videos in English, বাংলা and हिंदी — 9 comic series, 20 stories across 10 categories, and new chapters every day. Pick a series, choose your language, and start reading.</p><div class="hero-cta"><a href="#novel">Read the Comics</a><a class="alt" href="stories/">Read Stories</a></div>
 <div id="subcats" class="subcats">
 <a href="#video" onclick="openVideoTab('wildlife')">🦁 Wild Life Videos</a><a href="#video" onclick="openVideoTab('zombie-en')">🧟 Zombie Earth English</a><a href="#video" onclick="openVideoTab('zombie-hi')">🧟 Zombie Earth Hindi</a>
 </div></div>
@@ -229,7 +229,7 @@ document.getElementById('siteSearch').addEventListener('input',function(e){var q
 if(localStorage.theme==='dark')document.body.classList.add('dark');
 document.getElementById('darkBtn').onclick=function(){document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'};
 // language
-var I18N={en:{hero:'Zombie Earth Fantasy: read the comic before the videos',start:'New here? Start in 3 steps'},bn:{hero:'Zombie Earth Fantasy: ভিডিওর আগে কমিক পড়ুন',start:'নতুন? ৩ ধাপে শুরু করুন'},hi:{hero:'Zombie Earth Fantasy: वीडियो से पहले कॉमिक पढ़ें',start:'नए हैं? 3 कदमों में शुरू करें'}};
+var I18N={en:{hero:'Comics, Stories & Videos — New Episodes Every Day',start:'New here? Start in 3 steps'},bn:{hero:'কমিক, গল্প ও ভিডিও — প্রতিদিন নতুন পর্ব',start:'নতুন? ৩ ধাপে শুরু করুন'},hi:{hero:'कॉमिक्स, कहानियाँ और वीडियो — हर दिन नए एपिसोड',start:'नए हैं? 3 कदमों में शुरू करें'}};
 var langSel=document.getElementById('langSel');langSel.value=localStorage.lang||'en';
 function applyLang(l){localStorage.lang=l;document.querySelectorAll('[data-i18n]').forEach(function(e){if(I18N[l][e.dataset.i18n])e.textContent=I18N[l][e.dataset.i18n]})}
 langSel.onchange=function(){applyLang(this.value)};applyLang(langSel.value);
