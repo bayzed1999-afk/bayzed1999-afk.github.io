@@ -93,4 +93,4 @@ var UI={en:{next:'Next chapter tomorrow — 2 chapters daily.',back:'← All Sto
 function render(l){localStorage.lang=l;document.documentElement.lang=l;document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));document.getElementById('cat').textContent=s.category[l]+' · Episode 1';document.getElementById('title').textContent=s.title[l];document.getElementById('body').innerHTML=s.body[l].map(p=>'<p>'+p.replace(/</g,'&lt;')+'</p>').join('');document.getElementById('next').textContent=UI[l].next;document.getElementById('back').textContent=UI[l].back;document.getElementById('back').href='../../?lang='+l}
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
 render(new URLSearchParams(location.search).get('lang')||localStorage.lang||'bn');
-</script></body></html>
+</script><script src="../../../assets/comments.js" defer></script></body></html>
