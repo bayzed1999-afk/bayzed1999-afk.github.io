@@ -123,7 +123,7 @@ nav.brand-nav{display:grid!important;grid-template-columns:1fr auto 1fr;align-it
 .brand-left{display:flex;align-items:center;gap:18px;justify-self:start;min-width:0}
 .brand-left .menu-btn{display:block!important;background:transparent;border:0;font-size:28px;line-height:1;cursor:pointer;padding:8px;min-height:48px;color:inherit}
 .brand-links{display:flex;gap:18px;font-weight:700;white-space:nowrap}
-.brand-logo{justify-self:center;display:flex;align-items:center;justify-content:center;background:#07070f;border-radius:16px;padding:4px 14px;box-shadow:0 4px 18px #0003}
+.brand-logo{grid-column:2;justify-self:center;display:flex;align-items:center;justify-content:center;background:#07070f;border-radius:16px;padding:4px 14px;box-shadow:0 4px 18px #0003}
 .brand-logo img{height:64px;width:auto;display:block}
 .brand-right{display:flex;align-items:center;gap:10px;justify-self:end;min-width:0}
 .brand-right select{min-height:44px!important;border-radius:24px;padding:8px;font-weight:800;max-width:118px}
@@ -133,7 +133,7 @@ nav.brand-nav{display:grid!important;grid-template-columns:1fr auto 1fr;align-it
  nav.brand-nav{grid-template-columns:auto 1fr auto;gap:6px;padding:8px 10px!important}
  .brand-logo{padding:3px 10px;border-radius:13px}.brand-logo img{height:52px}
  .brand-right .cta{padding:9px 11px!important;font-size:12px!important}
- .brand-right{display:contents}.brand-right .cta{grid-column:3;grid-row:1;justify-self:end}.brand-right select{grid-column:1/-1;grid-row:2;max-width:150px;justify-self:center;min-height:38px!important;padding:5px 8px}
+ .brand-right{grid-column:3;grid-row:1;justify-self:end}.brand-right select{max-width:118px;min-height:42px!important;padding:6px 8px;font-size:14px}
  .brand-left .menu-btn{font-size:26px;padding:6px}
 }
 @media(max-width:400px){.brand-logo img{height:46px}.brand-right .cta{font-size:11px!important;padding:8px 9px!important}}
@@ -145,7 +145,7 @@ var b=document.createElement('button');b.id='themeToggle';b.type='button';b.setA
 b.onclick=function(){document.body.classList.toggle('dark');try{localStorage.theme=document.body.classList.contains('dark')?'dark':'light'}catch(e){}label()};
 document.body.appendChild(b);}
 label();});})();</script>
-<header><nav class="brand-nav"><div class="brand-left"><button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button><div class="brand-links"><a href="#novel">Comics</a><a href="#stories">Stories</a><a href="#video">Videos</a><a href="#latest">Latest</a><a href="#characters">Characters</a><a href="#about">About Me</a></div></div><a class="brand-logo" href="#" aria-label="Eng Bayzid home" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><img id="brandLogo" alt="Eng Bayzid logo"></a><div class="brand-right"><select id="langSel" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिंदी</option></select><a class="cta" href="#support">Support Creator</a></div></nav><div class="mobile-menu" id="mobileMenu"><a href="#novel">Comics</a><a href="#stories">Stories</a><a href="#video">Videos</a><a href="#latest">Latest</a><a href="#characters">Characters</a><a href="#about">About Me</a><a href="#support">Support Creator</a></div></header><script src="assets/logo.js"></script><script>document.getElementById('brandLogo').src=window.ENG_BAYZID_LOGO;</script>
+<header><nav class="brand-nav"><div class="brand-left"><button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button><div class="brand-links"><a href="#novel">Comics</a><a href="#stories">Stories</a><a href="#video">Videos</a><a href="#latest">Latest</a><a href="#characters">Characters</a><a href="#about">About Me</a></div></div><a class="brand-logo" href="#" aria-label="Eng Bayzid home" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><img id="brandLogo" alt="Eng Bayzid logo"></a><div class="brand-right"><select id="langSel" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिंदी</option></select></div></nav><div class="mobile-menu" id="mobileMenu"><a href="#novel">Comics</a><a href="#stories">Stories</a><a href="#video">Videos</a><a href="#latest">Latest</a><a href="#characters">Characters</a><a href="#about">About Me</a><a href="#support">Support Creator</a></div></header><script src="assets/logo.js"></script><script>document.getElementById('brandLogo').src=window.ENG_BAYZID_LOGO;</script>
 
 <div class="toolbar"><input id="siteSearch" type="search" placeholder="Search series, episodes…" aria-label="Search site"><button id="darkBtn" aria-label="Toggle dark mode">🌙 Dark</button></div><div id="continueBox" style="display:none;max-width:1180px;margin:14px auto;padding:0 20px"></div><div class="hero"><div class="hero-wrap">
 <img class="avatar" data-img="hero.jpg" alt="Bayzid Mridha">
