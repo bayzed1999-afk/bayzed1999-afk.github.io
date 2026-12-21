@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;font-family:Inter,system-ui,'Noto Sans Bengali','Noto Sans Devanagari',sans-serif;background:#f4f8f9;color:#102a33}header{background:#fff;padding:16px 20px;box-shadow:0 2px 14px #0001;position:sticky;top:0;z-index:5}header a{font-weight:900;color:#102a33;text-decoration:none}main{max-width:1100px;margin:auto;padding:30px 18px 70px}.langs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.langs button,.btn{border:0;background:#102a33;color:#fff;padding:12px 22px;border-radius:26px;font-weight:800;cursor:pointer}.langs button.active{background:#c2410c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #1232;text-decoration:none;color:inherit}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.card div{padding:16px}.tag{color:#c2410c;font-weight:900;text-transform:uppercase;font-size:12px}.card h3{margin:7px 0;font-size:22px}.card p{color:#55707a;line-height:1.55}.hero{width:100%;border-radius:22px;aspect-ratio:16/9;object-fit:cover}.ep{display:block;background:#fff;padding:18px 20px;border-radius:16px;margin:12px 0;box-shadow:0 6px 18px #1232;text-decoration:none;color:inherit;font-weight:800}.read{max-width:760px;margin:auto;background:#fff;border-radius:24px;padding:30px}.read p{font-size:19px;line-height:1.85}</style><title>Phone Gallery — Episode 4 | Bayzid Mridha</title><style id="theme-fix">
+/* Theme contrast fix: readable text in light and dark mode on every page */
+:root{color-scheme:light}body.dark{color-scheme:dark}
+#themeToggle{position:fixed;right:16px;bottom:16px;z-index:999;width:52px;height:52px;border-radius:50%;border:2px solid #0e7380;background:#fff;color:#102a33;font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+body.dark #themeToggle{background:#12303c;color:#fff;border-color:#7dd3fc}
+/* Light mode on pages designed dark (comic readers): dark text on light ground */
+body:not(.dark){background-color:#f4f8f9;color:#102a33}
+body:not(.dark) header{background-color:rgba(255,255,255,.96);color:#102a33}
+body:not(.dark) .card,body:not(.dark) .read,body:not(.dark) .ep{background-color:#fff;color:#102a33}
+body:not(.dark) .scene,body:not(.dark) .hero p,body:not(.dark) .ad{color:#47636e}
+body:not(.dark) a{color:#0b5f6b}
+body:not(.dark) header a,body:not(.dark) nav a,body:not(.dark) .card a,body:not(.dark) .ep,body:not(.dark) .series-card{color:#102a33}
+body:not(.dark) .lang button{background:#fff;color:#102a33;border-color:#b9cdd2}
+body:not(.dark) .lang button.on{background:#0284c7;color:#fff}
+body:not(.dark) .btn,body:not(.dark) .cta,body:not(.dark) .watch a,body:not(.dark) .subcats a,body:not(.dark) .hero-cta a,body:not(.dark) .langs button{color:#fff}
+/* Dark mode: light text on dark ground everywhere */
+body.dark{background-color:#0b2028!important;color:#eaf4f7!important}
+body.dark header,body.dark nav,body.dark .mobile-menu,body.dark .toolbar{background-color:#0f2b36!important;color:#eaf4f7!important}
+body.dark main,body.dark section,body.dark article{color:#eaf4f7}
+body.dark #novel,body.dark #video{background-color:#0f2b36!important}
+body.dark .card,body.dark .chapter,body.dark .coming,body.dark .about,body.dark .read,body.dark .ep,body.dark .series-card,body.dark .chars figure,body.dark .panel.light,body.dark .ad{background-color:#12303c!important;color:#eaf4f7!important}
+body.dark h1,body.dark h2,body.dark h3,body.dark h4,body.dark h5,body.dark h6,body.dark summary,body.dark figcaption,body.dark label,body.dark td,body.dark th,body.dark .series-name{color:#ffffff!important}
+body.dark p,body.dark li,body.dark .lead,body.dark .card p,body.dark .hero p,body.dark .series-genre,body.dark .scene,body.dark .ad{color:#cfe3e8!important}
+body.dark a{color:#7dd3fc}
+body.dark header a,body.dark nav a,body.dark .mobile-menu a,body.dark .card,body.dark a.card,body.dark a.ep,body.dark a.series-card,body.dark .logo{color:#eaf4f7!important}
+body.dark .tag{color:#ffb27a!important}
+body.dark .pill,body.dark .menu-btn,body.dark .tabs button,body.dark .socials a{background-color:#12303c!important;color:#eaf4f7!important}
+body.dark button{background-color:#12303c;color:#eaf4f7;border:1px solid #3a5a66}
+body.dark .tabs button.active,body.dark .langs button.active{background-color:#c2410c!important;color:#fff!important}
+body.dark .lang button.on{background-color:#0284c7!important;color:#fff!important}
+body.dark .btn,body.dark .cta,body.dark .watch a,body.dark .subcats a,body.dark .hero-cta a,body.dark .langs button{background-color:#0e7380;color:#fff!important}
+body.dark .hero-cta a:first-child,body.dark .cta{background-color:#c2410c;color:#fff!important}
+body.dark .yt-load{background-color:#000!important;border:0}
+body.dark input,body.dark select,body.dark textarea{background-color:#0b2028!important;color:#ffffff!important;border-color:#3a5a66!important}
+body.dark footer{background-color:#07161c!important;color:#cfe3e8!important}
+body.dark .mobile-menu a{border-top-color:#23434f}
+/* Comic speech/narration stays black-on-white in both modes */
+.bubble,.narr{background-color:#fff!important;color:#111!important}
+.bubble *, .narr *{color:#111!important}
+.bubble.shout{background-color:#fef08a!important}
+body.dark .sfx{color:#fff!important}
+.series-intro,body.dark .series-intro{color:#fff!important}
+.series-intro small{color:#7dd3fc!important}.series-intro b{color:#fbbf24!important}
+body.dark [style*="color:#c2410c"]{color:#ffb27a!important}
+body:not(.dark) [style*="color:#ffb27a"]{color:#9a3408!important}
+</style><style id="fit-display-fix">
+/* Fit-to-display: no horizontal overflow on phones, Support Creator stays on screen */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,svg,canvas,table{max-width:100%}
+pre{white-space:pre-wrap;word-break:break-word}
+.grid,.series-grid,.split,.chars{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))!important}
+header,nav{max-width:100%}
+nav{flex-wrap:wrap}
+@media(max-width:760px){
+ nav{gap:6px!important;padding:10px 12px!important}
+ nav .logo{order:1;flex:1 1 auto;min-width:0;font-size:14px!important;letter-spacing:.04em!important;white-space:nowrap;overflow:hidden}
+ nav .menu-btn{order:2;flex:0 0 auto;padding:4px 8px!important}
+ nav .cta{order:3;flex:0 0 auto;white-space:nowrap;padding:9px 12px!important;font-size:12.5px!important;margin-left:auto}
+ nav select{order:4;flex:0 1 150px;max-width:150px;min-height:40px!important;padding:6px 8px!important;font-size:13px}
+ section{padding-left:16px!important;padding-right:16px!important}
+ h1,h2{overflow-wrap:break-word}
+ .toolbar{max-width:100%}
+ .toolbar input{flex:1 1 140px;min-width:0}
+}
+@media(max-width:380px){
+ nav .logo{font-size:12.5px!important}
+ nav .cta{padding:8px 10px!important;font-size:12px!important}
+}
+</style><meta property="og:title" content="Phone Gallery — Episode 4 | Bayzid Mridha">
+<meta property="og:description" content="Original comics, daily stories and videos in English, Bangla and Hindi by Bayzid Mridha.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bayzed1999-afk.github.io/stories/horror/phone-gallery/episode-4/">
+<meta property="og:image" content="https://i.ytimg.com/vi/QOSM_n4GOqc/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phone Gallery — Episode 4 | Bayzid Mridha">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/QOSM_n4GOqc/hqdefault.jpg">
+<link rel="canonical" href="https://bayzed1999-afk.github.io/stories/horror/phone-gallery/episode-4/">
+</head><body><script id="theme-fix-js">(function(){try{if(localStorage.theme==='dark')document.body.classList.add('dark')}catch(e){}
+function label(){var b=document.getElementById('themeToggle');if(b)b.textContent=document.body.classList.contains('dark')?'\u2600\uFE0F':'\uD83C\uDF19'}
+document.addEventListener('DOMContentLoaded',function(){
+if(!document.getElementById('darkBtn')&&!document.getElementById('themeToggle')){
+var b=document.createElement('button');b.id='themeToggle';b.type='button';b.setAttribute('aria-label','Toggle dark mode');
+b.onclick=function(){document.body.classList.toggle('dark');try{localStorage.theme=document.body.classList.contains('dark')?'dark':'light'}catch(e){}label()};
+document.body.appendChild(b);}
+label();});})();</script>
+<header><a href="../../../../">BAYZID MRIDHA</a> · <a href="../" id="back">← Episodes</a></header><main>
+<div class="langs"><button data-lang="en">English</button><button data-lang="bn">বাংলা</button><button data-lang="hi">हिंदी</button></div>
+<article class="read"><img class="hero" id="hero" alt=""><p class="tag" id="cat"></p><h1 id="title"></h1><p id="hook"></p><div id="body"></div><p id="note" style="font-weight:800"></p><p><a class="ep" href="../episode-3/">← Episode 3</a></p></article></main>
+<script src="../../../data20.js"></script><script src="../../../thumbs.js"></script><script src="../../../ep4.js"></script><script>
+var s=STORIES20.find(x=>x.slug==='phone-gallery');
+var UI={en:'Episode 4 starts here — full chapter publishing in the daily 2-chapter schedule. Next chapter continues exactly where this ends.',bn:'পর্ব ৪ এখান থেকে শুরু — প্রতিদিন ২ অধ্যায়ের সূচিতে পুরো অধ্যায় প্রকাশিত হচ্ছে। পরের অধ্যায় ঠিক যেখানে শেষ, সেখান থেকে শুরু।',hi:'एपिसोड 4 यहीं से शुरू — रोज़ 2 अध्याय के शेड्यूल में पूरा अध्याय प्रकाशित हो रहा है। अगला अध्याय वहीं से शुरू होगा जहाँ यह खत्म होता है।'};
+function render(l){localStorage.lang=l;document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));hero.src=THUMBS[s.slug];cat.textContent=s.category[l];title.textContent=s.title[l]+' — '+(l=='bn'?'পর্ব ৪':l=='hi'?'एपिसोड 4':'Episode 4');hook.textContent=s.hook[l];body.innerHTML=EP4[s.slug][l].map(x=>'<p>'+x+'</p>').join('');note.textContent=(l=='bn'?'— পর্ব ৪ শেষ। পরের পর্ব ঠিক এখান থেকে শুরু হবে।':l=='hi'?'— एपिसोड 4 समाप्त। अगला एपिसोड यहीं से शुरू होगा।':'— End of Episode 4. Next episode starts exactly here.');back.href='../?lang='+l}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+render(new URLSearchParams(location.search).get('lang')||localStorage.lang||'bn');</script><script src="../../../../assets/comments.js" defer></script></body></html>
