@@ -1,8 +1,8 @@
 // No-login comments (CommentBox.io) - readers post with just a name, no account.
-// SETUP (one time): create free project at https://commentbox.io (Dashboard -> Create Project,
-// domain bayzed1999-afk.github.io), enable "Anonymous posting" and manual comment approval
-// in project settings, then paste the project ID between the quotes below.
-var COMMENTBOX_PROJECT_ID = '';
+// Project "MridhaToon" (bayzed1999-afk.github.io), manual moderation on.
+// Anonymous/name-only posting is a CommentBox dashboard project setting;
+// the embed has no documented parameter for it.
+var COMMENTBOX_PROJECT_ID = '5676061736042496-proj';
 (function(){var s=document.currentScript;var box=document.createElement('section');
 box.style.cssText='max-width:760px;margin:28px auto;padding:18px;background:#0b1220;border:1px solid #1e293b;border-radius:16px;color:#e2e8f0;font-family:Inter,system-ui,Arial,sans-serif';
 box.innerHTML='<h2 style="margin:0 0 6px;font-size:20px">💬 Comments / মন্তব্য / टिप्पणी</h2><p style="margin:0 0 10px;color:#94a3b8;font-size:14px">No login needed — just write your name and comment. A or B, which side are you on?</p><div class="commentbox"></div>';
