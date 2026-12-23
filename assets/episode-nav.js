@@ -5,11 +5,41 @@
    <script src="/assets/episode-nav.js"></script> */
 (function(){
  var css=document.createElement('style');
- css.textContent='.nv-nav{display:flex;gap:10px;justify-content:space-between;margin:24px auto;max-width:760px;padding:0 12px}.nv-nav a{flex:1;text-align:center;background:#1e3a5f;color:#fff!important;padding:14px;border-radius:12px;font-weight:800;text-decoration:none}.nv-nav a.off{opacity:.35;pointer-events:none}.nv-vote button{cursor:pointer}.nv-vote button.picked{outline:3px solid #8fbf4a;background:#274018!important;color:#fff!important}.nv-msg{text-align:center;color:#8fbf4a;font-weight:700;min-height:1.4em}';
+ css.textContent='.nv-nav{display:flex;gap:10px;justify-content:space-between;margin:24px auto;max-width:760px;padding:0 12px}.nv-nav a{flex:1;text-align:center;background:#1e3a5f;color:#fff!important;padding:14px;border-radius:12px;font-weight:800;text-decoration:none}.nv-nav a.off{opacity:.35;pointer-events:none}.nv-vote button{cursor:pointer}.nv-vote button.picked{outline:3px solid #8fbf4a;background:#274018!important;color:#fff!important}.nv-msg{text-align:center;color:#8fbf4a;font-weight:700;min-height:1.4em}'
+ +'.mt-head{position:sticky;top:0;z-index:60;background:rgba(3,16,7,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(143,191,74,.35);font-family:Inter,system-ui,sans-serif}'
+ +'.mt-strip{height:4px;background:linear-gradient(90deg,#3b82f6 0 33%,#22c55e 33% 66%,#f97316 66% 100%)}'
+ +'.mt-bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px}'
+ +'.mt-logo{color:#fff!important;text-decoration:none;font-weight:900;letter-spacing:.04em;font-size:17px;white-space:nowrap}.mt-logo span{color:#8fbf4a;text-shadow:0 0 14px rgba(143,191,74,.8)}'
+ +'.mt-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.mt-links a{color:#d9ddd8!important;text-decoration:none;font-weight:700;font-size:13px;padding:6px 10px;border:1px solid rgba(217,221,216,.25);border-radius:999px}.mt-links a:hover{border-color:#8fbf4a;color:#fff!important}'
+ +'.mt-existing{position:sticky!important;top:0;z-index:60}'
+ +'@media(max-width:560px){.mt-logo{font-size:15px}.mt-links a{font-size:12px;padding:5px 8px}}';
  document.head.appendChild(css);
+ // Sticky site header on every inner page: logo/name clicks home.
+ (function(){
+   var links='<nav class="mt-links"><a href="/comics/">Comics</a><a href="/stories/">Stories</a><a href="/horror/">Horror</a></nav>';
+   var head=document.querySelector('header');
+   if(!head){
+     var h=document.createElement('header');h.className='mt-head';
+     h.innerHTML='<div class="mt-strip"></div><div class="mt-bar"><a class="mt-logo" href="/" aria-label="MridhaToon home">MRIDHA<span>TOON</span></a>'+links+'</div>';
+     document.body.insertBefore(h,document.body.firstChild);
+   }else if(!head.querySelector('.bar')){
+     head.classList.add('mt-existing');
+     var first=head.querySelector('a');
+     if(first&&/BAYZID MRIDHA/.test(first.textContent)){first.href='/';first.innerHTML='MRIDHA<span style="color:#5b8c2a">TOON</span>';first.setAttribute('aria-label','MridhaToon home');}
+     else if(!head.querySelector('a[href="/"]')){
+       var home=document.createElement('a');home.href='/';home.className='mt-logo';home.style.color='#fff';
+       home.innerHTML='MRIDHA<span>TOON</span>';home.setAttribute('aria-label','MridhaToon home');
+       head.insertBefore(home,head.firstChild);
+     }
+     if(!head.querySelector('.mt-links')){
+       var nav=document.createElement('span');nav.innerHTML=' · '+links.replace('class="mt-links"','class="mt-links" style="display:inline-flex;vertical-align:middle"');
+       head.appendChild(nav);
+     }
+   }
+ })();
  var path=location.pathname, prev=null, nextCand=null, m;
  if(/\/novel\/chapter-1\/?$/.test(path)){nextCand='../zombie-earth-fantasy/episode-2/';}
- else if(m=path.match(/\/(?:novel|stories)\/(?:[^\/]+\/)?([^\/]+)\/episode-(\d+)\/?$/)){
+ else if(m=path.match(/\/novel\/([^\/]+)\/episode-(\d+)\/?$/)||path.match(/\/stories\/[^\/]+\/([^\/]+)\/episode-(\d+)\/?$/)){
    var slug=m[1], n=+m[2];
    if(slug=='zombie-earth-fantasy'&&n==2)prev='../../chapter-1/';
    else if(n>1)prev='../episode-'+(n-1)+'/';
