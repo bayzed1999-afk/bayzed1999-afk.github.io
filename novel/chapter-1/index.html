@@ -32,7 +32,18 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,9,15,.94);backdrop-fil
 .vote button{display:block;width:100%;min-height:52px;margin:10px 0;border-radius:12px;border:1px solid #0369a1;background:#082f49;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
 footer{text-align:center;color:#64748b;padding:30px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style><style id="theme-fix">
+
+/* Comic style lock 2026-12-23: text never covers art */
+.panel{display:flex!important;flex-direction:column!important;gap:10px;margin:56px 0!important;background:transparent!important;border:0!important;box-shadow:none!important;aspect-ratio:auto!important;overflow:visible!important}
+.panel img{position:static!important;width:100%!important;height:auto!important;display:block;aspect-ratio:760/434;object-fit:cover;border:4px solid #000;box-shadow:0 18px 50px #000;box-sizing:border-box}
+.narr{position:relative!important;order:-1;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;align-self:flex-start;max-width:92%!important}
+.bubble{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;align-self:flex-end;max-width:78%!important;border-radius:26px!important;transform:none!important}
+.bubble:after{top:-18px!important;bottom:auto!important;right:38px!important;left:auto!important;border:10px solid transparent!important;border-bottom:16px solid #fff!important;transform:none!important;width:0!important;height:0!important;background:transparent!important}
+.panel:nth-of-type(even) .bubble{align-self:flex-start}
+.panel:nth-of-type(even) .bubble:after{right:auto!important;left:38px!important}
+.panel:nth-of-type(even) .narr{align-self:flex-end}
+@media(max-width:640px){.panel{margin:42px 0!important}.narr{max-width:96%!important}.bubble{max-width:88%!important}}
+.panel img{aspect-ratio:auto!important;object-fit:contain!important}</style><style id="theme-fix">
 /* Theme contrast fix: readable text in light and dark mode on every page */
 :root{color-scheme:light}body.dark{color-scheme:dark}
 #themeToggle{position:fixed;right:16px;bottom:16px;z-index:999;width:52px;height:52px;border-radius:50%;border:2px solid #0e7380;background:#fff;color:#102a33;font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
