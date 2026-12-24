@@ -17,8 +17,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(3,16,7,.92);backdrop-fil
 .lang{justify-self:end;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:transparent;color:var(--muted);border:0;padding:7px 11px;font-weight:800;font-size:13px}
 .lang button.on{background:var(--accent);color:#04150a}
-nav.main{max-width:1180px;margin:auto;padding:0 16px 11px;display:flex;gap:8px;overflow:auto}
-nav.main a{flex:0 0 auto;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}
+nav.main{box-sizing:border-box;width:calc(100% - 24px);max-width:1156px;margin:0 auto 11px;padding:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;overflow:visible;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04)}
+nav.main a{flex:1 1 auto;text-align:center;padding:7px 10px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
 nav.main a.on,nav.main a:hover{background:var(--accent);color:#04150a;border-color:var(--accent)}
 .wrap{max-width:1180px;margin:auto;padding:18px 16px 40px}
 .demo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -114,7 +114,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:8px 16px 20px
 <button data-lang="en">EN</button><button data-lang="bn" class="on">বাংলা</button><button data-lang="hi">हिंदी</button>
 </div></div>
 <nav class="main">
-<a href="../" data-i="home">Home</a><a href="../comics/" data-i="comics">Comics</a><a class="on" href="../physical-books/" data-i="physical">Physical Books</a><a href="../stories/" data-i="stories">Stories</a><a href="../horror/" data-i="horror">Horror Videos</a><a href="../videos/">🧟 Zombie Videos</a><a href="../#vote" data-i="voteNav">A/B Vote</a><a href="../#support" data-i="support">Support Creator</a>
+<a href="../" data-i="home">Home</a><a href="../comics/" data-i="comics">Comics</a><a class="on" href="../physical-books/" data-i="physical">Physical Books</a><a href="../stories/" data-i="stories">Stories</a><a href="../horror/" data-i="horror">Horror Videos</a><a href="../videos/">🧟 Zombie Videos</a><a href="../#support" data-i="support">Support Creator</a>
 </nav></header>
 <main class="wrap">
 <div class="pageHead"><h1 data-t-en="📚 Physical Books" data-t-bn="📚 ছাপা বই" data-t-hi="📚 छपी किताबें">📚 Physical Books</h1>
