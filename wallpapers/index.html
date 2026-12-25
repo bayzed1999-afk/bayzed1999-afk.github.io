@@ -9,14 +9,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(3,16,7,.92);backdrop-fil
 main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align:center}.sub{text-align:center;color:#a7c4b5;margin:8px 0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 .card{background:#071a0e;border:1px solid #22c55e33;border-radius:18px;overflow:hidden}.card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
-.card .t{padding:10px;font-weight:700;font-size:14px}.dl{display:block;margin:0 10px 12px;text-align:center;background:#22c55e;color:#031007;font-weight:800;padding:10px;border-radius:999px;text-decoration:none}
+.card .t{padding:10px;font-weight:700;font-size:14px}.cat{display:inline-block;margin:0 10px 8px;background:#22c55e22;color:#22c55e;border:1px solid #22c55e55;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}.filters{text-align:center;margin-bottom:20px}.filters button{background:#071a0e;color:#ecfdf5;border:1px solid #22c55e55;border-radius:999px;padding:8px 14px;margin:3px;cursor:pointer;font-weight:700}.filters button.on{background:#22c55e;color:#031007}.dl{display:block;margin:0 10px 12px;text-align:center;background:#22c55e;color:#031007;font-weight:800;padding:10px;border-radius:999px;text-decoration:none}
 .note{text-align:center;color:#a7c4b5;margin-top:28px;font-size:14px}.note a{color:#22c55e}
 </style></head><body>
 <header><a class="logo" href="../">MRIDHA<span>TOON</span><small>COMICS • STORIES • HORROR</small></a></header>
 <main>
 <h1>🌸 Free Anime Wallpapers</h1>
-<p class="sub">Cute anime phone wallpapers — HD 1080×1920, free download. New wallpapers added regularly!</p>
-<div class="grid" id="grid"></div>
+<p class="sub">Donghua, anime, samurai, angel, cute girl, gangster boy & harem type phone wallpapers — HD 1080×1920, free download. New wallpapers added regularly!</p>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div>
 <p class="note">Love anime stories? Read free comics &amp; stories on <a href="../">MridhaToon homepage</a> 📚</p>
 </main>
 <script src="wp-01.js"></script>
@@ -31,12 +31,23 @@ main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align
 <script src="wp-10.js"></script>
 <script src="wp-11.js"></script>
 <script src="wp-12.js"></script>
+<script src="wp-13.js"></script>
+<script src="wp-14.js"></script>
+<script src="wp-15.js"></script>
+<script src="wp-16.js"></script>
+<script src="wp-17.js"></script>
+<script src="wp-18.js"></script>
+<script src="wp-19.js"></script>
+<script src="wp-20.js"></script>
 <script>
-var g=document.getElementById('grid');
-window.WALLPAPERS.forEach(function(w){
+var g=document.getElementById('grid'),f=document.getElementById('filters');
+var cats=['All','Donghua Art','Anime Art','Samurai','Gorgeous Angel','Cute Girl','Gangster Boy','Harem Type'];
+function render(c){g.innerHTML='';window.WALLPAPERS.filter(function(w){return c==='All'||w.cat===c}).forEach(function(w){
   var d=document.createElement('div');d.className='card';
-  d.innerHTML='<img loading="lazy" alt="'+w.title+' anime wallpaper" src="'+w.src+'"><div class="t">'+w.title+'</div><a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
-  g.appendChild(d);
-});
+  d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+w.src+'"><div class="t">'+w.title+'</div><span class="cat">'+w.cat+'</span><a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
+  g.appendChild(d);});}
+cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c==='All')b.className='on';
+ b.onclick=function(){f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render(c)};f.appendChild(b);});
+render('All');
 </script>
 </body></html>
