@@ -14,9 +14,9 @@ main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align
 </style></head><body>
 <header><a class="logo" href="../">MRIDHA<span>TOON</span><small>COMICS • STORIES • HORROR</small></a></header>
 <main>
-<h1>🌸 Free Anime Wallpapers</h1>
+<h1>🌸 Free Anime Wallpapers — 540 HD</h1>
 <p class="sub">Donghua goddess, anime & cute, samurai & boys and our own MridhaToon characters — phone wallpapers — HD 1080×1920, free download. New wallpapers added regularly!</p>
-<div class="filters" id="filters"></div><div class="grid" id="grid"></div>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div><div style="text-align:center;margin:24px"><button id="more" style="background:#22c55e;color:#031007;border:0;border-radius:999px;padding:12px 28px;font-weight:800;cursor:pointer">Load More Wallpapers</button><p id="count" style="color:#a7c4b5;margin-top:8px"></p></div>
 <p class="note">Love anime stories? Read free comics &amp; stories on <a href="../">MridhaToon homepage</a> 📚</p>
 </main>
 <script src="wp-01.js"></script>
@@ -64,10 +64,25 @@ var g=document.getElementById('grid'),f=document.getElementById('filters');
 var cats=['All','Donghua Goddess','Anime & Cute','Samurai & Boys','Our Characters'];
 var cmap={'Donghua Art':'Donghua Goddess','Gorgeous Angel':'Donghua Goddess','Anime Art':'Anime & Cute','Cute Girl':'Anime & Cute','Harem Type':'Anime & Cute','Samurai':'Samurai & Boys','Gangster Boy':'Samurai & Boys','Our Characters':'Our Characters'};
 function catOf(w){return cmap[w.cat]||w.cat}
-function render(c){g.innerHTML='';window.WALLPAPERS.filter(function(w){return c==='All'||catOf(w)===c}).forEach(function(w){
-  var d=document.createElement('div');d.className='card';
-  d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+w.src+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span><a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
-  g.appendChild(d);});}
+for(var b=1;b<=10;b++)for(var i=1;i<=50;i++){var n='b'+String(b).padStart(2,'0')+'-'+String(i).padStart(3,'0');window.WALLPAPERS.push({name:n,title:'Donghua Queen '+n.toUpperCase(),cat:'Donghua Goddess',hd:true,idx:(b-1)*50+i-1});}
+
+var loaded={};
+function loadScript(src,cb){if(loaded[src])return cb();var sc=document.createElement('script');sc.src=src;sc.onload=function(){loaded[src]=1;cb()};sc.onerror=cb;document.head.appendChild(sc)}
+function pad(x){return String(x).padStart(2,'0')}
+function ensureThumbs(list,cb){var need={};list.forEach(function(w){if(w.hd)need[Math.floor(w.idx/50)+1]=1});var ks=Object.keys(need);(function next(i){if(i>=ks.length)return cb();loadScript('th/th-'+pad(ks[i])+'.js',function(){next(i+1)})})(0)}
+window.dlHD=function(name,idx,btn){btn.textContent='Loading HD...';loadScript(([1,2,3,6,7,8,16,17,18].indexOf(Math.floor(idx/10)+1)>=0?'hd/hd-'+pad(Math.floor(idx/10)+1):'hd2/hd2-'+pad(Math.floor(idx/15)+1))+'.js',function(){var a=document.createElement('a');a.href=(window.HD||{})[name];a.download='mridhatoon-'+name+'-1080x1920.'+((window.HD[name]||'').indexOf('webp')>0?'webp':'jpg');document.body.appendChild(a);a.click();a.remove();btn.textContent='⬇ Download HD'})};
+var shown=0,cur='All',PAGE=40;
+function render(c){cur=c;shown=0;g.innerHTML='';more();}
+function more(){var list=window.WALLPAPERS.filter(function(w){return cur==='All'||catOf(w)===cur});
+ var slice=list.slice(shown,shown+PAGE);ensureThumbs(slice,function(){
+ slice.forEach(function(w){var d=document.createElement('div');d.className='card';
+  var thumb=w.hd?((window.TH||{})[w.name]||''): (w.thumb||w.src);
+  var dl=w.hd?'<a class="dl" href="javascript:void(0)" onclick="dlHD(\''+w.name+'\','+w.idx+',this)">⬇ Download HD</a>':'<a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
+  d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+thumb+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span>'+dl;
+  g.appendChild(d);});shown=Math.min(shown+PAGE,list.length);
+ document.getElementById('count').textContent='Showing '+shown+' of '+list.length+' wallpapers';
+ document.getElementById('more').style.display=shown>=list.length?'none':'inline-block';});}
+document.getElementById('more').onclick=more;
 cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c==='All')b.className='on';
  b.onclick=function(){f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render(c)};f.appendChild(b);});
 render('All');
