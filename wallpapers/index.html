@@ -58,10 +58,20 @@ nav.main{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:1
 <script src="wp-38.js"></script>
 <script src="wp-39.js"></script>
 <script src="wp-40.js"></script>
+<script src="wp-41.js"></script>
+<script src="wp-42.js"></script>
+<script src="wp-43.js"></script>
+<script src="wp-44.js"></script>
+<script src="wp-45.js"></script>
+<script src="wp-46.js"></script>
+<script src="wp-47.js"></script>
+<script src="wp-48.js"></script>
+<script src="wp-49.js"></script>
+<script src="wp-50.js"></script>
 <script>
 var g=document.getElementById('grid'),f=document.getElementById('filters');
-var cats=['All','Donghua Goddess','Anime & Cute','Samurai & Boys','Our Characters'];
-var cmap={'Donghua Art':'Donghua Goddess','Gorgeous Angel':'Donghua Goddess','Anime Art':'Anime & Cute','Cute Girl':'Anime & Cute','Harem Type':'Anime & Cute','Samurai':'Samurai & Boys','Gangster Boy':'Samurai & Boys','Our Characters':'Our Characters'};
+var cats=['All','Donghua Goddess','Divine Figures','Anime & Cute','Samurai & Boys','Our Characters'];
+var cmap={'Donghua Art':'Donghua Goddess','Gorgeous Angel':'Donghua Goddess','Divine Figures':'Divine Figures','Anime Art':'Anime & Cute','Cute Girl':'Anime & Cute','Harem Type':'Anime & Cute','Samurai':'Samurai & Boys','Gangster Boy':'Samurai & Boys','Our Characters':'Our Characters'};
 function catOf(w){return cmap[w.cat]||w.cat}
 var themes=[['Snake Queen','Lightning Queen','Ice Queen','Fire Queen'],['Golden Angel','Red Throne Queen','Angel Queen','Crown Queen'],['Dragon Queen','Sword Queen','Palace Queen','Jade Queen'],['Dark Queen','Crystal Queen','Rose Queen','Shadow Queen'],['Peacock Queen','Lotus Queen','Snow Queen','Emerald Queen'],['Vampire Queen','Demon Queen','Holy Queen','Thunder Queen'],['Sakura Queen','Bamboo Queen','River Queen','Cloud Queen'],['Armor Queen','Throne Queen','Celestial Queen','Warrior Queen'],['Spring Queen','Summer Queen','Autumn Queen','Winter Queen'],['Galaxy Queen','Nebula Queen','Eclipse Queen','Aurora Queen']];
 for(var b=1;b<=10;b++)for(var i=1;i<=50;i++){var n='b'+String(b).padStart(2,'0')+'-'+String(i).padStart(3,'0');window.WALLPAPERS.push({name:n,title:themes[b-1][(i-1)%4],cat:'Donghua Goddess',hd:true,idx:(b-1)*50+i-1});}
