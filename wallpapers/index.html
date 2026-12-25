@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Anime Wallpapers HD — MridhaToon</title>
+<meta name="description" content="Download free cute anime phone wallpapers in HD 1080x1920 from MridhaToon. New wallpapers added regularly.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#14532d66,transparent 60%),#031007;color:#ecfdf5;line-height:1.5;padding-bottom:60px}
+header{position:sticky;top:0;z-index:20;background:rgba(3,16,7,.92);backdrop-filter:blur(12px);border-bottom:1px solid #22c55e33;text-align:center;padding:14px}
+.logo{color:inherit;text-decoration:none;font-weight:900;letter-spacing:.04em;font-size:19px}.logo span{color:#22c55e;text-shadow:0 0 16px #22c55e}.logo small{display:block;font-size:10px;letter-spacing:.22em;color:#a7c4b5}
+main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align:center}.sub{text-align:center;color:#a7c4b5;margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{background:#071a0e;border:1px solid #22c55e33;border-radius:18px;overflow:hidden}.card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.card .t{padding:10px;font-weight:700;font-size:14px}.dl{display:block;margin:0 10px 12px;text-align:center;background:#22c55e;color:#031007;font-weight:800;padding:10px;border-radius:999px;text-decoration:none}
+.note{text-align:center;color:#a7c4b5;margin-top:28px;font-size:14px}.note a{color:#22c55e}
+</style></head><body>
+<header><a class="logo" href="../">MRIDHA<span>TOON</span><small>COMICS • STORIES • HORROR</small></a></header>
+<main>
+<h1>🌸 Free Anime Wallpapers</h1>
+<p class="sub">Cute anime phone wallpapers — HD 1080×1920, free download. New wallpapers added regularly!</p>
+<div class="grid" id="grid"></div>
+<p class="note">Love anime stories? Read free comics &amp; stories on <a href="../">MridhaToon homepage</a> 📚</p>
+</main>
+<script src="wp-01.js"></script>
+<script src="wp-02.js"></script>
+<script src="wp-03.js"></script>
+<script src="wp-04.js"></script>
+<script src="wp-05.js"></script>
+<script src="wp-06.js"></script>
+<script src="wp-07.js"></script>
+<script src="wp-08.js"></script>
+<script src="wp-09.js"></script>
+<script src="wp-10.js"></script>
+<script src="wp-11.js"></script>
+<script src="wp-12.js"></script>
+<script>
+var g=document.getElementById('grid');
+window.WALLPAPERS.forEach(function(w){
+  var d=document.createElement('div');d.className='card';
+  d.innerHTML='<img loading="lazy" alt="'+w.title+' anime wallpaper" src="'+w.src+'"><div class="t">'+w.title+'</div><a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
+  g.appendChild(d);
+});
+</script>
+</body></html>
