@@ -14,8 +14,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align
 </style></head><body>
 <header><a class="logo" href="../">MRIDHA<span>TOON</span><small>COMICS • STORIES • HORROR</small></a></header>
 <main>
-<h1 data-bn="🌸 ফ্রি ওয়ালপেপার" data-hi="🌸 फ्री वॉलपेपर">🌸 Free Anime Wallpapers — 540 HD</h1>
-<p class="sub">Donghua goddess, anime & cute, samurai & boys and our own MridhaToon characters — phone wallpapers — HD 1080×1920, free download. New wallpapers added regularly!</p>
+<h1 data-bn="🌸 ফ্রি ওয়ালপেপার ✨" data-hi="🌸 फ्री वॉलपेपर ✨">🌸 Free Wallpapers ✨</h1>
 <div class="filters" id="filters"></div><div class="grid" id="grid"></div><div style="text-align:center;margin:24px"><button id="more" style="background:#22c55e;color:#031007;border:0;border-radius:999px;padding:12px 28px;font-weight:800;cursor:pointer">Load More Wallpapers</button><p id="count" style="color:#a7c4b5;margin-top:8px"></p></div>
 <p class="note">Love anime stories? Read free comics &amp; stories on <a href="../">MridhaToon homepage</a> 📚</p>
 </main>
@@ -80,7 +79,7 @@ function more(){var list=window.WALLPAPERS.filter(function(w){return cur==='All'
   var dl=w.hd?'<a class="dl" href="javascript:void(0)" onclick="dlHD(\''+w.name+'\','+w.idx+',this)">⬇ Download HD</a>':'<a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
   d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+thumb+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span>'+dl;
   g.appendChild(d);});shown=Math.min(shown+PAGE,list.length);
- document.getElementById('count').textContent='Showing '+shown+' of '+list.length+' wallpapers';
+ document.getElementById('count').textContent='';
  document.getElementById('more').style.display=shown>=list.length?'none':'inline-block';});}
 document.getElementById('more').onclick=more;
 cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c==='All')b.className='on';
