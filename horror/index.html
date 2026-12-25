@@ -163,5 +163,5 @@ modal.addEventListener("click",e=>{if(e.target===modal)closePlayer()});
 Object.keys(T).forEach(l=>Object.assign(T[l],{"en": {"pageSub": "Bangla horror stories — tap a story and watch it right here."}, "bn": {"pageSub": "বাংলা ভূতের গল্প — গল্পে ট্যাপ করলেই এখানেই দেখতে পারবে।"}, "hi": {"pageSub": "बांग्ला हॉरर कहानियाँ — कहानी पर टैप करो और यहीं देखो।"}}[l]||{}));
 
 const _setLang=setLang;setLang=function(l){_setLang(l);document.querySelectorAll('[data-t-en]').forEach(el=>{el.textContent=el.dataset['t'+l[0].toUpperCase()+l[1]]||el.dataset.tEn})};
-setLang("bn");
-</script><script src="../assets/lang.js" defer></script></body></html>
+setLang((function(){try{return localStorage.getItem("mridha-lang")||"en"}catch(e){return "en"}})());
+</script><script src="../assets/lang.js?v=3" defer></script></body></html>
