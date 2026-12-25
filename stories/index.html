@@ -100,7 +100,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:8px 16px 20px
 <header><div class="bar">
 <div class="menuWrap"><button class="menuBtn" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
 <div class="menuDrop" id="mobileMenu">
-<a href="../comics/">Comics</a><a href="../physical-books/">📚 Physical Books</a><a href="../stories/">Stories</a><a href="../horror/">Horror Videos</a><a href="../videos/">🧟 Zombie Videos</a>
+<a href="../comics/">Comics</a><a href="../physical-books/">📚 Physical Books</a><a href="../wallpapers/">🌸 Free Wallpapers</a><a href="../wallpapers/">🌸 Free Wallpapers</a><a href="../stories/">Stories</a><a href="../horror/">Horror Videos</a><a href="../videos/">🧟 Zombie Videos</a>
 <a href="#" data-telegram-comics="placeholder" onclick="return false">✈ Exclusive Telegram Comics<span class="soon">Coming Soon</span></a>
 <a href="../#about">About Me</a><a href="../#support">Support Creator</a>
 </div></div>
@@ -158,4 +158,5 @@ Object.keys(T).forEach(l=>Object.assign(T[l],{"en": {"pageTitle": "Stories", "pa
 
 const _setLang=setLang;setLang=function(l){_setLang(l);document.querySelectorAll('[data-t-en]').forEach(el=>{el.textContent=el.dataset['t'+l[0].toUpperCase()+l[1]]||el.dataset.tEn})};
 setLang((function(){try{return localStorage.getItem("mridha-lang")||"en"}catch(e){return "en"}})());
-</script><script src="../assets/lang.js?v=3" defer></script></body></html>
+</script><script src="../assets/lang.js?v=3" defer></script><style>.eps .ep-hidden{display:none}.eps.expanded .ep-hidden{display:inline-flex}.seeMoreBtn{cursor:pointer;border:1px solid #3b82f6;background:transparent;color:#60a5fa;border-radius:999px;padding:4px 12px;font-size:13px;margin-top:4px}</style>
+<script>document.querySelectorAll(".eps").forEach(function(eps){var links=eps.querySelectorAll("a");if(links.length<=9)return;links.forEach(function(a,i){if(i>=9)a.classList.add("ep-hidden")});var b=document.createElement("button");b.className="seeMoreBtn";b.type="button";b.textContent="See More";b.onclick=function(){var open=eps.classList.toggle("expanded");b.textContent=open?"See Less":"See More"};eps.appendChild(b)});</script></body></html>
