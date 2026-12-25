@@ -66,7 +66,7 @@ var cmap={'Donghua Art':'Donghua Goddess','Gorgeous Angel':'Donghua Goddess','An
 function catOf(w){return cmap[w.cat]||w.cat}
 function render(c){g.innerHTML='';window.WALLPAPERS.filter(function(w){return c==='All'||catOf(w)===c}).forEach(function(w){
   var d=document.createElement('div');d.className='card';
-  d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+w.src+'"><div class="t">'+w.title+'</div><span class="cat">'+w.cat+'</span><a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
+  d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+w.src+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span><a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
   g.appendChild(d);});}
 cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c==='All')b.className='on';
  b.onclick=function(){f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render(c)};f.appendChild(b);});
