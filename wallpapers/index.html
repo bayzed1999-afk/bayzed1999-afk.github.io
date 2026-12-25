@@ -49,9 +49,19 @@ main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align
 <script src="wp-28.js"></script>
 <script src="wp-29.js"></script>
 <script src="wp-30.js"></script>
+<script src="wp-31.js"></script>
+<script src="wp-32.js"></script>
+<script src="wp-33.js"></script>
+<script src="wp-34.js"></script>
+<script src="wp-35.js"></script>
+<script src="wp-36.js"></script>
+<script src="wp-37.js"></script>
+<script src="wp-38.js"></script>
+<script src="wp-39.js"></script>
+<script src="wp-40.js"></script>
 <script>
 var g=document.getElementById('grid'),f=document.getElementById('filters');
-var cats=['All','Donghua Art','Anime Art','Samurai','Gorgeous Angel','Cute Girl','Gangster Boy','Harem Type'];
+var cats=['All','Donghua Art','Anime Art','Samurai','Gorgeous Angel','Cute Girl','Gangster Boy','Harem Type','Our Characters'];
 function render(c){g.innerHTML='';window.WALLPAPERS.filter(function(w){return c==='All'||w.cat===c}).forEach(function(w){
   var d=document.createElement('div');d.className='card';
   d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+w.src+'"><div class="t">'+w.title+'</div><span class="cat">'+w.cat+'</span><a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
