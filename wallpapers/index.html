@@ -15,7 +15,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align
 <header><a class="logo" href="../">MRIDHA<span>TOON</span><small>COMICS • STORIES • HORROR</small></a></header>
 <main>
 <h1>🌸 Free Anime Wallpapers</h1>
-<p class="sub">Donghua, anime, samurai, angel, cute girl, gangster boy & harem type phone wallpapers — HD 1080×1920, free download. New wallpapers added regularly!</p>
+<p class="sub">Donghua goddess, anime & cute, samurai & boys and our own MridhaToon characters — phone wallpapers — HD 1080×1920, free download. New wallpapers added regularly!</p>
 <div class="filters" id="filters"></div><div class="grid" id="grid"></div>
 <p class="note">Love anime stories? Read free comics &amp; stories on <a href="../">MridhaToon homepage</a> 📚</p>
 </main>
@@ -61,8 +61,10 @@ main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align
 <script src="wp-40.js"></script>
 <script>
 var g=document.getElementById('grid'),f=document.getElementById('filters');
-var cats=['All','Donghua Art','Anime Art','Samurai','Gorgeous Angel','Cute Girl','Gangster Boy','Harem Type','Our Characters'];
-function render(c){g.innerHTML='';window.WALLPAPERS.filter(function(w){return c==='All'||w.cat===c}).forEach(function(w){
+var cats=['All','Donghua Goddess','Anime & Cute','Samurai & Boys','Our Characters'];
+var cmap={'Donghua Art':'Donghua Goddess','Gorgeous Angel':'Donghua Goddess','Anime Art':'Anime & Cute','Cute Girl':'Anime & Cute','Harem Type':'Anime & Cute','Samurai':'Samurai & Boys','Gangster Boy':'Samurai & Boys','Our Characters':'Our Characters'};
+function catOf(w){return cmap[w.cat]||w.cat}
+function render(c){g.innerHTML='';window.WALLPAPERS.filter(function(w){return c==='All'||catOf(w)===c}).forEach(function(w){
   var d=document.createElement('div');d.className='card';
   d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+w.src+'"><div class="t">'+w.title+'</div><span class="cat">'+w.cat+'</span><a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
   g.appendChild(d);});}
