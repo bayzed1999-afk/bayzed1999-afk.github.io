@@ -1,5 +1,5 @@
 // No-login comments (CommentBox.io) - readers post with just a name, no account.
-// Project "MridhaToon" (bayzed1999-afk.github.io), manual moderation on.
+// Project "MridhaToon" (mridhatoon.com), manual moderation on.
 // Anonymous/name-only posting is a CommentBox dashboard project setting;
 // the embed has no documented parameter for it.
 var COMMENTBOX_PROJECT_ID = '5676061736042496-proj';
