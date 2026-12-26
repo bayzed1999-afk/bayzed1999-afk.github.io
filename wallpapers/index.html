@@ -15,7 +15,7 @@ nav.main{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:1
 <header><a class="logo" href="../">MRIDHA<span>TOON</span><small>COMICS • STORIES • HORROR</small></a><nav class="main"><a href="../">Home</a><a href="../comics/">Comics</a><a href="../physical-books/">Physical Books</a><a class="on" href="../wallpapers/">🌸 Free Wallpapers</a><a href="../stories/">Stories</a><a href="../horror/">Horror Videos</a><a href="../videos/">🧟 Zombie Videos</a><a href="../tshirt-designs/">👕 T-Shirt Designs</a><a href="../#about">About Me</a><a href="../#support">Support Creator</a></nav></header>
 <main>
 <h1 data-bn="🌸 ফ্রি ওয়ালপেপার ✨" data-hi="🌸 फ्री वॉलपेपर ✨">🌸 Free Wallpapers ✨</h1>
-<div class="filters" id="filters"></div><div class="grid" id="grid"></div><div style="text-align:center;margin:24px"><button id="more" style="background:#22c55e;color:#031007;border:0;border-radius:999px;padding:12px 28px;font-weight:800;cursor:pointer">Load More Wallpapers</button><p id="count" style="color:#a7c4b5;margin-top:8px"></p></div>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div><div style="text-align:center;margin:24px"><button id="prev" style="background:#071a0e;color:#ecfdf5;border:1px solid #22c55e55;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer;margin-right:8px">← Previous</button><button id="more" style="background:#22c55e;color:#031007;border:0;border-radius:999px;padding:12px 28px;font-weight:800;cursor:pointer">Next →</button><p id="count" style="color:#a7c4b5;margin-top:8px"></p></div>
 <p class="note">Love anime stories? Read free comics &amp; stories on <a href="../">MridhaToon homepage</a> 📚</p>
 </main>
 <script src="wp-01.js"></script>
@@ -103,20 +103,27 @@ function loadScript(src,cb){if(loaded[src])return cb();var sc=document.createEle
 function pad(x){return String(x).padStart(2,'0')}
 function ensureThumbs(list,cb){var need={};list.forEach(function(w){if(w.hd)need[Math.floor(w.idx/50)+1]=1});var ks=Object.keys(need);(function next(i){if(i>=ks.length)return cb();loadScript('th/th-'+pad(ks[i])+'.js',function(){next(i+1)})})(0)}
 window.dlHD=function(name,idx,btn){btn.textContent='Loading HD...';loadScript(([1,2,3,6,7,8,16,17,18].indexOf(Math.floor(idx/10)+1)>=0?'hd/hd-'+pad(Math.floor(idx/10)+1):'hd2/hd2-'+pad(Math.floor(idx/15)+1))+'.js',function(){var a=document.createElement('a');a.href=(window.HD||{})[name];a.download='mridhatoon-'+name+'-1080x1920.'+((window.HD[name]||'').indexOf('webp')>0?'webp':'jpg');document.body.appendChild(a);a.click();a.remove();btn.textContent='⬇ Download HD'})};
-var shown=0,cur='All',PAGE=40;
-function render(c){cur=c;shown=0;g.innerHTML='';more();}
-function more(){var list=window.WALLPAPERS.filter(function(w){return cur==='All'||catOf(w)===cur});
- var slice=list.slice(shown,shown+PAGE);ensureThumbs(slice,function(){
+var cur='All',PAGE=30,page=Math.max(1,parseInt(new URLSearchParams(location.search).get('page')||'1',10)||1);
+function list(){return window.WALLPAPERS.filter(function(w){return cur==='All'||catOf(w)===cur})}
+function render(c,keepPage){cur=c;if(!keepPage)page=1;var L=list(),pages=Math.max(1,Math.ceil(L.length/PAGE));if(page>pages)page=pages;
+ var slice=L.slice((page-1)*PAGE,page*PAGE);g.innerHTML='';
  slice.forEach(function(w){var d=document.createElement('div');d.className='card';
   var thumb=w.hd?((window.TH||{})[w.name]||''): (w.thumb||w.src);
   var dl=w.hd?'<a class="dl" href="javascript:void(0)" onclick="dlHD(\''+w.name+'\','+w.idx+',this)">⬇ Download HD</a>':'<a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
-  d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" src="'+thumb+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span>'+dl;
-  g.appendChild(d);});shown=Math.min(shown+PAGE,list.length);
- document.getElementById('count').textContent='';
- document.getElementById('more').style.display=shown>=list.length?'none':'inline-block';});}
-document.getElementById('more').onclick=more;
+  d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" data-name="'+w.name+'" src="'+thumb+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span>'+dl;
+  g.appendChild(d);});
+ ensureThumbs(slice,function(){slice.forEach(function(w){if(w.hd){var im=g.querySelector('img[data-name="'+w.name+'"]');if(im&&!im.src.endsWith('.jpg')&&!im.src.startsWith('data:'))im.src=(window.TH||{})[w.name]||im.src;}})});
+ document.getElementById('count').textContent='Page '+page+' of '+pages;
+ document.getElementById('more').style.display=page>=pages?'none':'inline-block';
+ document.getElementById('prev').style.display=page<=1?'none':'inline-block';}
+function go(d){page+=d;var u=new URL(location.href);u.searchParams.set('page',page);history.pushState({},'',u);
+ if(window.gtag)gtag('event','page_view',{page_location:u.href,page_title:document.title+' - Page '+page});
+ render(cur,true);window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('more').onclick=function(){go(1)};
+document.getElementById('prev').onclick=function(){go(-1)};
+window.onpopstate=function(){page=Math.max(1,parseInt(new URLSearchParams(location.search).get('page')||'1',10)||1);render(cur,true)};
 cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c==='All')b.className='on';
  b.onclick=function(){f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render(c)};f.appendChild(b);});
-render('All');
+render('All',true);
 </script>
 <script src="../assets/lang.js?v=3" defer></script><footer style="border-top:1px solid #22c55e33;padding:28px 20px 90px;text-align:center;color:#a7c4b5"><b>MRIDHATOON</b> • By Bayzid Mridha<br><a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms</a> · <a href="../comics/">Comics</a> · <a href="../stories/">Stories</a><br>© 2026 MridhaToon — Bayzid Mridha</footer></body></html>
