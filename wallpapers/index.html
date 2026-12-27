@@ -8,7 +8,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(3,16,7,.92);backdrop-fil
 .logo{color:inherit;text-decoration:none;font-weight:900;letter-spacing:.04em;font-size:19px}.logo span{color:#22c55e;text-shadow:0 0 16px #22c55e}.logo small{display:block;font-size:10px;letter-spacing:.22em;color:#a7c4b5}
 main{max-width:1180px;margin:auto;padding:24px 16px}h1{font-size:30px;text-align:center}.sub{text-align:center;color:#a7c4b5;margin:8px 0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
-.card{background:#071a0e;border:1px solid #22c55e33;border-radius:18px;overflow:hidden}.card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.card{background:#071a0e;border:1px solid #22c55e33;border-radius:18px;overflow:hidden}.card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}.card.wide img{aspect-ratio:16/9}
 .card .t{padding:10px;font-weight:700;font-size:14px}.cat{display:inline-block;margin:0 10px 8px;background:#22c55e22;color:#22c55e;border:1px solid #22c55e55;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}.filters{text-align:center;margin-bottom:20px}.filters button{background:#071a0e;color:#ecfdf5;border:1px solid #22c55e55;border-radius:999px;padding:8px 14px;margin:3px;cursor:pointer;font-weight:700}.filters button.on{background:#22c55e;color:#031007}.dl{display:block;margin:0 10px 12px;text-align:center;background:#22c55e;color:#031007;font-weight:800;padding:10px;border-radius:999px;text-decoration:none}
 .note{text-align:center;color:#a7c4b5;margin-top:28px;font-size:14px}.note a{color:#22c55e}
 nav.main{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}nav.main a{color:#ecfdf5;text-decoration:none;border:1px solid #22c55e55;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}nav.main a.on{background:#22c55e;color:#031007}#wpload{text-align:center;padding:44px 16px;color:#a7c4b5;font-weight:700}#wpload .spin{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;border:4px solid #22c55e33;border-top-color:#22c55e;animation:wpspin .8s linear infinite}@keyframes wpspin{to{transform:rotate(360deg)}}</style></head><body>
@@ -159,10 +159,30 @@ nav.main{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:1
 <script src="wp-139.js"></script>
 <script src="wp-140.js"></script>
 <script src="wp-141.js"></script>
+<script src="wp-142.js"></script>
+<script src="wp-143.js"></script>
+<script src="wp-144.js"></script>
+<script src="wp-145.js"></script>
+<script src="wp-146.js"></script>
+<script src="wp-147.js"></script>
+<script src="wp-148.js"></script>
+<script src="wp-149.js"></script>
+<script src="wp-150.js"></script>
+<script src="wp-151.js"></script>
+<script src="wp-152.js"></script>
+<script src="wp-153.js"></script>
+<script src="wp-154.js"></script>
+<script src="wp-155.js"></script>
+<script src="wp-156.js"></script>
+<script src="wp-157.js"></script>
+<script src="wp-158.js"></script>
+<script src="wp-159.js"></script>
+<script src="wp-160.js"></script>
+<script src="wp-161.js"></script>
 <script>
 var g=document.getElementById('grid'),f=document.getElementById('filters');
-var cats=['All','Donghua Goddess','Anime & Cute','Samurai & Boys','Our Characters','Ai Art'];
-var cmap={'Donghua Art':'Donghua Goddess','Gorgeous Angel':'Donghua Goddess','Divine Figures':'Donghua Goddess','Glamorous Model':'Donghua Goddess','Divine Dragon':'Donghua Goddess','Donghua Model':'Donghua Goddess','Artistic Concept':'Donghua Goddess','Under the Maple':'Donghua Goddess','Babysitting':'Donghua Goddess','Qipao Anime':'Ai Art','Ai Art':'Ai Art','Anime Art':'Anime & Cute','Cute Girl':'Anime & Cute','Harem Type':'Anime & Cute','Samurai':'Samurai & Boys','Gangster Boy':'Samurai & Boys','Gangster':'Samurai & Boys','Our Characters':'Our Characters'};
+var cats=['All','Donghua Goddess','Anime & Cute','Samurai & Boys','Our Characters','Ai Art','Desktop'];
+var cmap={'Donghua Art':'Donghua Goddess','Gorgeous Angel':'Donghua Goddess','Divine Figures':'Donghua Goddess','Glamorous Model':'Donghua Goddess','Divine Dragon':'Donghua Goddess','Donghua Model':'Donghua Goddess','Artistic Concept':'Donghua Goddess','Under the Maple':'Donghua Goddess','Babysitting':'Donghua Goddess','Qipao Anime':'Ai Art','Ai Art':'Ai Art','Anime Art':'Anime & Cute','Cute Girl':'Anime & Cute','Harem Type':'Anime & Cute','Samurai':'Samurai & Boys','Gangster Boy':'Samurai & Boys','Gangster':'Samurai & Boys','Our Characters':'Our Characters','Desktop':'Desktop'};
 function catOf(w){return cmap[w.cat]||w.cat}
 var themes=[['Snake Queen','Lightning Queen','Ice Queen','Fire Queen'],['Golden Angel','Red Throne Queen','Angel Queen','Crown Queen'],['Dragon Queen','Sword Queen','Palace Queen','Jade Queen'],['Dark Queen','Crystal Queen','Rose Queen','Shadow Queen'],['Peacock Queen','Lotus Queen','Snow Queen','Emerald Queen'],['Vampire Queen','Demon Queen','Holy Queen','Thunder Queen'],['Sakura Queen','Bamboo Queen','River Queen','Cloud Queen'],['Armor Queen','Throne Queen','Celestial Queen','Warrior Queen'],['Spring Queen','Summer Queen','Autumn Queen','Winter Queen'],['Galaxy Queen','Nebula Queen','Eclipse Queen','Aurora Queen']];
 window.WALLPAPERS.forEach(function(w,i){if(w.batch===undefined){w.batch=Math.floor(i/10);w.pos=i%10}});
@@ -178,9 +198,9 @@ var cur='All',PAGE=18,page=Math.max(1,parseInt(new URLSearchParams(location.sear
 function list(){return window.WALLPAPERS.filter(function(w){return cur==='All'||catOf(w)===cur})}
 function wpShow(){var e=document.getElementById('wpload');if(e)e.style.display='block'}function wpHide(){var e=document.getElementById('wpload');if(e)e.style.display='none'}function render(c,keepPage){wpShow();cur=c;if(!keepPage)page=1;var L=list(),pages=Math.max(1,Math.ceil(L.length/PAGE));if(page>pages)page=pages;
  var slice=L.slice((page-1)*PAGE,page*PAGE);g.innerHTML='';
- slice.forEach(function(w){var d=document.createElement('div');d.className='card';
+ slice.forEach(function(w){var d=document.createElement('div');d.className='card'+(w.wide?' wide':'');
   var thumb=w.hd?((window.TH||{})[w.name]||''): (w.thumb||w.src);
-  var dl=w.hd?'<a class="dl" href="javascript:void(0)" onclick="dlHD(\''+w.name+'\','+w.idx+',this)">⬇ Download HD</a>':'<a class="dl" download="mridhatoon-'+w.name+'-1080x1920.jpg" href="'+w.src+'">⬇ Download HD</a>';
+  var dl=w.hd?'<a class="dl" href="javascript:void(0)" onclick="dlHD(\''+w.name+'\','+w.idx+',this)">⬇ Download HD</a>':'<a class="dl" download="mridhatoon-'+w.name+'-'+(w.wide?'3840x2160':'1080x1920')+'.jpg" href="'+w.src+'">⬇ Download HD</a>';
   d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" data-name="'+w.name+'" src="'+thumb+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span>'+dl;
   g.appendChild(d);});
  ensureThumbs(slice,function(){wpHide();slice.forEach(function(w){if(w.hd){var im=g.querySelector('img[data-name="'+w.name+'"]');if(im&&!im.src.endsWith('.jpg')&&!im.src.startsWith('data:'))im.src=(window.TH||{})[w.name]||im.src;}})});
