@@ -92,7 +92,7 @@ const comics=[['Forever Eighteen','PREMIUM • Season 1 • EP 20','forever-eigh
 ['Rooftop Blade Quiet Boy','Comic series • EP 14',SITE+'/novel/rooftop-blade-quiet-boy/','rooftop-blade-quiet-boy'],
 ['Tiny King Reborn','Comic series • EP 14',SITE+'/novel/tiny-king-reborn/','tiny-king-reborn']];
 $('comicList').innerHTML=comics.map(c=>`<div class="item comiccard">${c[3]?`<div class="thumbwrap"><img loading="lazy" data-slug="${c[3]}" alt="${c[0]}">${c[1].startsWith('PREMIUM')?'<span class="premiumbadge">⭐ PREMIUM</span>':''}</div>`:''}<div><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div></div>`).join('');
-loadScript('stopover-cover.js').then(()=>{const i=document.querySelector('#comicList img[data-slug="stopover"]');if(i&&window.STOPOVER_COVER)i.src=window.STOPOVER_COVER;}).catch(()=>{});loadScript(SITE+'/novel/thumbs.js').then(()=>{document.querySelectorAll('#comicList img[data-slug]').forEach(i=>{const t=(window.SERIES_THUMBS||{})[i.dataset.slug];if(t)i.src=t;else i.remove();});}).catch(()=>{});
+loadScript('stopover-cover.js').then(()=>{const i=document.querySelector('#comicList img[data-slug="stopover"]');if(i&&window.STOPOVER_COVER)i.src=window.STOPOVER_COVER;}).catch(()=>{});loadScript(SITE+'/novel/thumbs.js').then(()=>{document.querySelectorAll('#comicList img[data-slug]').forEach(i=>{if(i.dataset.slug==='stopover')return;const t=(window.SERIES_THUMBS||{})[i.dataset.slug];if(t)i.src=t;else if(!i.src)i.remove();});}).catch(()=>{});
 /* fullscreen comic reading */
 async function toggleFS(){
   try{
