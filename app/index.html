@@ -85,6 +85,7 @@ async function loadStories(){
   if(storiesLoaded)return; storiesLoaded=true;
   try{
     await loadScript(SITE+'/stories/data20.js?v='+Date.now());
+    try{await loadScript(SITE+'/stories/thumbs.js');}catch(e){}
     STORY20=window.STORIES20||[];
     // probe episode files ep1.js, ep2.js ... counts per slug from file existence via HEAD of next files is costly;
     // load episode index by probing sequentially until 404 (max 30)
@@ -115,7 +116,7 @@ function renderStories(){
   let html='',lastCat='';
   list.forEach(st=>{
     if(storyCat==='All'&&st.category.en!==lastCat){lastCat=st.category.en;html+=`<h3 style="margin:18px 0 10px">${lastCat}</h3>`;}
-    html+=`<div class="item" style="padding:0;overflow:hidden;margin-bottom:12px"><img loading="lazy" src="${SITE}/stories/thumbs/${st.slug}.jpg" style="width:100%;aspect-ratio:2/3;max-height:420px;object-fit:cover;display:block;background:#0c4a6e"><div style="padding:16px"><span class="chip on" style="display:inline-block;padding:4px 10px">EP ${epCounts[st.slug]||1}</span><h3 style="margin-top:10px">${st.title.en}</h3><p>${st.category.en} • English</p><p>${st.hook.en}</p><button class="btn" onclick="openStory('${st.slug}',1)">Read story</button></div></div>`;
+    html+=`<div class="item" style="padding:0;overflow:hidden;margin-bottom:12px"><img loading="lazy" src="${(window.THUMBS||{})[st.slug]||''}" style="width:100%;aspect-ratio:2/3;max-height:420px;object-fit:cover;display:block;background:#0c4a6e"><div style="padding:16px"><span class="chip on" style="display:inline-block;padding:4px 10px">EP ${epCounts[st.slug]||1}</span><h3 style="margin-top:10px">${st.title.en}</h3><p>${st.category.en} • English</p><p>${st.hook.en}</p><button class="btn" onclick="openStory('${st.slug}',1)">Read story</button></div></div>`;
   });
   $('storyList').innerHTML=html||'No stories found.';
 }
@@ -125,7 +126,7 @@ async function openStory(slug,ep,fromHistory){
   curStory=st;curEp=ep||1;
   if(!fromHistory){depth++;history.pushState({view:'story',slug:slug,ep:curEp,depth:depth},'','#story-'+slug+'-'+curEp);}
   $('rtitle').textContent=st.title.en+' — Episode '+curEp;
-  $('rimg').src=SITE+'/stories/thumbs/'+slug+'.jpg';$('rimg').style.display='block';
+  $('rimg').src=(window.THUMBS||{})[slug]||'';$('rimg').style.display='block';
   $('frame').classList.add('hide');$('frame').src='about:blank';
   const total=epCounts[slug]||1;
   $('epNav').innerHTML=Array.from({length:total},(_,i)=>`<button class="chip ${i+1===curEp?'on':''}" onclick="openStory('${slug}',${i+1})">EP ${i+1}</button>`).join('');
