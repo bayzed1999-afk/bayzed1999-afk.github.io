@@ -25,14 +25,14 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 <section id="home"><h2>Explore</h2><div class="list">
 <div class="item"><h3>📚 Comics</h3><p>Level Up With Love, Zombie Earth Fantasy and more.</p><button class="btn" onclick="show('comics')">Open Comics</button></div>
 <div class="item"><h3>🌸 Wallpapers</h3><p>Free HD wallpapers, updated from MridhaToon.</p><button class="btn" onclick="show('wallpapers')">Open Wallpapers</button></div>
-<div class="item"><h3>👻 Stories</h3><p>20 ongoing stories in 10 categories, new episodes daily.</p><button class="btn" onclick="show('stories')">Open Stories</button></div></div></section>
+<div class="item"><h3>👻 Stories</h3><p>20 ongoing stories + complete stories, new episodes daily.</p><button class="btn" onclick="show('stories')">Open Stories</button></div></div></section>
 
 <section id="comics" class="hide"><h2>Comics</h2><div class="list" id="comicList"></div></section>
 
 <section id="wallpapers" class="hide"><h2>Wallpapers</h2><div class="chips" id="chips"></div><div class="grid" id="grid">Loading wallpapers...</div>
 <button class="btn" id="moreBtn" style="margin-top:14px" onclick="more()">Load more</button></section>
 
-<section id="stories" class="hide"><h2>Stories</h2><p style="opacity:.85">20 original stories in 10 categories — English. New episodes daily.</p><div class="chips" id="storyChips"></div><div id="storyList">Loading stories...</div></section>
+<section id="stories" class="hide"><h2>Stories</h2><p style="opacity:.85">Ongoing stories with new episodes daily, plus complete stories you can finish in one sitting — English.</p><div class="chips" id="storyChips"></div><div id="storyList">Loading stories...</div></section>
 
 <section id="reader" class="hide"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><img id="rimg" style="width:100%;border-radius:16px;display:none"><div id="epNav" class="chips"></div><div id="rbody" style="line-height:1.75;font-size:17px;white-space:pre-wrap"></div><div class="row" id="epBtns"></div><iframe id="frame" class="hide"></iframe></section>
 </main>
@@ -69,6 +69,7 @@ window.addEventListener('popstate',e=>{
   depth=st.depth||0;
   if(st.view==='detail'&&st.wp){openW(st.wp,true);}
   else if(st.view==='story'){openStory(st.slug,st.ep||1,true);}
+  else if(st.view==='complete'){openComplete(st.slug,true);}
   else if(st.view==='reader'&&st.url){$('rtitle').textContent=st.title||'';$('rimg').style.display='none';$('rbody').textContent='';$('frame').classList.remove('hide');$('frame').src=st.url;applyView('reader');}
   else applyView(st.view||'home');
 });
@@ -81,6 +82,33 @@ const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-u
 ['The Island That Smiles Back','Comic series',SITE+'/novel/the-island-that-smiles-back/']];
 $('comicList').innerHTML=comics.map(c=>`<div class="item"><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div>`).join('');
 let storiesLoaded=false,STORY20=[],storyCat='All',epCounts={},curStory=null,curEp=1;
+
+const STORY_CATS=['All','Romance','Horror & Thriller','Life & Family','Complete Stories'];
+function storyAppCat(st){
+  const c=st.category.en;
+  if(c==='Romance'||c==='Mature Romance 18+')return 'Romance';
+  if(c==='Horror'||c==='Thriller'||c==='Tantrik')return 'Horror & Thriller';
+  return 'Life & Family'; // Male-Centric, Family, Comedy, Historical, Probashi Life
+}
+let COMPLETE=[],completeLoaded=false;
+async function loadComplete(){
+  if(completeLoaded)return;
+  $('storyList').innerHTML='Loading complete stories...';
+  try{await loadScript('complete-stories.js?v='+Date.now());COMPLETE=window.COMPLETE_STORIES||[];completeLoaded=true;}
+  catch(e){$('storyList').innerHTML='Complete stories could not load. Please reopen the app.';}
+}
+async function openComplete(slug,fromHistory){
+  if(!completeLoaded)await loadComplete();
+  const st=COMPLETE.find(x=>x.slug===slug);if(!st)return;
+  if(!fromHistory){depth++;history.pushState({view:'complete',slug:slug,depth:depth},'','#complete-'+slug);}
+  $('rtitle').textContent=st.title;
+  if(st.thumb){$('rimg').src=st.thumb;$('rimg').style.display='block';}else $('rimg').style.display='none';
+  $('frame').classList.add('hide');$('frame').src='about:blank';
+  $('epNav').innerHTML=`<span class="chip on">Complete Story • ${st.minutes} min read</span>`;
+  $('rbody').textContent=st.paras.join('\n\n');
+  $('epBtns').innerHTML='<p style="opacity:.85">— The End —</p>';
+  applyView('reader');
+}
 async function loadStories(){
   if(storiesLoaded)return; storiesLoaded=true;
   try{
@@ -104,19 +132,23 @@ async function loadStories(){
       while(c>1&&!(window['EP'+c]&&window['EP'+c][st.slug]))c--;
       epCounts[st.slug]=c;
     });
-    const cats=['All',...new Set(STORY20.map(x=>x.category.en))];
+    const cats=STORY_CATS;
     $('storyChips').innerHTML=cats.map(c=>`<button class="chip ${c==='All'?'on':''}" data-c="${c}">${c}</button>`).join('');
-    document.querySelectorAll('#storyChips .chip').forEach(b=>b.onclick=()=>{storyCat=b.dataset.c;document.querySelectorAll('#storyChips .chip').forEach(x=>x.classList.toggle('on',x===b));renderStories();});
+    document.querySelectorAll('#storyChips .chip').forEach(b=>b.onclick=async()=>{storyCat=b.dataset.c;document.querySelectorAll('#storyChips .chip').forEach(x=>x.classList.toggle('on',x===b));if(storyCat==='Complete Stories')await loadComplete();renderStories();});
     renderStories();
   }catch(e){$('storyList').innerHTML='Stories could not load. Please reopen the app.';storiesLoaded=false;}
 }
 function renderStories(){
-  const list=STORY20.filter(st=>storyCat==='All'||st.category.en===storyCat);
-  // group by category like website when All
+  if(storyCat==='Complete Stories'){
+    $('storyList').innerHTML=COMPLETE.map(st=>`<div class="item" style="padding:0;overflow:hidden;margin-bottom:12px"><img loading="lazy" src="${st.thumb||''}" alt="${st.title}" style="width:100%;aspect-ratio:2/3;max-height:420px;object-fit:cover;display:block;background:#0c4a6e"><div style="padding:16px"><h3>${st.title}</h3><p>Complete Story • ${st.minutes} min read</p><button class="btn" onclick="openComplete('${st.slug}')">Read Complete Story</button></div></div>`).join('')||'No complete stories yet.';
+    return;
+  }
+  const list=STORY20.filter(st=>storyCat==='All'||storyAppCat(st)===storyCat);
   let html='',lastCat='';
   list.forEach(st=>{
-    if(storyCat==='All'&&st.category.en!==lastCat){lastCat=st.category.en;html+=`<h3 style="margin:18px 0 10px">${lastCat}</h3>`;}
-    html+=`<div class="item" style="padding:0;overflow:hidden;margin-bottom:12px"><img loading="lazy" src="${(window.THUMBS||{})[st.slug]||''}" style="width:100%;aspect-ratio:2/3;max-height:420px;object-fit:cover;display:block;background:#0c4a6e"><div style="padding:16px"><span class="chip on" style="display:inline-block;padding:4px 10px">EP ${epCounts[st.slug]||1}</span><h3 style="margin-top:10px">${st.title.en}</h3><p>${st.category.en} • English</p><p>${st.hook.en}</p><button class="btn" onclick="openStory('${st.slug}',1)">Read story</button></div></div>`;
+    const ac=storyAppCat(st);
+    if(storyCat==='All'&&ac!==lastCat){lastCat=ac;html+=`<h3 style="margin:18px 0 10px">${lastCat}</h3>`;}
+    html+=`<div class="item" style="padding:0;overflow:hidden;margin-bottom:12px"><img loading="lazy" src="${(window.THUMBS||{})[st.slug]||''}" style="width:100%;aspect-ratio:2/3;max-height:420px;object-fit:cover;display:block;background:#0c4a6e"><div style="padding:16px"><span class="chip on" style="display:inline-block;padding:4px 10px">EP ${epCounts[st.slug]||1}</span><h3 style="margin-top:10px">${st.title.en}</h3><p>${ac} • English</p><p>${st.hook.en}</p><button class="btn" onclick="openStory('${st.slug}',1)">Read story</button></div></div>`;
   });
   $('storyList').innerHTML=html||'No stories found.';
 }
