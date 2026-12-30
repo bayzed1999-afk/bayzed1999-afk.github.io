@@ -9,27 +9,16 @@
 <p><strong>The Intimacy System</strong> — sarcastic, generous and shameless. It issues rewards, displays heroine profiles, and insists its host go and talk to beautiful women — for cultivation purposes, of course.</p>
 <p><strong>Kang Tae-jun</strong> — the chaebol heir who appears at the end of Chapter 1, and the first rival standing between Zhu Mu and the life he has promised to build.</p></div>
 <div class=card><h2><a href='chapter-4/'>Chapter 4 — Campus Festival</a></h2><p>Long premium chapter • 13 pages • NEW</p></div><div class=card><h2><a href='chapter-3/'>Chapter 3 — The Influencer's Partner</a></h2><p>Long premium chapter • 13 pages</p></div><div class=card><h2><a href='chapter-2/'>Chapter 2 — The Premium Black Card</a></h2><p>Long premium chapter • 12 pages</p></div><div class=card><h2><a href='chapter-1/'>Chapter 1 — Intimacy System Awakened</a></h2><p>Long premium chapter • 8 pages</p></div></div><style id="ep-redesign">
-.ep-card{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0c2d4d,#07304f)!important;color:#e0f2fe!important;border:1px solid #155e86;border-radius:18px;padding:12px!important;margin:12px 0!important;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none}
-.ep-card img{width:76px;height:100px;object-fit:cover;border-radius:12px;flex:0 0 76px;background:#0c4a6e}
-.ep-badge{display:inline-block;background:#38bdf8;color:#082f49;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
-.ep-card a{color:#fff!important;font-weight:800;font-size:17px;text-decoration:none;line-height:1.35}
-.ep-card p{color:#bae6fd!important;margin:6px 0 0;font-size:14px;line-height:1.5}
-.ep-read{margin-left:auto;flex:0 0 auto;background:#0284c7;color:#fff!important;padding:10px 14px;border-radius:999px;font-weight:800;font-size:14px}
-@media(max-width:520px){.ep-card img{width:60px;height:82px;flex-basis:60px}.ep-read{display:none}}
+.ep-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:12px!important}
+.ep-btn{display:flex;align-items:center;justify-content:center;min-height:64px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff!important;border:1px solid #38bdf8;border-radius:16px;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.ep-btn:active{transform:scale(.97)}
 </style><script id="ep-redesign-js">document.addEventListener('DOMContentLoaded',function(){
-var slug=location.pathname.split('/').filter(Boolean).pop();
 document.querySelectorAll('.card').forEach(function(card){
  var a=card.querySelector('a[href^="episode-"],a[href^="chapter-"]');if(!a)return;
  var m=a.getAttribute('href').match(/(\d+)/);var n=m?m[1]:'';
- card.classList.add('ep-card');
- var img=document.createElement('img');img.loading='lazy';img.alt='';img.src='../thumbs/'+slug+'.jpg';img.onerror=function(){img.remove()};
- var body=document.createElement('div');
- var badge=document.createElement('span');badge.className='ep-badge';badge.textContent=(a.getAttribute('href').indexOf('chapter')===0?'CHAPTER ':'EP ')+n;
- body.appendChild(badge);body.appendChild(document.createElement('br'));
- var desc=card.querySelector('p');
- body.appendChild(a);if(desc)body.appendChild(desc);
- var read=document.createElement('a');read.className='ep-read';read.href=a.getAttribute('href');read.textContent='Read →';
- card.innerHTML='';card.appendChild(img);card.appendChild(body);card.appendChild(read);
+ var btn=document.createElement('a');btn.className='ep-btn';btn.href=a.getAttribute('href');
+ btn.textContent=(a.getAttribute('href').indexOf('chapter')===0?'CH ':'EP ')+n;
+ card.replaceWith(btn);
 });
 });</script><style id="modern-landing">
 body{background:linear-gradient(180deg,#041e33,#062a44 45%,#041e33)!important;color:#e0f2fe!important}
@@ -50,7 +39,7 @@ a{color:#7dd3fc}
 var slug=location.pathname.split('/').filter(Boolean).pop();
 var wrap=document.querySelector('.wrap')||document.body;
 var h1=wrap.querySelector('h1');if(!h1)return;
-var cover=document.createElement('img');cover.className='hero-cover';cover.alt=h1.textContent+' cover';cover.src='../thumbs/'+slug+'.jpg';
+var cover=document.createElement('img');cover.className='hero-cover';cover.alt=h1.textContent+' cover';var ts=document.createElement('script');ts.src='../thumbs.js';ts.onload=function(){if(window.SERIES_THUMBS&&window.SERIES_THUMBS[slug])cover.src=window.SERIES_THUMBS[slug];else cover.remove()};ts.onerror=function(){cover.remove()};document.head.appendChild(ts);
 cover.onerror=function(){cover.remove()};
 var box=document.createElement('div');box.className='hero-box';
 h1.parentNode.insertBefore(cover,h1);h1.parentNode.insertBefore(box,h1);

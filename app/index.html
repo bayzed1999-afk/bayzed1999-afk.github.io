@@ -82,16 +82,17 @@ history.replaceState({view:'home',depth:0},'','#home');
 
 /* ---------- comics & stories ---------- */
 const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/',''],
-['Zombie Earth Fantasy','Comic series • EP 27',SITE+'/novel/zombie-earth-fantasy/',SITE+'/novel/thumbs/zombie-earth-fantasy.jpg'],
-['Hundred Days Fiancée','Comic series • EP 15',SITE+'/novel/hundred-days-fiancee/',SITE+'/novel/thumbs/hundred-days-fiancee.jpg'],
-['The Island That Smiles Back','Comic series • EP 15',SITE+'/novel/the-island-that-smiles-back/',SITE+'/novel/thumbs/the-island-that-smiles-back.jpg'],
-['Borrowed Blade','Comic series • EP 14',SITE+'/novel/borrowed-blade/',SITE+'/novel/thumbs/borrowed-blade.jpg'],
-['Engineer Inherited Disaster','Comic series • EP 15',SITE+'/novel/engineer-inherited-disaster/',SITE+'/novel/thumbs/engineer-inherited-disaster.jpg'],
-['Master Whiskers Cat Mentor','Comic series • EP 15',SITE+'/novel/master-whiskers-cat-mentor/',SITE+'/novel/thumbs/master-whiskers-cat-mentor.jpg'],
-['Professor Nobody','Comic series • EP 14',SITE+'/novel/professor-nobody/',SITE+'/novel/thumbs/professor-nobody.jpg'],
-['Rooftop Blade Quiet Boy','Comic series • EP 14',SITE+'/novel/rooftop-blade-quiet-boy/',SITE+'/novel/thumbs/rooftop-blade-quiet-boy.jpg'],
-['Tiny King Reborn','Comic series • EP 14',SITE+'/novel/tiny-king-reborn/',SITE+'/novel/thumbs/tiny-king-reborn.jpg']];
-$('comicList').innerHTML=comics.map(c=>`<div class="item comiccard">${c[3]?`<img loading="lazy" src="${c[3]}" alt="${c[0]}">`:''}<div><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div></div>`).join('');
+['Zombie Earth Fantasy','Comic series • EP 27',SITE+'/novel/zombie-earth-fantasy/','zombie-earth-fantasy'],
+['Hundred Days Fiancée','Comic series • EP 15',SITE+'/novel/hundred-days-fiancee/','hundred-days-fiancee'],
+['The Island That Smiles Back','Comic series • EP 15',SITE+'/novel/the-island-that-smiles-back/','the-island-that-smiles-back'],
+['Borrowed Blade','Comic series • EP 14',SITE+'/novel/borrowed-blade/','borrowed-blade'],
+['Engineer Inherited Disaster','Comic series • EP 15',SITE+'/novel/engineer-inherited-disaster/','engineer-inherited-disaster'],
+['Master Whiskers Cat Mentor','Comic series • EP 15',SITE+'/novel/master-whiskers-cat-mentor/','master-whiskers-cat-mentor'],
+['Professor Nobody','Comic series • EP 14',SITE+'/novel/professor-nobody/','professor-nobody'],
+['Rooftop Blade Quiet Boy','Comic series • EP 14',SITE+'/novel/rooftop-blade-quiet-boy/','rooftop-blade-quiet-boy'],
+['Tiny King Reborn','Comic series • EP 14',SITE+'/novel/tiny-king-reborn/','tiny-king-reborn']];
+$('comicList').innerHTML=comics.map(c=>`<div class="item comiccard">${c[3]?`<img loading="lazy" data-slug="${c[3]}" alt="${c[0]}">`:''}<div><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div></div>`).join('');
+loadScript(SITE+'/novel/thumbs.js').then(()=>{document.querySelectorAll('#comicList img[data-slug]').forEach(i=>{const t=(window.SERIES_THUMBS||{})[i.dataset.slug];if(t)i.src=t;else i.remove();});}).catch(()=>{});
 /* fullscreen comic reading */
 async function toggleFS(){
   try{
