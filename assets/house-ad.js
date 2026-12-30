@@ -7,6 +7,11 @@
   function key(s,b){return 'mridha-unlock-'+s+'-'+b}
   function isUnlocked(s,b){try{return localStorage.getItem(key(s,b))==='1'}catch(e){return false}}
   function watch(series,block,label,onDone){
+    /* Stay exactly where the reader was: remember scroll position before the
+       ad, and restore it after unlock renders (gate hides + pages load change
+       page height, which otherwise throws the reader back to the top). */
+    var savedY=window.scrollY||window.pageYOffset||0;
+    try{history.scrollRestoration='manual'}catch(e){}
     var ov=document.createElement('div');
     ov.style.cssText='position:fixed;inset:0;background:rgba(2,6,17,.97);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:#fff;font-family:Inter,system-ui,sans-serif;text-align:center';
     ov.innerHTML='<div style="font-weight:900;font-size:18px;margin-bottom:4px">📺 Watch this ad to unlock '+label+'</div>'
@@ -17,7 +22,17 @@
     var v=ov.querySelector('#haVideo'), c=ov.querySelector('#haCount'), done=false;
     function finish(){ if(done)return; done=true;
       try{localStorage.setItem(key(series,block),'1')}catch(e){}
-      ov.remove(); if(onDone)onDone(); }
+      ov.remove(); if(onDone)onDone();
+      /* Render in place: keep restoring the saved position while episode
+         pages/images load and page height settles; stop the moment the
+         reader scrolls/touches themselves. */
+      var userMoved=false;
+      function mark(){userMoved=true}
+      ['touchstart','wheel','keydown'].forEach(function(ev){
+        window.addEventListener(ev,mark,{passive:true,once:true});});
+      [0,50,150,350,700,1200,2000,3000].forEach(function(ms){
+        setTimeout(function(){ if(!userMoved)window.scrollTo(0,savedY); },ms); });
+    }
     v.addEventListener('timeupdate',function(){ var r=Math.max(0,Math.ceil(v.duration-v.currentTime));
       c.textContent='Unlocking '+label+' in '+r+'s…'; });
     v.addEventListener('ended',finish);
