@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MridhaToon</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0284c7">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#041e33;color:#e0f2fe;padding-bottom:76px}
+header{position:sticky;top:0;background:linear-gradient(135deg,#0369a1,#0284c7);padding:16px;z-index:5}
+h1{margin:0;font-size:24px;letter-spacing:1px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
+main{padding:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#07304f;border-radius:16px;overflow:hidden}.card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#0c4a6e}
+.card.wide img{aspect-ratio:16/9}.card div{padding:10px}.card b{font-size:14px}
+button{border:0;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer}
+.btn{background:#0284c7;color:#fff;width:100%}.gold{background:transparent;color:#fbbf24;border:2px solid #fbbf24;width:100%}
+.chips{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.chip{background:#07304f;color:#bae6fd;white-space:nowrap}.chip.on{background:#38bdf8;color:#082f49}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;background:#03263f;padding:8px;gap:8px}
+nav button{background:transparent;color:#7dd3fc}nav button.on{background:#0284c7;color:#fff}
+.list{display:grid;gap:12px}.item{background:#07304f;border-radius:16px;padding:16px}.item h3{margin:0 0 6px}.item p{margin:0 0 12px;opacity:.85}
+#detail{position:fixed;inset:0;background:#041e33;overflow:auto;z-index:10;display:none;padding:14px}
+#detail img{width:100%;border-radius:16px}.row{display:grid;gap:10px;margin-top:12px}
+iframe{width:100%;height:78vh;border:0;border-radius:12px;background:#fff}.hide{display:none}
+input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
+</style></head><body>
+<header><h1>MRIDHATOON</h1><p>Comics • Wallpapers • Stories</p><input id="q" placeholder="Search..."></header>
+<main>
+<section id="home"><h2>Explore</h2><div class="list">
+<div class="item"><h3>📚 Comics</h3><p>Level Up With Love, Zombie Earth Fantasy and more.</p><button class="btn" onclick="show('comics')">Open Comics</button></div>
+<div class="item"><h3>🌸 Wallpapers</h3><p>Free HD wallpapers, updated from MridhaToon.</p><button class="btn" onclick="show('wallpapers')">Open Wallpapers</button></div>
+<div class="item"><h3>👻 Stories</h3><p>English horror stories.</p><button class="btn" onclick="show('stories')">Open Stories</button></div></div></section>
+
+<section id="comics" class="hide"><h2>Comics</h2><div class="list" id="comicList"></div></section>
+
+<section id="wallpapers" class="hide"><h2>Wallpapers</h2><div class="chips" id="chips"></div><div class="grid" id="grid">Loading wallpapers...</div>
+<button class="btn" style="margin-top:14px" onclick="more()">Load more</button></section>
+
+<section id="stories" class="hide"><h2>Horror Stories</h2><div class="list" id="storyList"></div></section>
+
+<section id="reader" class="hide"><button class="chip" onclick="show(last)">← Back</button><h2 id="rtitle"></h2><iframe id="frame"></iframe></section>
+</main>
+<div id="detail"><button class="chip" onclick="detail.style.display='none'">← Back</button><h2 id="dtitle"></h2><img id="dimg">
+<div class="row"><button class="btn" id="dl">Download in HD</button>
+<button class="gold" onclick="alert('Rewarded ad placeholder. In the Play Store version, watch an ad here to unlock the 4K download.')">▶ Watch ad to download 4K</button>
+<button class="btn" id="set">Set as Wallpaper</button></div></div>
+<nav><button data-s="comics" onclick="show('comics')">📚 Comics</button><button data-s="wallpapers" onclick="show('wallpapers')">🌸 Wallpapers</button><button data-s="stories" onclick="show('stories')">👻 Stories</button></nav>
+<script>
+const SITE='https://mridhatoon.com';let last='home',W=[],shown=18,cat='All',cur=null;
+function show(s){last=s;['home','comics','wallpapers','stories','reader'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==s));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));scrollTo(0,0)}
+const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/chapter-4/'],
+['Zombie Earth Fantasy','Comic series',SITE+'/novel/zombie-earth-fantasy/'],
+['Hundred Days Fiancée','Comic series',SITE+'/novel/hundred-days-fiancee/'],
+['The Island That Smiles Back','Comic series',SITE+'/novel/the-island-that-smiles-back/']];
+comicList.innerHTML=comics.map(c=>`<div class="item"><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" onclick="read('${c[0]}','${c[2]}')">Read now</button></div>`).join('');
+const stories=[['The Zamindar of Shibchar','Horror • English'],['The Village Not on Any Map','Horror • English'],
+['The Boatman and the Adamkhor','Horror • English'],['The Dead Pond','Horror • English'],
+['The Sixth Floor','Horror • English'],['Land of Mog','Horror • English']];
+storyList.innerHTML=stories.map(s=>`<div class="item"><h3>${s[0]}</h3><p>${s[1]}</p><button class="btn" onclick="read('${s[0]}','${SITE}/horror/')">Read story</button></div>`).join('');
+function read(t,u){rtitle.textContent=t;frame.src=u;show('reader')}
+function loadScript(u){return new Promise((res,rej)=>{let s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function init(){await loadScript(SITE+'/wallpapers/wp-data.js?v='+Date.now());
+W=[...window.WALLPAPERS].sort((a,b)=>((b.batch||0)-(a.batch||0))||((a.pos||0)-(b.pos||0))||(b.wp-a.wp));
+let cats=['All','Ai Art','Donghua Goddess','Anime & Cute','Samurai & Boys','Desktop'];
+chips.innerHTML=cats.map(c=>`<button class="chip ${c==='All'?'on':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');render()}
+function match(w){if(cat==='All')return w.cat!=='Desktop';if(cat==='Desktop')return w.cat==='Desktop';
+if(cat==='Ai Art')return['Ai Art','Anime Art','Qipao'].includes(w.cat);
+if(cat==='Donghua Goddess')return['Donghua Art','Donghua Goddess','Divine Figures','Gorgeous Angel'].includes(w.cat);
+if(cat==='Anime & Cute')return['Cute Girl','Anime & Cute'].includes(w.cat);
+if(cat==='Samurai & Boys')return['Samurai','Gangster Boy'].includes(w.cat);return w.cat===cat}
+function setCat(c,el){cat=c;shown=18;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');render()}
+async function render(){let q=document.getElementById('q').value.toLowerCase();
+let list=W.filter(w=>match(w)&&w.title.toLowerCase().includes(q)).slice(0,shown);
+grid.innerHTML=list.map(w=>`<div class="card ${w.wide?'wide':''}" onclick="openW(${w.wp})"><img id="pv${w.wp}" alt="${w.title}"><div><b>${w.title}</b></div></div>`).join('')||'No wallpapers found.';
+for(let w of list){try{await loadScript(`${SITE}/wallpapers/pv/pv-${w.wp}.js`);let i=document.getElementById('pv'+w.wp);if(i)i.src=window.PV[w.wp]}catch(e){}}}
+function more(){shown+=18;render()}
+document.getElementById('q').oninput=()=>{if(last!=='wallpapers')show('wallpapers');render()};
+async function hd(w){let before=window.WALLPAPERS.length;await loadScript(`${SITE}/wallpapers/wp-${w.wp}.js`);
+let e=window.WALLPAPERS[window.WALLPAPERS.length-1];return e.src}
+async function openW(id){cur=W.find(w=>w.wp===id);dtitle.textContent=cur.title;
+dl.textContent=cur.wide?'Download in 4K':'Download in HD';detail.style.display='block';
+dimg.src=(window.PV&&window.PV[id])||'';dimg.dataset.hd=await hd(cur);dimg.src=dimg.dataset.hd}
+function download(){let a=document.createElement('a');a.href=dimg.dataset.hd||dimg.src;a.download=cur.name+'.jpg';a.click()}
+dl.onclick=download;set.onclick=()=>{download();alert('Downloaded. Now set it as wallpaper from your Gallery / Photos app. In the Android APK version this can be one tap.')};
+init();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
