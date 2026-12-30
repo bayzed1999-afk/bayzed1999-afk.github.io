@@ -22,6 +22,7 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 .readerbar{display:flex;align-items:center;gap:10px}.readerbar h2{flex:1;margin:8px 0;font-size:20px}
 #fsBtn{position:sticky;top:8px;float:right;z-index:20;background:#0284c7;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 #reader:fullscreen{background:#041e33;overflow:auto;padding:12px}
+#rbody img{width:100%;display:block;margin:0;padding:0;border:0;border-radius:0}
 #reader:fullscreen iframe{height:calc(100vh - 90px)}
 .comiccard{padding:0;overflow:hidden}.comiccard>.thumbwrap{position:relative;padding:0}.premiumbadge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#451a03;font-weight:800;font-size:12px;letter-spacing:1px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.comiccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0c4a6e}.comiccard img[data-slug="forever-eighteen"],.comiccard img[data-slug="stopover"],.comiccard img[data-slug="level-up-with-love"]{aspect-ratio:4/5;object-fit:contain;background:#070b16}.comiccard div{padding:16px}
 </style></head><body>
@@ -43,7 +44,7 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 </main>
 <div id="detail"><button class="chip" onclick="goBack()">← Back</button><h2 id="dtitle"></h2><img id="dimg" alt="">
 <div class="row"><button class="btn" id="dl">Download in HD</button>
-<button class="gold" onclick="alert('Rewarded ad placeholder. In the Play Store version, watch an ad here to unlock the 4K download.')">▶ Watch ad to download 4K</button>
+<button class="gold" id="adDl" onclick="downloadFull()">▶ Watch ad to download Full HD</button>
 <button class="btn" id="set">Set as Wallpaper</button></div></div>
 <nav><button data-s="comics" onclick="show('comics')">📚 Comics</button><button data-s="wallpapers" onclick="show('wallpapers')">🌸 Wallpapers</button><button data-s="stories" onclick="show('stories')">👻 Stories</button></nav>
 <script>
@@ -201,7 +202,7 @@ async function openStopoverEp(ep){
   if(!stopUnlocked[ep]){ $('rbody').innerHTML='<p>⭐ Premium episode</p><button class="btn" onclick="unlockStopover('+ep+')">▶ Watch ad to unlock</button><p style="opacity:.8">Test version: ad placeholder, click korlei unlock hobe. Play Store version-e AdMob rewarded ad bosbe.</p>'; return; }
   $('rbody').textContent='Loading episode...';
   try{ await loadScript('stopover-ep'+ep+'.js'); const pages=window['STOPOVER_EP'+ep]||[];
-    $('rbody').innerHTML=pages.map(src=>'<img src="'+src+'" style="width:100%;display:block;border-radius:8px;margin:0 0 10px">').join('');
+    $('rbody').innerHTML=pages.map(src=>'<img src="'+src+'" style="width:100%;display:block;margin:0;padding:0;border:0;border-radius:0">').join('');
   }catch(e){$('rbody').textContent='Episode could not load. Please try again.';}
 }
 function unlockStopover(ep){ stopUnlocked[ep]=true; openStopover(); openStopoverEp(ep); }
@@ -339,7 +340,7 @@ async function openW(id,fromHistory){
     depth++;history.pushState({view:'detail',wp:id,depth:depth},'','#wallpaper-'+id);
   }
   $('dtitle').textContent=cur.title;
-  $('dl').textContent=cur.wide?'Download in 4K':'Download in HD';
+  $('dl').textContent='Download in HD';$('adDl').textContent=cur.wide?'▶ Watch ad to download 4K':'▶ Watch ad to download Full HD';
   $('detail').style.display='block';
   $('detail').scrollTop=0;
   const img=$('dimg');img.removeAttribute('src');delete img.dataset.hd;
@@ -350,20 +351,32 @@ async function openW(id,fromHistory){
     if(cur.wp===id){img.dataset.hd=src;img.src=src;}
   }catch(e){/* preview stays; download will retry */}
 }
-async function download(){
-  if(!cur)return;
-  const btn=$('dl');const label=btn.textContent;
-  btn.disabled=true;btn.textContent='Preparing HD...';
+async function downloadSized(maxW,maxH,suffix,btn){
+  const label=btn.textContent;btn.disabled=true;btn.textContent='Preparing...';
   try{
     const src=$('dimg').dataset.hd||await hd(cur);
-    const a=document.createElement('a');
-    a.href=src;a.download=cur.name+'.jpg';
+    let href=src;
+    if(maxW){
+      const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=src;});
+      const sc=Math.min(1,maxW/img.naturalWidth,maxH/img.naturalHeight);
+      if(sc<1){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);href=c.toDataURL('image/jpeg',0.92);}
+    }
+    const a=document.createElement('a');a.href=href;a.download=cur.name+suffix+'.jpg';
     document.body.appendChild(a);a.click();a.remove();
-  }catch(e){
-    alert('Download holo na, abar try koro.');
-  }finally{
-    btn.disabled=false;btn.textContent=label;
-  }
+  }catch(e){alert('Download holo na, abar try koro.');}
+  finally{btn.disabled=false;btn.textContent=label;}
+}
+async function download(){
+  if(!cur)return;
+  // Free = HD: portrait 720x1280, desktop 1920x1080
+  if(cur.wide)return downloadSized(1920,1080,'-hd-1920x1080',$('dl'));
+  return downloadSized(720,1280,'-hd-720x1280',$('dl'));
+}
+async function downloadFull(){
+  if(!cur)return;
+  // Original file: desktop truly 3840x2160 (4K), portrait 1080x1920 (Full HD). No fake 4K claim.
+  alert(cur.wide?'Rewarded ad placeholder. Play Store version-e ad dekhle original 3840x2160 (4K) download hobe. Test version-e click korlei download hocche.':'Rewarded ad placeholder. Play Store version-e ad dekhle original 1080x1920 (Full HD) download hobe. Test version-e click korlei download hocche.');
+  return downloadSized(0,0,cur.wide?'-4k-3840x2160':'-fullhd-1080x1920',$('adDl'));
 }
 $('dl').onclick=download;
 $('set').onclick=async()=>{await download();alert('Downloaded. Now set it as wallpaper from your Gallery / Photos app. In the Android APK version this can be one tap.');};
