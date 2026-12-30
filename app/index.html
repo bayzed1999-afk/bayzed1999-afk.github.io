@@ -78,7 +78,7 @@ window.addEventListener('popstate',e=>{
   else if(st.view==='reader'&&st.url){$('rtitle').textContent=st.title||'';$('rimg').style.display='none';$('rbody').textContent='';$('frame').classList.remove('hide');$('frame').src=st.url;applyView('reader');}
   else applyView(st.view||'home');
 });
-history.replaceState({view:'home',depth:0},'','#home');
+if(!location.hash)history.replaceState({view:'home',depth:0},'','#home');
 
 /* ---------- comics & stories ---------- */
 const comics=[['Forever Eighteen','PREMIUM • Season 1 • EP 20','forever-eighteen','forever-eighteen'],['Stopover','PREMIUM • EP 10 • App only','stopover','stopover'],['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/','level-up-with-love'],
@@ -384,5 +384,40 @@ async function installApp(){
   alert(ios?'Add MridhaToon to your Home Screen:\n\n1. Tap the Share button (square with arrow)\n2. Tap "Add to Home Screen"\n3. Tap Add':'Add MridhaToon to your Home Screen:\n\nOpen your browser menu (⋮) and tap "Add to Home screen" or "Install app".');
 }
 if(new URLSearchParams(location.search).get('install')==='1'){setTimeout(()=>{if(deferredInstall)installApp();},800);}
+</script>
+
+<script>
+/* Pull-refresh persistence: restore route + scroll instead of home */
+(function(){
+  document.body.style.overscrollBehaviorY='none';
+  let cur={view:'home'};
+  try{cur=JSON.parse(sessionStorage.getItem('mt-state')||'{"view":"home"}')}catch(e){}
+  function save(patch){cur=Object.assign({},cur,patch);try{sessionStorage.setItem('mt-state',JSON.stringify(cur))}catch(e){}}
+  window.__mtSave=save;
+  let tick=false;
+  addEventListener('scroll',()=>{if(!tick){tick=true;setTimeout(()=>{save({scroll:scrollY});tick=false},250)}},{passive:true});
+  const _apply=applyView;
+  applyView=function(s){_apply(s);save({view:s});};
+  const _read=read;
+  read=function(t,u){save({view:'reader',title:t,url:u,series:u});_read(t,u);};
+  const _fe=openFEEp; openFEEp=function(ep){save({view:'reader',series:'forever-eighteen',ep:ep});return _fe(ep);};
+  const _so=openStopoverEp; openStopoverEp=function(ep){save({view:'reader',series:'stopover',ep:ep});return _so(ep);};
+  const _story=openStory; openStory=function(slug,ep,fh){save({view:'reader',series:'story',slug:slug,ep:ep});return _story(slug,ep,fh);};
+  const _complete=openComplete; openComplete=function(slug,fh){save({view:'reader',series:'complete',slug:slug});return _complete(slug,fh);};
+  // restore after reload / pull-refresh
+  const h=location.hash.replace('#','');
+  const st=cur;
+  function go(){
+    if(st.view==='reader'&&st.series==='forever-eighteen'){applyView('reader');openFE().then(()=>{if(st.ep>1)openFEEp(st.ep)});}
+    else if(st.view==='reader'&&st.series==='stopover'){applyView('reader');loadScript('stopover-cover.js').then(()=>{openStopover();if(st.ep>1)openStopoverEp(st.ep)});}
+    else if(st.view==='reader'&&st.series==='story'&&st.slug){openStory(st.slug,st.ep||1,true);}
+    else if(st.view==='reader'&&st.series==='complete'&&st.slug){openComplete(st.slug,true);}
+    else if(st.view==='reader'&&st.url&&st.url.startsWith('http')){read(st.title||'Comic',st.url);}
+    else if(['comics','wallpapers','stories'].includes(st.view)){if(st.view==='stories')loadStories();if(st.view==='wallpapers'&&typeof loadWallpapers==='function')loadWallpapers();applyView(st.view);}
+    else if(['comics','wallpapers','stories'].includes(h)){show(h);}
+    if(st.scroll)setTimeout(()=>scrollTo(0,st.scroll),600);
+  }
+  if(st.view&&st.view!=='home')go();
+})();
 </script>
 </body></html>
