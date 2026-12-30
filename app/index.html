@@ -34,7 +34,7 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 
 <section id="stories" class="hide"><h2>Horror Stories</h2><div class="list" id="storyList"></div></section>
 
-<section id="reader" class="hide"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><iframe id="frame"></iframe></section>
+<section id="reader" class="hide"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><img id="rimg" style="width:100%;border-radius:16px;display:none"><div id="rbody" style="line-height:1.75;font-size:17px;white-space:pre-wrap"></div><iframe id="frame" class="hide"></iframe></section>
 </main>
 <div id="detail"><button class="chip" onclick="goBack()">← Back</button><h2 id="dtitle"></h2><img id="dimg" alt="">
 <div class="row"><button class="btn" id="dl">Download in HD</button>
@@ -55,7 +55,7 @@ function applyView(s){
   if(s!=='detail')$('detail').style.display='none';
   scrollTo(0,0);
 }
-function show(s){
+function show(s){if(s==='stories')loadStories();
   if(s===last&&$('detail').style.display!=='block')return;
   depth++;history.pushState({view:s,depth:depth},'','#'+s);
   applyView(s);
@@ -68,7 +68,8 @@ window.addEventListener('popstate',e=>{
   const st=e.state||{view:'home',depth:0};
   depth=st.depth||0;
   if(st.view==='detail'&&st.wp){openW(st.wp,true);}
-  else if(st.view==='reader'&&st.url){$('rtitle').textContent=st.title||'';$('frame').src=st.url;applyView('reader');}
+  else if(st.view==='story'&&window.STORIES){const x=window.STORIES[st.idx];$('rtitle').textContent=x.title;$('rimg').src=x.thumb;$('rimg').style.display='block';$('rbody').textContent=x.body;$('frame').classList.add('hide');applyView('reader');}
+  else if(st.view==='reader'&&st.url){$('rtitle').textContent=st.title||'';$('rimg').style.display='none';$('rbody').textContent='';$('frame').classList.remove('hide');$('frame').src=st.url;applyView('reader');}
   else applyView(st.view||'home');
 });
 history.replaceState({view:'home',depth:0},'','#home');
@@ -79,17 +80,27 @@ const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-u
 ['Hundred Days Fiancée','Comic series',SITE+'/novel/hundred-days-fiancee/'],
 ['The Island That Smiles Back','Comic series',SITE+'/novel/the-island-that-smiles-back/']];
 $('comicList').innerHTML=comics.map(c=>`<div class="item"><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div>`).join('');
-const stories=[['The Zamindar of Shibchar','Horror • English'],['The Village Not on Any Map','Horror • English'],
-['The Boatman and the Adamkhor','Horror • English'],['The Dead Pond','Horror • English'],
-['The Sixth Floor','Horror • English'],['Land of Mog','Horror • English']];
-$('storyList').innerHTML=stories.map(s=>`<div class="item"><h3>${s[0]}</h3><p>${s[1]}</p><button class="btn" data-t="${s[0]}" data-u="${SITE}/horror/">Read story</button></div>`).join('');
-document.querySelectorAll('#comicList button,#storyList button').forEach(b=>b.onclick=()=>read(b.dataset.t,b.dataset.u));
+let storiesLoaded=false;
+async function loadStories(){
+  if(storiesLoaded)return; storiesLoaded=true;
+  $('storyList').innerHTML='Loading stories...';
+  try{await loadScript('stories.js');}catch(e){$('storyList').innerHTML='Stories could not load. Please reopen the app.';storiesLoaded=false;return;}
+  $('storyList').innerHTML=window.STORIES.map((st,i)=>`<div class="item" style="padding:0;overflow:hidden"><img src="${st.thumb}" style="width:100%;height:220px;object-fit:cover;display:block"><div style="padding:16px"><h3>${st.title}</h3><p>Horror • English • ${st.mins} min read</p><button class="btn" onclick="readStory(${i})">Read story</button></div></div>`).join('');
+}
+function readStory(i){
+  const st=window.STORIES[i];
+  $('rtitle').textContent=st.title;$('rimg').src=st.thumb;$('rimg').style.display='block';
+  $('rbody').textContent=st.body;$('frame').classList.add('hide');$('frame').src='about:blank';
+  depth++;history.pushState({view:'story',idx:i,depth:depth},'','#story-'+i);
+  applyView('reader');
+}
+document.querySelectorAll('#comicList button').forEach(b=>b.onclick=()=>read(b.dataset.t,b.dataset.u));
 function read(t,u){
-  $('rtitle').textContent=t;$('frame').src=u;
+  $('rtitle').textContent=t;$('rimg').style.display='none';$('rbody').textContent='';
+  $('frame').classList.remove('hide');$('frame').src=u;
   depth++;history.pushState({view:'reader',title:t,url:u,depth:depth},'','#reader');
   applyView('reader');
 }
-
 /* ---------- wallpaper categories: All / Beauty / Nature / Action / Romantic / Desktop ---------- */
 const CATS=['All','Beauty','Nature','Action','Romantic','Desktop'];
 function appCat(w){
