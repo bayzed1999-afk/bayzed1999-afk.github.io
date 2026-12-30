@@ -23,7 +23,7 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 #fsBtn{position:sticky;top:8px;float:right;z-index:20;background:#0284c7;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 #reader:fullscreen{background:#041e33;overflow:auto;padding:12px}
 #reader:fullscreen iframe{height:calc(100vh - 90px)}
-.comiccard{padding:0;overflow:hidden}.comiccard>.thumbwrap{position:relative;padding:0}.premiumbadge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#451a03;font-weight:800;font-size:12px;letter-spacing:1px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.comiccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0c4a6e}.comiccard div{padding:16px}
+.comiccard{padding:0;overflow:hidden}.comiccard>.thumbwrap{position:relative;padding:0}.premiumbadge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#451a03;font-weight:800;font-size:12px;letter-spacing:1px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.comiccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0c4a6e}.comiccard img[data-slug="forever-eighteen"]{aspect-ratio:4/5;object-fit:contain;background:#070b16}.comiccard div{padding:16px}
 </style></head><body>
 <header><h1>MRIDHATOON</h1><p>Comics • Wallpapers • Stories</p><input id="q" placeholder="Search..."></header>
 <main>
@@ -81,7 +81,7 @@ window.addEventListener('popstate',e=>{
 history.replaceState({view:'home',depth:0},'','#home');
 
 /* ---------- comics & stories ---------- */
-const comics=[['Stopover','PREMIUM • EP 10 • App only','stopover','stopover'],['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/','level-up-with-love'],
+const comics=[['Forever Eighteen','PREMIUM • Season 1 • EP 20','forever-eighteen','forever-eighteen'],['Stopover','PREMIUM • EP 10 • App only','stopover','stopover'],['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/','level-up-with-love'],
 ['Zombie Earth Fantasy','Comic series • EP 27',SITE+'/novel/zombie-earth-fantasy/','zombie-earth-fantasy'],
 ['Hundred Days Fiancée','Comic series • EP 15',SITE+'/novel/hundred-days-fiancee/','hundred-days-fiancee'],
 ['The Island That Smiles Back','Comic series • EP 15',SITE+'/novel/the-island-that-smiles-back/','the-island-that-smiles-back'],
@@ -212,7 +212,30 @@ function openStopover(){
   $('epBtns').innerHTML=Array.from({length:10},(_,i)=>'<button class="chip" onclick="openStopoverEp('+(i+1)+')">'+(stopUnlocked[i+1]?'EP '+(i+1):'🔒 EP '+(i+1))+'</button>').join('');
   $('rbody').innerHTML='<p>Episode 1 free. Baki episode Watch ad to unlock.</p>';
 }
+
+let feUnlocked={1:true};
+const FE_TITLES={1:'The Boy They Threw Away',2:'The Road Teaches First',3:'Power Has A Price',4:'The Boy Who Would Not Kneel',5:'The Banner on the Road',6:'Eighteen, Forever',7:'Everyone You Love Will Age',8:'The Girl In The Herb Garden',9:'How Much Should I Show?',10:'The Banner Returns',11:'The Heir Arrives',12:'The Needle Meant For Him',13:'The Palm He Held Back',14:'Poison Has A Name',15:'The Spring Behind the Stone',16:'The Hidden Spring',17:'The Price of Alliance',18:'Embers at the Gate',19:'The Night He Stopped Hiding',20:'The Name at the Gate'};
+async function openFEEp(ep){
+  if(!feUnlocked[ep]){ $('rbody').innerHTML='<p>⭐ Premium episode</p><button class="btn" onclick="unlockFE('+ep+')">▶ Watch ad to unlock</button><p style="opacity:.8">Test version: ad placeholder, click korlei unlock hobe. Play Store version-e AdMob rewarded ad bosbe.</p>'; return; }
+  $('rbody').textContent='Loading episode...';
+  try{ await loadScript(SITE+'/novel/forever-eighteen/episode-'+ep+'/pages.js'); const pages=window['FE_EP'+ep]||[];
+    $('rbody').innerHTML='<h3>Episode '+ep+' — '+FE_TITLES[ep]+'</h3>'+pages.map(src=>'<img src="'+src+'" style="width:100%;display:block;margin:0 auto;background:#070b16">').join('')
+      +'<p>'+(ep>1?'<button class="btn" onclick="openFEEp('+(ep-1)+')">← Episode '+(ep-1)+'</button> ':'')
+      +(ep<20?'<button class="btn" onclick="openFEEp('+(ep+1)+')">Episode '+(ep+1)+' →</button>':'')+'</p>';
+  }catch(e){ $('rbody').textContent='Episode could not load. Please try again.'; }
+}
+function unlockFE(ep){ feUnlocked[ep]=true; openFE(); openFEEp(ep); }
+async function openFE(){
+  $('rtitle').textContent='Forever Eighteen';$('frame').classList.add('hide');$('frame').src='about:blank';
+  try{ await loadScript(SITE+'/novel/forever-eighteen/poster.js');
+    if(window.FE_POSTER){const i=$('rimg');i.src=window.FE_POSTER;i.style.display='block';i.style.objectFit='contain';i.style.background='#070b16';i.style.width='100%';i.style.maxHeight='78vh';}
+  }catch(e){}
+  $('epNav').innerHTML='<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM • Season 1</span>';
+  $('epBtns').innerHTML=Array.from({length:20},(_,i)=>'<button class="chip" onclick="openFEEp('+(i+1)+')">'+(feUnlocked[i+1]?'EP '+(i+1):'🔒 EP '+(i+1))+'</button>').join('');
+  $('rbody').innerHTML='<p>Episode 1 free. Baki episode Watch ad to unlock.</p>';
+}
 function read(t,u){
+  if(u==='forever-eighteen'){ depth++;history.pushState({view:'reader',title:t,depth:depth},'','#reader'); applyView('reader'); openFE(); return; }
   if(u==='stopover'){ depth++;history.pushState({view:'reader',title:t,depth:depth},'','#reader'); applyView('reader'); openStopover(); return; }
   $('rtitle').textContent=t;$('rimg').style.display='none';$('rbody').textContent='';$('epNav').innerHTML=t==='Level Up With Love'?'<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM</span>':'';$('epBtns').innerHTML='';
   $('frame').classList.remove('hide');$('frame').src=u;
