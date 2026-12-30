@@ -235,9 +235,10 @@ async function openFE(){
   $('epBtns').innerHTML=Array.from({length:20},(_,i)=>'<button class="chip" onclick="openFEEp('+(i+1)+')">'+(feUnlocked[i+1]?'EP '+(i+1):'🔒 EP '+(i+1))+'</button>').join('');
   $('rbody').innerHTML='<p>Episode 1 free. Baki episode Watch ad to unlock.</p>';
 }
-let luUnlocked={1:true}; const LU_TITLES={1:'Intimacy System Awakened',2:'The Premium Black Card',3:"The Influencer's Partner",4:'Campus Festival',5:'Seven Days',6:'His People',7:'Name Your Price',8:'The Kang Family Strikes',9:'The Cold Professor',10:'Her Test'};
+let luUnlocked={1:true,2:true,3:true,4:true,5:true};
+function luBlockUnlocked(){try{return localStorage.getItem('mridha-unlock-level-up-with-love-6')==='1'}catch(e){return false}} const LU_TITLES={1:'Intimacy System Awakened',2:'The Premium Black Card',3:"The Influencer's Partner",4:'Campus Festival',5:'Seven Days',6:'His People',7:'Name Your Price',8:'The Kang Family Strikes',9:'The Cold Professor',10:'Her Test'};
 async function openLUEp(ep){
-  if(!luUnlocked[ep]){ $('rbody').innerHTML='<p>⭐ Premium chapter</p><button class="btn" onclick="unlockLU('+ep+')">▶ Watch ad to unlock</button><p style="opacity:.8">Test version: ad placeholder, click korlei unlock hobe. Play Store version-e AdMob rewarded ad bosbe.</p>'; return; }
+  if(ep>=6&&!luBlockUnlocked()){ $('rbody').innerHTML='<p>⭐ Premium chapters</p><button class="btn" onclick="unlockLU('+ep+')">▶ Watch an ad to unlock Chapters 6-10</button><p style="opacity:.8">One short ad unlocks the next 5 chapters on this device.</p>'; return; }
   $('rbody').textContent='Loading chapter...';
   try{
     let pages=[];
@@ -249,15 +250,16 @@ async function openLUEp(ep){
       +(ep<10?'<button class="btn" onclick="openLUEp('+(ep+1)+')">Chapter '+(ep+1)+' →</button>':'')+'</p>';
   }catch(e){ $('rbody').textContent='Chapter could not load. Please try again.'; }
 }
-function unlockLU(ep){ luUnlocked[ep]=true; openLU(); openLUEp(ep); }
+async function unlockLU(ep){ try{ await loadScript(SITE+'/assets/house-ad.js'); }catch(e){}
+  if(window.HouseAdUnlock) HouseAdUnlock.watch('level-up-with-love',6,'Chapters 6-10',function(){ openLU(); openLUEp(ep); }); }
 async function openLU(){
   $('rtitle').textContent='Level Up With Love';$('frame').classList.add('hide');$('frame').src='about:blank';
   try{ await loadScript(SITE+'/novel/level-up-with-love/poster.js');
     if(window.LU_POSTER){const i=$('rimg');i.src=window.LU_POSTER;i.style.display='block';i.style.objectFit='contain';i.style.background='#070b16';i.style.width='100%';i.style.maxHeight='78vh';}
   }catch(e){}
   $('epNav').innerHTML='<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM</span>';
-  $('epBtns').innerHTML=Array.from({length:10},(_,i)=>'<button class="chip" onclick="openLUEp('+(i+1)+')">'+(luUnlocked[i+1]?'CH '+(i+1):'🔒 CH '+(i+1))+'</button>').join('');
-  $('rbody').innerHTML='<p>Chapter 1 free. Baki chapter Watch ad to unlock.</p>';
+  $('epBtns').innerHTML=Array.from({length:10},(_,i)=>'<button class="chip" onclick="openLUEp('+(i+1)+')">'+((i+1<=5||luBlockUnlocked())?'CH '+(i+1):'🔒 CH '+(i+1))+'</button>').join('');
+  $('rbody').innerHTML='<p>Chapters 1-5 free. Watch an ad to unlock Chapters 6-10.</p>';
 }
 function read(t,u){
   if(u==='forever-eighteen'){ depth++;history.pushState({view:'reader',title:t,depth:depth},'','#reader'); applyView('reader'); openFE(); return; }
