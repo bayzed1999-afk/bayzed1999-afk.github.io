@@ -19,6 +19,11 @@ nav button{background:transparent;color:#7dd3fc}nav button.on{background:#0284c7
 #detail img{width:100%;border-radius:16px;background:#0c4a6e;min-height:200px}.row{display:grid;gap:10px;margin-top:12px}
 iframe{width:100%;height:78vh;border:0;border-radius:12px;background:#fff}.hide{display:none}
 input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
+.readerbar{display:flex;align-items:center;gap:10px}.readerbar h2{flex:1;margin:8px 0;font-size:20px}
+#fsBtn{position:sticky;top:8px;float:right;z-index:20;background:#0284c7;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#reader:fullscreen{background:#041e33;overflow:auto;padding:12px}
+#reader:fullscreen iframe{height:calc(100vh - 90px)}
+.comiccard{padding:0;overflow:hidden}.comiccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0c4a6e}.comiccard div{padding:16px}
 </style></head><body>
 <header><h1>MRIDHATOON</h1><p>Comics • Wallpapers • Stories</p><input id="q" placeholder="Search..."></header>
 <main>
@@ -34,7 +39,7 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 
 <section id="stories" class="hide"><h2>Stories</h2><div class="chips" id="storyChips"></div><div id="storyList">Loading stories...</div></section>
 
-<section id="reader" class="hide"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><img id="rimg" style="width:100%;border-radius:16px;display:none"><div id="epNav" class="chips"></div><div id="rbody" style="line-height:1.75;font-size:17px;white-space:pre-wrap"></div><div class="row" id="epBtns"></div><iframe id="frame" class="hide"></iframe></section>
+<section id="reader" class="hide"><div class="readerbar"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><button id="fsBtn" onclick="toggleFS()" aria-label="Fullscreen" title="Fullscreen">⛶</button></div><img id="rimg" style="width:100%;border-radius:16px;display:none"><div id="epNav" class="chips"></div><div id="rbody" style="line-height:1.75;font-size:17px;white-space:pre-wrap"></div><div class="row" id="epBtns"></div><iframe id="frame" class="hide"></iframe></section>
 </main>
 <div id="detail"><button class="chip" onclick="goBack()">← Back</button><h2 id="dtitle"></h2><img id="dimg" alt="">
 <div class="row"><button class="btn" id="dl">Download in HD</button>
@@ -76,11 +81,29 @@ window.addEventListener('popstate',e=>{
 history.replaceState({view:'home',depth:0},'','#home');
 
 /* ---------- comics & stories ---------- */
-const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/chapter-4/'],
-['Zombie Earth Fantasy','Comic series',SITE+'/novel/zombie-earth-fantasy/'],
-['Hundred Days Fiancée','Comic series',SITE+'/novel/hundred-days-fiancee/'],
-['The Island That Smiles Back','Comic series',SITE+'/novel/the-island-that-smiles-back/']];
-$('comicList').innerHTML=comics.map(c=>`<div class="item"><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div>`).join('');
+const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/',''],
+['Zombie Earth Fantasy','Comic series • EP 27',SITE+'/novel/zombie-earth-fantasy/',SITE+'/novel/thumbs/zombie-earth-fantasy.jpg'],
+['Hundred Days Fiancée','Comic series • EP 15',SITE+'/novel/hundred-days-fiancee/',SITE+'/novel/thumbs/hundred-days-fiancee.jpg'],
+['The Island That Smiles Back','Comic series • EP 15',SITE+'/novel/the-island-that-smiles-back/',SITE+'/novel/thumbs/the-island-that-smiles-back.jpg'],
+['Borrowed Blade','Comic series • EP 14',SITE+'/novel/borrowed-blade/',SITE+'/novel/thumbs/borrowed-blade.jpg'],
+['Engineer Inherited Disaster','Comic series • EP 15',SITE+'/novel/engineer-inherited-disaster/',SITE+'/novel/thumbs/engineer-inherited-disaster.jpg'],
+['Master Whiskers Cat Mentor','Comic series • EP 15',SITE+'/novel/master-whiskers-cat-mentor/',SITE+'/novel/thumbs/master-whiskers-cat-mentor.jpg'],
+['Professor Nobody','Comic series • EP 14',SITE+'/novel/professor-nobody/',SITE+'/novel/thumbs/professor-nobody.jpg'],
+['Rooftop Blade Quiet Boy','Comic series • EP 14',SITE+'/novel/rooftop-blade-quiet-boy/',SITE+'/novel/thumbs/rooftop-blade-quiet-boy.jpg'],
+['Tiny King Reborn','Comic series • EP 14',SITE+'/novel/tiny-king-reborn/',SITE+'/novel/thumbs/tiny-king-reborn.jpg']];
+$('comicList').innerHTML=comics.map(c=>`<div class="item comiccard">${c[3]?`<img loading="lazy" src="${c[3]}" alt="${c[0]}">`:''}<div><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div></div>`).join('');
+/* fullscreen comic reading */
+async function toggleFS(){
+  try{
+    if(document.fullscreenElement){await document.exitFullscreen();}
+    else{await $('reader').requestFullscreen();}
+  }catch(e){alert('Fullscreen is not available in this browser. Open the app from Home screen and try again.');}
+}
+document.addEventListener('fullscreenchange',()=>{
+  const b=$('fsBtn');if(!b)return;
+  const on=!!document.fullscreenElement;
+  b.textContent=on?'⤢':'⛶';b.title=on?'Exit fullscreen':'Fullscreen';b.setAttribute('aria-label',b.title);
+});
 let storiesLoaded=false,STORY20=[],storyCat='All',epCounts={},curStory=null,curEp=1;
 
 const STORY_CATS=['All','Romance','Horror & Thriller','Life & Family','Complete Stories'];
