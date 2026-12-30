@@ -25,16 +25,16 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 <section id="home"><h2>Explore</h2><div class="list">
 <div class="item"><h3>📚 Comics</h3><p>Level Up With Love, Zombie Earth Fantasy and more.</p><button class="btn" onclick="show('comics')">Open Comics</button></div>
 <div class="item"><h3>🌸 Wallpapers</h3><p>Free HD wallpapers, updated from MridhaToon.</p><button class="btn" onclick="show('wallpapers')">Open Wallpapers</button></div>
-<div class="item"><h3>👻 Stories</h3><p>English horror stories.</p><button class="btn" onclick="show('stories')">Open Stories</button></div></div></section>
+<div class="item"><h3>👻 Stories</h3><p>20 ongoing stories in 10 categories, new episodes daily.</p><button class="btn" onclick="show('stories')">Open Stories</button></div></div></section>
 
 <section id="comics" class="hide"><h2>Comics</h2><div class="list" id="comicList"></div></section>
 
 <section id="wallpapers" class="hide"><h2>Wallpapers</h2><div class="chips" id="chips"></div><div class="grid" id="grid">Loading wallpapers...</div>
 <button class="btn" id="moreBtn" style="margin-top:14px" onclick="more()">Load more</button></section>
 
-<section id="stories" class="hide"><h2>Horror Stories</h2><div class="list" id="storyList"></div></section>
+<section id="stories" class="hide"><h2>Stories</h2><p style="opacity:.85">20 original stories in 10 categories — English. New episodes daily.</p><div class="chips" id="storyChips"></div><div id="storyList">Loading stories...</div></section>
 
-<section id="reader" class="hide"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><img id="rimg" style="width:100%;border-radius:16px;display:none"><div id="rbody" style="line-height:1.75;font-size:17px;white-space:pre-wrap"></div><iframe id="frame" class="hide"></iframe></section>
+<section id="reader" class="hide"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><img id="rimg" style="width:100%;border-radius:16px;display:none"><div id="epNav" class="chips"></div><div id="rbody" style="line-height:1.75;font-size:17px;white-space:pre-wrap"></div><div class="row" id="epBtns"></div><iframe id="frame" class="hide"></iframe></section>
 </main>
 <div id="detail"><button class="chip" onclick="goBack()">← Back</button><h2 id="dtitle"></h2><img id="dimg" alt="">
 <div class="row"><button class="btn" id="dl">Download in HD</button>
@@ -68,7 +68,7 @@ window.addEventListener('popstate',e=>{
   const st=e.state||{view:'home',depth:0};
   depth=st.depth||0;
   if(st.view==='detail'&&st.wp){openW(st.wp,true);}
-  else if(st.view==='story'&&window.STORIES){const x=window.STORIES[st.idx];$('rtitle').textContent=x.title;$('rimg').src=x.thumb;$('rimg').style.display='block';$('rbody').textContent=x.body;$('frame').classList.add('hide');applyView('reader');}
+  else if(st.view==='story'){openStory(st.slug,st.ep||1,true);}
   else if(st.view==='reader'&&st.url){$('rtitle').textContent=st.title||'';$('rimg').style.display='none';$('rbody').textContent='';$('frame').classList.remove('hide');$('frame').src=st.url;applyView('reader');}
   else applyView(st.view||'home');
 });
@@ -80,23 +80,67 @@ const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-u
 ['Hundred Days Fiancée','Comic series',SITE+'/novel/hundred-days-fiancee/'],
 ['The Island That Smiles Back','Comic series',SITE+'/novel/the-island-that-smiles-back/']];
 $('comicList').innerHTML=comics.map(c=>`<div class="item"><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div>`).join('');
-let storiesLoaded=false;
+let storiesLoaded=false,STORY20=[],storyCat='All',epCounts={},curStory=null,curEp=1;
 async function loadStories(){
   if(storiesLoaded)return; storiesLoaded=true;
-  $('storyList').innerHTML='Loading stories...';
-  try{await loadScript('stories.js');}catch(e){$('storyList').innerHTML='Stories could not load. Please reopen the app.';storiesLoaded=false;return;}
-  $('storyList').innerHTML=window.STORIES.map((st,i)=>`<div class="item" style="padding:0;overflow:hidden"><img src="${st.thumb}" style="width:100%;height:220px;object-fit:cover;display:block"><div style="padding:16px"><h3>${st.title}</h3><p>Horror • English • ${st.mins} min read</p><button class="btn" onclick="readStory(${i})">Read story</button></div></div>`).join('');
+  try{
+    await loadScript(SITE+'/stories/data20.js?v='+Date.now());
+    STORY20=window.STORIES20||[];
+    // probe episode files ep1.js, ep2.js ... counts per slug from file existence via HEAD of next files is costly;
+    // load episode index by probing sequentially until 404 (max 30)
+    let n=1; const counts={};
+    while(n<=30){
+      try{const r=await fetch(SITE+'/stories/ep'+n+'.js',{method:'HEAD'}); if(!r.ok)break;}catch(e){break;}
+      n++;
+    }
+    window.__maxEp=n-1;
+    // counts need slug presence: load only last two ep files to know who has latest
+    for(const k of [window.__maxEp,window.__maxEp-1]){
+      if(k>=1&&!window['EP'+k]){try{await loadScript(SITE+'/stories/ep'+k+'.js');}catch(e){}}
+    }
+    STORY20.forEach(st=>{
+      let c=window.__maxEp;
+      while(c>1&&!(window['EP'+c]&&window['EP'+c][st.slug]))c--;
+      epCounts[st.slug]=c;
+    });
+    const cats=['All',...new Set(STORY20.map(x=>x.category.en))];
+    $('storyChips').innerHTML=cats.map(c=>`<button class="chip ${c==='All'?'on':''}" data-c="${c}">${c}</button>`).join('');
+    document.querySelectorAll('#storyChips .chip').forEach(b=>b.onclick=()=>{storyCat=b.dataset.c;document.querySelectorAll('#storyChips .chip').forEach(x=>x.classList.toggle('on',x===b));renderStories();});
+    renderStories();
+  }catch(e){$('storyList').innerHTML='Stories could not load. Please reopen the app.';storiesLoaded=false;}
 }
-function readStory(i){
-  const st=window.STORIES[i];
-  $('rtitle').textContent=st.title;$('rimg').src=st.thumb;$('rimg').style.display='block';
-  $('rbody').textContent=st.body;$('frame').classList.add('hide');$('frame').src='about:blank';
-  depth++;history.pushState({view:'story',idx:i,depth:depth},'','#story-'+i);
+function renderStories(){
+  const list=STORY20.filter(st=>storyCat==='All'||st.category.en===storyCat);
+  // group by category like website when All
+  let html='',lastCat='';
+  list.forEach(st=>{
+    if(storyCat==='All'&&st.category.en!==lastCat){lastCat=st.category.en;html+=`<h3 style="margin:18px 0 10px">${lastCat}</h3>`;}
+    html+=`<div class="item" style="padding:0;overflow:hidden;margin-bottom:12px"><img loading="lazy" src="${SITE}/stories/thumbs/${st.slug}.jpg" style="width:100%;aspect-ratio:2/3;max-height:420px;object-fit:cover;display:block;background:#0c4a6e"><div style="padding:16px"><span class="chip on" style="display:inline-block;padding:4px 10px">EP ${epCounts[st.slug]||1}</span><h3 style="margin-top:10px">${st.title.en}</h3><p>${st.category.en} • English</p><p>${st.hook.en}</p><button class="btn" onclick="openStory('${st.slug}',1)">Read story</button></div></div>`;
+  });
+  $('storyList').innerHTML=html||'No stories found.';
+}
+async function openStory(slug,ep,fromHistory){
+  if(!STORY20.length){await loadStories();}
+  const st=STORY20.find(x=>x.slug===slug); if(!st)return;
+  curStory=st;curEp=ep||1;
+  if(!fromHistory){depth++;history.pushState({view:'story',slug:slug,ep:curEp,depth:depth},'','#story-'+slug+'-'+curEp);}
+  $('rtitle').textContent=st.title.en+' — Episode '+curEp;
+  $('rimg').src=SITE+'/stories/thumbs/'+slug+'.jpg';$('rimg').style.display='block';
+  $('frame').classList.add('hide');$('frame').src='about:blank';
+  const total=epCounts[slug]||1;
+  $('epNav').innerHTML=Array.from({length:total},(_,i)=>`<button class="chip ${i+1===curEp?'on':''}" onclick="openStory('${slug}',${i+1})">EP ${i+1}</button>`).join('');
+  $('rbody').textContent='Loading episode...';
   applyView('reader');
+  try{
+    if(!window['EP'+curEp])await loadScript(SITE+'/stories/ep'+curEp+'.js');
+    const paras=(window['EP'+curEp][slug]||{}).en||[];
+    $('rbody').textContent=paras.join('\n\n')||'Episode not available yet.';
+  }catch(e){$('rbody').textContent='Episode could not load. Please try again.';}
+  $('epBtns').innerHTML=(curEp>1?`<button class="btn" onclick="openStory('${slug}',${curEp-1})">← Previous episode</button>`:'')+(curEp<total?`<button class="btn" onclick="openStory('${slug}',${curEp+1})">Next episode →</button>`:'<p style="opacity:.85">Latest episode. New episode coming soon.</p>');
 }
 document.querySelectorAll('#comicList button').forEach(b=>b.onclick=()=>read(b.dataset.t,b.dataset.u));
 function read(t,u){
-  $('rtitle').textContent=t;$('rimg').style.display='none';$('rbody').textContent='';
+  $('rtitle').textContent=t;$('rimg').style.display='none';$('rbody').textContent='';$('epNav').innerHTML='';$('epBtns').innerHTML='';
   $('frame').classList.remove('hide');$('frame').src=u;
   depth++;history.pushState({view:'reader',title:t,url:u,depth:depth},'','#reader');
   applyView('reader');
