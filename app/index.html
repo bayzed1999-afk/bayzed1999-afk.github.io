@@ -82,7 +82,7 @@ window.addEventListener('popstate',e=>{
 if(!location.hash)history.replaceState({view:'home',depth:0},'','#home');
 
 /* ---------- comics & stories ---------- */
-const comics=[['Forever Eighteen','PREMIUM • Season 1 • EP 20','forever-eighteen','forever-eighteen'],['Stopover','PREMIUM • EP 10 • App only','stopover','stopover'],['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/','level-up-with-love'],
+const comics=[['Forever Eighteen','PREMIUM • Season 1 • EP 20','forever-eighteen','forever-eighteen'],['Stopover','PREMIUM • EP 10 • App only','stopover','stopover'],['Level Up With Love','PREMIUM • Chapters 1-10','level-up-with-love','level-up-with-love'],
 ['Zombie Earth Fantasy','Comic series • EP 27',SITE+'/novel/zombie-earth-fantasy/','zombie-earth-fantasy'],
 ['Hundred Days Fiancée','Comic series • EP 15',SITE+'/novel/hundred-days-fiancee/','hundred-days-fiancee'],
 ['The Island That Smiles Back','Comic series • EP 15',SITE+'/novel/the-island-that-smiles-back/','the-island-that-smiles-back'],
@@ -235,9 +235,34 @@ async function openFE(){
   $('epBtns').innerHTML=Array.from({length:20},(_,i)=>'<button class="chip" onclick="openFEEp('+(i+1)+')">'+(feUnlocked[i+1]?'EP '+(i+1):'🔒 EP '+(i+1))+'</button>').join('');
   $('rbody').innerHTML='<p>Episode 1 free. Baki episode Watch ad to unlock.</p>';
 }
+let luUnlocked={1:true}; const LU_TITLES={1:'Intimacy System Awakened',2:'The Premium Black Card',3:"The Influencer's Partner",4:'Campus Festival',5:'Seven Days',6:'His People',7:'Name Your Price',8:'The Kang Family Strikes',9:'The Cold Professor',10:'Her Test'};
+async function openLUEp(ep){
+  if(!luUnlocked[ep]){ $('rbody').innerHTML='<p>⭐ Premium chapter</p><button class="btn" onclick="unlockLU('+ep+')">▶ Watch ad to unlock</button><p style="opacity:.8">Test version: ad placeholder, click korlei unlock hobe. Play Store version-e AdMob rewarded ad bosbe.</p>'; return; }
+  $('rbody').textContent='Loading chapter...';
+  try{
+    let pages=[];
+    if(ep===1){ for(let i=1;i<=8;i++) await loadScript(SITE+'/novel/level-up-with-love/page'+i+'.js'); pages=[1,2,3,4,5,6,7,8].map(i=>window.LUWL_PAGES[i]); }
+    else if(ep<=4){ const n=ep===2?12:13, start=ep===2?1:0; for(let i=start;i<start+n;i++) await loadScript(SITE+'/novel/level-up-with-love/chapter-'+ep+'/page'+i+'.js'); const o=window['LUWL_CH'+ep+'_PAGES']||{}; pages=Object.keys(o).sort((a,b)=>a-b).map(k=>o[k]); }
+    else { await loadScript(SITE+'/novel/level-up-with-love/chapter-'+ep+'/pages.js'); pages=window['LUWL_CH'+ep]||[]; }
+    $('rbody').innerHTML='<h3>Chapter '+ep+' — '+LU_TITLES[ep]+'</h3>'+pages.map(src=>'<img src="'+src+'" style="width:100%;display:block;margin:0 auto;background:#070b16">').join('')
+      +'<p>'+(ep>1?'<button class="btn" onclick="openLUEp('+(ep-1)+')">← Chapter '+(ep-1)+'</button> ':'')
+      +(ep<10?'<button class="btn" onclick="openLUEp('+(ep+1)+')">Chapter '+(ep+1)+' →</button>':'')+'</p>';
+  }catch(e){ $('rbody').textContent='Chapter could not load. Please try again.'; }
+}
+function unlockLU(ep){ luUnlocked[ep]=true; openLU(); openLUEp(ep); }
+async function openLU(){
+  $('rtitle').textContent='Level Up With Love';$('frame').classList.add('hide');$('frame').src='about:blank';
+  try{ await loadScript(SITE+'/novel/level-up-with-love/poster.js');
+    if(window.LU_POSTER){const i=$('rimg');i.src=window.LU_POSTER;i.style.display='block';i.style.objectFit='contain';i.style.background='#070b16';i.style.width='100%';i.style.maxHeight='78vh';}
+  }catch(e){}
+  $('epNav').innerHTML='<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM</span>';
+  $('epBtns').innerHTML=Array.from({length:10},(_,i)=>'<button class="chip" onclick="openLUEp('+(i+1)+')">'+(luUnlocked[i+1]?'CH '+(i+1):'🔒 CH '+(i+1))+'</button>').join('');
+  $('rbody').innerHTML='<p>Chapter 1 free. Baki chapter Watch ad to unlock.</p>';
+}
 function read(t,u){
   if(u==='forever-eighteen'){ depth++;history.pushState({view:'reader',title:t,depth:depth},'','#reader'); applyView('reader'); openFE(); return; }
   if(u==='stopover'){ depth++;history.pushState({view:'reader',title:t,depth:depth},'','#reader'); applyView('reader'); openStopover(); return; }
+  if(u==='level-up-with-love'){ depth++;history.pushState({view:'reader',title:t,depth:depth},'','#reader'); applyView('reader'); openLU(); return; }
   $('rtitle').textContent=t;$('rimg').style.display='none';$('rbody').textContent='';$('epNav').innerHTML=t==='Level Up With Love'?'<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM</span>':'';$('epBtns').innerHTML='';
   $('frame').classList.remove('hide');$('frame').src=u;
   depth++;history.pushState({view:'reader',title:t,url:u,depth:depth},'','#reader');
@@ -415,6 +440,7 @@ if(new URLSearchParams(location.search).get('install')==='1'){setTimeout(()=>{if
   read=function(t,u){save({view:'reader',title:t,url:u,series:u});_read(t,u);};
   const _fe=openFEEp; openFEEp=function(ep){save({view:'reader',series:'forever-eighteen',ep:ep});return _fe(ep);};
   const _so=openStopoverEp; openStopoverEp=function(ep){save({view:'reader',series:'stopover',ep:ep});return _so(ep);};
+   const _lu=openLUEp; openLUEp=function(ep){save({view:'reader',series:'level-up-with-love',ep:ep});return _lu(ep);};
   const _story=openStory; openStory=function(slug,ep,fh){save({view:'reader',series:'story',slug:slug,ep:ep});return _story(slug,ep,fh);};
   const _complete=openComplete; openComplete=function(slug,fh){save({view:'reader',series:'complete',slug:slug});return _complete(slug,fh);};
   // restore after reload / pull-refresh
@@ -423,6 +449,7 @@ if(new URLSearchParams(location.search).get('install')==='1'){setTimeout(()=>{if
   function go(){
     if(st.view==='reader'&&st.series==='forever-eighteen'){applyView('reader');openFE().then(()=>{if(st.ep>1)openFEEp(st.ep)});}
     else if(st.view==='reader'&&st.series==='stopover'){applyView('reader');loadScript('stopover-cover.js').then(()=>{openStopover();if(st.ep>1)openStopoverEp(st.ep)});}
+     else if(st.view==='reader'&&st.series==='level-up-with-love'){applyView('reader');openLU().then(()=>{if(st.ep>1)openLUEp(st.ep)});}
     else if(st.view==='reader'&&st.series==='story'&&st.slug){openStory(st.slug,st.ep||1,true);}
     else if(st.view==='reader'&&st.series==='complete'&&st.slug){openComplete(st.slug,true);}
     else if(st.view==='reader'&&st.url&&st.url.startsWith('http')){read(st.title||'Comic',st.url);}
