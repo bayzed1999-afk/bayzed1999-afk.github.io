@@ -11,7 +11,7 @@ main{padding:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{border:0;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.55}
 .btn{background:#0284c7;color:#fff;width:100%}.gold{background:transparent;color:#fbbf24;border:2px solid #fbbf24;width:100%}
-.chips{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.chip{background:#07304f;color:#bae6fd;white-space:nowrap}.chip.on{background:#38bdf8;color:#082f49}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}.chip{background:#07304f;color:#bae6fd;white-space:nowrap;padding:10px 12px;font-size:14px}.chip.on{background:#38bdf8;color:#082f49}
 nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;background:#03263f;padding:8px;gap:8px;z-index:6}
 nav button{background:transparent;color:#7dd3fc}nav button.on{background:#0284c7;color:#fff}
 .list{display:grid;gap:12px}.item{background:#07304f;border-radius:16px;padding:16px}.item h3{margin:0 0 6px}.item p{margin:0 0 12px;opacity:.85}
@@ -32,7 +32,7 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 <section id="wallpapers" class="hide"><h2>Wallpapers</h2><div class="chips" id="chips"></div><div class="grid" id="grid">Loading wallpapers...</div>
 <button class="btn" id="moreBtn" style="margin-top:14px" onclick="more()">Load more</button></section>
 
-<section id="stories" class="hide"><h2>Stories</h2><p style="opacity:.85">Ongoing stories with new episodes daily, plus complete stories you can finish in one sitting — English.</p><div class="chips" id="storyChips"></div><div id="storyList">Loading stories...</div></section>
+<section id="stories" class="hide"><h2>Stories</h2><div class="chips" id="storyChips"></div><div id="storyList">Loading stories...</div></section>
 
 <section id="reader" class="hide"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><img id="rimg" style="width:100%;border-radius:16px;display:none"><div id="epNav" class="chips"></div><div id="rbody" style="line-height:1.75;font-size:17px;white-space:pre-wrap"></div><div class="row" id="epBtns"></div><iframe id="frame" class="hide"></iframe></section>
 </main>
