@@ -81,7 +81,7 @@ window.addEventListener('popstate',e=>{
 history.replaceState({view:'home',depth:0},'','#home');
 
 /* ---------- comics & stories ---------- */
-const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/','level-up-with-love'],
+const comics=[['Stopover','PREMIUM • EP 10 • App only','stopover','stopover'],['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/','level-up-with-love'],
 ['Zombie Earth Fantasy','Comic series • EP 27',SITE+'/novel/zombie-earth-fantasy/','zombie-earth-fantasy'],
 ['Hundred Days Fiancée','Comic series • EP 15',SITE+'/novel/hundred-days-fiancee/','hundred-days-fiancee'],
 ['The Island That Smiles Back','Comic series • EP 15',SITE+'/novel/the-island-that-smiles-back/','the-island-that-smiles-back'],
@@ -92,7 +92,7 @@ const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-u
 ['Rooftop Blade Quiet Boy','Comic series • EP 14',SITE+'/novel/rooftop-blade-quiet-boy/','rooftop-blade-quiet-boy'],
 ['Tiny King Reborn','Comic series • EP 14',SITE+'/novel/tiny-king-reborn/','tiny-king-reborn']];
 $('comicList').innerHTML=comics.map(c=>`<div class="item comiccard">${c[3]?`<div class="thumbwrap"><img loading="lazy" data-slug="${c[3]}" alt="${c[0]}">${c[1].startsWith('PREMIUM')?'<span class="premiumbadge">⭐ PREMIUM</span>':''}</div>`:''}<div><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div></div>`).join('');
-loadScript(SITE+'/novel/thumbs.js').then(()=>{document.querySelectorAll('#comicList img[data-slug]').forEach(i=>{const t=(window.SERIES_THUMBS||{})[i.dataset.slug];if(t)i.src=t;else i.remove();});}).catch(()=>{});
+loadScript('stopover-cover.js').then(()=>{const i=document.querySelector('#comicList img[data-slug="stopover"]');if(i&&window.STOPOVER_COVER)i.src=window.STOPOVER_COVER;}).catch(()=>{});loadScript(SITE+'/novel/thumbs.js').then(()=>{document.querySelectorAll('#comicList img[data-slug]').forEach(i=>{const t=(window.SERIES_THUMBS||{})[i.dataset.slug];if(t)i.src=t;else i.remove();});}).catch(()=>{});
 /* fullscreen comic reading */
 async function toggleFS(){
   try{
@@ -196,7 +196,24 @@ async function openStory(slug,ep,fromHistory){
   $('epBtns').innerHTML=(curEp>1?`<button class="btn" onclick="openStory('${slug}',${curEp-1})">← Previous episode</button>`:'')+(curEp<total?`<button class="btn" onclick="openStory('${slug}',${curEp+1})">Next episode →</button>`:'<p style="opacity:.85">Latest episode. New episode coming soon.</p>');
 }
 document.querySelectorAll('#comicList button').forEach(b=>b.onclick=()=>read(b.dataset.t,b.dataset.u));
+let stopUnlocked={1:true};
+async function openStopoverEp(ep){
+  if(!stopUnlocked[ep]){ $('rbody').innerHTML='<p>⭐ Premium episode</p><button class="btn" onclick="unlockStopover('+ep+')">▶ Watch ad to unlock</button><p style="opacity:.8">Test version: ad placeholder, click korlei unlock hobe. Play Store version-e AdMob rewarded ad bosbe.</p>'; return; }
+  $('rbody').textContent='Loading episode...';
+  try{ await loadScript('stopover-ep'+ep+'.js'); const pages=window['STOPOVER_EP'+ep]||[];
+    $('rbody').innerHTML=pages.map(src=>'<img src="'+src+'" style="width:100%;display:block;border-radius:8px;margin:0 0 10px">').join('');
+  }catch(e){$('rbody').textContent='Episode could not load. Please try again.';}
+}
+function unlockStopover(ep){ stopUnlocked[ep]=true; openStopover(); openStopoverEp(ep); }
+function openStopover(){
+  $('rtitle').textContent='Stopover';$('frame').classList.add('hide');$('frame').src='about:blank';
+  if(window.STOPOVER_COVER){$('rimg').src=window.STOPOVER_COVER;$('rimg').style.display='block';}
+  $('epNav').innerHTML='<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM • App only</span>';
+  $('epBtns').innerHTML=Array.from({length:10},(_,i)=>'<button class="chip" onclick="openStopoverEp('+(i+1)+')">'+(stopUnlocked[i+1]?'EP '+(i+1):'🔒 EP '+(i+1))+'</button>').join('');
+  $('rbody').innerHTML='<p>Episode 1 free. Baki episode Watch ad to unlock.</p>';
+}
 function read(t,u){
+  if(u==='stopover'){ depth++;history.pushState({view:'reader',title:t,depth:depth},'','#reader'); applyView('reader'); openStopover(); return; }
   $('rtitle').textContent=t;$('rimg').style.display='none';$('rbody').textContent='';$('epNav').innerHTML=t==='Level Up With Love'?'<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM</span>':'';$('epBtns').innerHTML='';
   $('frame').classList.remove('hide');$('frame').src=u;
   depth++;history.pushState({view:'reader',title:t,url:u,depth:depth},'','#reader');
