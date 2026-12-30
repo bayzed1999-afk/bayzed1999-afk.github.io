@@ -1,3 +1,3 @@
-const C='mridhatoon-v3';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json'])))});
+const C='mridhatoon-v4';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k))))));
 self.addEventListener('fetch',e=>{if(e.request.url.includes('mridhatoon.com/wallpapers'))return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
