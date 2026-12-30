@@ -33,9 +33,9 @@ var loaded={};
 function loadScript(src,cb){if(loaded[src])return cb();var sc=document.createElement('script');sc.src=src;sc.onload=function(){loaded[src]=1;cb()};sc.onerror=cb;document.head.appendChild(sc)}
 function pad(x){return String(x).padStart(2,'0')}
 function ensureThumbs(list,cb){var srcs=[];list.forEach(function(w){if(w.hd){var t='th/th-'+pad(Math.floor(w.idx/50)+1)+'.js';if(srcs.indexOf(t)<0)srcs.push(t)}else if(w.wp&&!(window.PV||{})[w.wp])srcs.push('pv/pv-'+String(w.wp).padStart(3,'0')+'.js')});(function next(i){if(i>=srcs.length)return cb();loadScript(srcs[i],function(){next(i+1)})})(0)}
-window.dlHD=function(name,idx,btn){btn.textContent='Loading HD...';loadScript(([1,2,3,6,7,8,16,17,18].indexOf(Math.floor(idx/10)+1)>=0?'hd/hd-'+pad(Math.floor(idx/10)+1):'hd2/hd2-'+pad(Math.floor(idx/15)+1))+'.js',function(){var a=document.createElement('a');a.href=(window.HD||{})[name];a.download='mridhatoon-'+name+'-1080x1920.'+((window.HD[name]||'').indexOf('webp')>0?'webp':'jpg');document.body.appendChild(a);a.click();a.remove();btn.textContent='Click here to download HD quality'})};
+window.dlHD=function(name,idx,btn){btn.textContent='Loading HD...';loadScript(([1,2,3,6,7,8,16,17,18].indexOf(Math.floor(idx/10)+1)>=0?'hd/hd-'+pad(Math.floor(idx/10)+1):'hd2/hd2-'+pad(Math.floor(idx/15)+1))+'.js',function(){var a=document.createElement('a');a.href=(window.HD||{})[name];a.download='mridhatoon-'+name+'-1080x1920.'+((window.HD[name]||'').indexOf('webp')>0?'webp':'jpg');document.body.appendChild(a);a.click();a.remove();btn.textContent='Download in HD'})};
 window.HDCACHE={};
-window.dlWP=function(num,name,wide,btn){function save(src){var a=document.createElement('a');a.href=src;a.download='mridhatoon-'+name+'-'+(wide?'3840x2160':'1080x1920')+'.jpg';document.body.appendChild(a);a.click();a.remove();btn.textContent='Click here to download HD quality'}
+window.dlWP=function(num,name,wide,btn){function save(src){var a=document.createElement('a');a.href=src;a.download='mridhatoon-'+name+'-'+(wide?'3840x2160':'1080x1920')+'.jpg';document.body.appendChild(a);a.click();a.remove();btn.textContent=wide?'Download in 4K':'Download in HD'}
 if(window.HDCACHE[num])return save(window.HDCACHE[num]);
 btn.textContent='Loading HD...';var before=window.WALLPAPERS.length;
 loadScript('wp-'+(num<100?String(num).padStart(2,'0'):num)+'.js',function(){var src='';for(var i=window.WALLPAPERS.length-1;i>=before;i--){if(window.WALLPAPERS[i].src)src=window.WALLPAPERS[i].src}window.WALLPAPERS.length=before;window.HDCACHE[num]=src;save(src)})};
@@ -45,7 +45,7 @@ function wpShow(){var e=document.getElementById('wpload');if(e)e.style.display='
  var slice=L.slice((page-1)*PAGE,page*PAGE);g.innerHTML='';
  slice.forEach(function(w){var d=document.createElement('div');d.className='card'+(w.wide?' wide':'');
   var thumb=w.hd?((window.TH||{})[w.name]||''): ((window.PV||{})[w.wp]||'');
-  var dl=w.hd?'<a class="dl" href="javascript:void(0)" onclick="dlHD(\''+w.name+'\','+w.idx+',this)">Click here to download HD quality</a>':'<a class="dl" href="javascript:void(0)" onclick="dlWP('+w.wp+',\''+w.name+'\','+(w.wide?1:0)+',this)">Click here to download HD quality</a>';
+  var dl=w.hd?'<a class="dl" href="javascript:void(0)" onclick="dlHD(\''+w.name+'\','+w.idx+',this)">Download in HD</a>':'<a class="dl" href="javascript:void(0)" onclick="dlWP('+w.wp+',\''+w.name+'\','+(w.wide?1:0)+',this)">'+(w.wide?'Download in 4K':'Download in HD')+'</a>';
   d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" data-name="'+w.name+'" data-wp="'+(w.wp||'')+'" src="'+thumb+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span>'+dl;
   g.appendChild(d);});
  ensureThumbs(slice,function(){wpHide();slice.forEach(function(w){var im=g.querySelector('img[data-name="'+w.name+'"]');if(!im)return;if(w.hd){if(!im.src.startsWith('data:'))im.src=(window.TH||{})[w.name]||im.src}else if(w.wp){im.src=(window.PV||{})[w.wp]||im.src}})});
