@@ -23,7 +23,7 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 #fsBtn{position:sticky;top:8px;float:right;z-index:20;background:#0284c7;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 #reader:fullscreen{background:#041e33;overflow:auto;padding:12px}
 #reader:fullscreen iframe{height:calc(100vh - 90px)}
-.comiccard{padding:0;overflow:hidden}.comiccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0c4a6e}.comiccard div{padding:16px}
+.comiccard{padding:0;overflow:hidden}.comiccard>.thumbwrap{position:relative;padding:0}.premiumbadge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#451a03;font-weight:800;font-size:12px;letter-spacing:1px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.comiccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0c4a6e}.comiccard div{padding:16px}
 </style></head><body>
 <header><h1>MRIDHATOON</h1><p>Comics • Wallpapers • Stories</p><input id="q" placeholder="Search..."></header>
 <main>
@@ -81,7 +81,7 @@ window.addEventListener('popstate',e=>{
 history.replaceState({view:'home',depth:0},'','#home');
 
 /* ---------- comics & stories ---------- */
-const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/',''],
+const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-up-with-love/','level-up-with-love'],
 ['Zombie Earth Fantasy','Comic series • EP 27',SITE+'/novel/zombie-earth-fantasy/','zombie-earth-fantasy'],
 ['Hundred Days Fiancée','Comic series • EP 15',SITE+'/novel/hundred-days-fiancee/','hundred-days-fiancee'],
 ['The Island That Smiles Back','Comic series • EP 15',SITE+'/novel/the-island-that-smiles-back/','the-island-that-smiles-back'],
@@ -91,7 +91,7 @@ const comics=[['Level Up With Love','PREMIUM • Chapter 4',SITE+'/novel/level-u
 ['Professor Nobody','Comic series • EP 14',SITE+'/novel/professor-nobody/','professor-nobody'],
 ['Rooftop Blade Quiet Boy','Comic series • EP 14',SITE+'/novel/rooftop-blade-quiet-boy/','rooftop-blade-quiet-boy'],
 ['Tiny King Reborn','Comic series • EP 14',SITE+'/novel/tiny-king-reborn/','tiny-king-reborn']];
-$('comicList').innerHTML=comics.map(c=>`<div class="item comiccard">${c[3]?`<img loading="lazy" data-slug="${c[3]}" alt="${c[0]}">`:''}<div><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div></div>`).join('');
+$('comicList').innerHTML=comics.map(c=>`<div class="item comiccard">${c[3]?`<div class="thumbwrap"><img loading="lazy" data-slug="${c[3]}" alt="${c[0]}">${c[1].startsWith('PREMIUM')?'<span class="premiumbadge">⭐ PREMIUM</span>':''}</div>`:''}<div><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn" data-t="${c[0]}" data-u="${c[2]}">Read now</button></div></div>`).join('');
 loadScript(SITE+'/novel/thumbs.js').then(()=>{document.querySelectorAll('#comicList img[data-slug]').forEach(i=>{const t=(window.SERIES_THUMBS||{})[i.dataset.slug];if(t)i.src=t;else i.remove();});}).catch(()=>{});
 /* fullscreen comic reading */
 async function toggleFS(){
@@ -197,7 +197,7 @@ async function openStory(slug,ep,fromHistory){
 }
 document.querySelectorAll('#comicList button').forEach(b=>b.onclick=()=>read(b.dataset.t,b.dataset.u));
 function read(t,u){
-  $('rtitle').textContent=t;$('rimg').style.display='none';$('rbody').textContent='';$('epNav').innerHTML='';$('epBtns').innerHTML='';
+  $('rtitle').textContent=t;$('rimg').style.display='none';$('rbody').textContent='';$('epNav').innerHTML=t==='Level Up With Love'?'<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM</span>':'';$('epBtns').innerHTML='';
   $('frame').classList.remove('hide');$('frame').src=u;
   depth++;history.pushState({view:'reader',title:t,url:u,depth:depth},'','#reader');
   applyView('reader');
