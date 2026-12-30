@@ -90,14 +90,16 @@ function read(t,u){
   applyView('reader');
 }
 
-/* ---------- wallpaper categories: All / Beauty / Nature / Action / Romantic / Desktop ---------- */
-const CATS=['All','Beauty','Nature','Action','Romantic','Desktop'];
+/* ---------- wallpaper categories: All / Beauty / Nature / Action / Desktop ----------
+   Romantic hidden for now (no romantic/couple wallpapers yet); re-add chip + return below later. */
+const CATS=['All','Beauty','Nature','Action','Desktop'];
 function appCat(w){
   if(w.cat==='Desktop'||w.wide)return 'Desktop';
   const t=(w.title+' '+w.cat+' '+w.name).toLowerCase();
   if(/samurai|gangster|sword|dragon|pirate|ronin|mecha|storm|lightning|dark queen|zombie|ghost|hero|king|alex|jun-hyuk|warrior|battle|neon idol|cyber|futuristic/.test(t))return 'Action';
   if(/sunflower|cherry|blossom|maple|beach|ocean|forest|nature|peach|sakura|snow|earth|desert|butterfly|star moon|moon goddess|ice crystal|lotus|rainy|grass|park|yuki|autumn|under the maple|emerald snake|sky|island/.test(t))return 'Nature';
-  if(/cafe|moment|rooftop golden|train window|evening market|walking street|rose|dawn pink|pink|love|babysitting|harem|bakery|bookstore|harpist|reading|strawberry|cat cafe|mint bubbles/.test(t))return 'Romantic';
+  if(/rose|dawn pink/.test(t))return 'Nature'; /* was Romantic */
+  if(/cafe|moment|rooftop golden|train window|evening market|walking street|pink|love|babysitting|harem|bakery|bookstore|harpist|reading|strawberry|cat cafe|mint bubbles/.test(t))return 'Beauty'; /* was Romantic */
   return 'Beauty';
 }
 function match(w){
