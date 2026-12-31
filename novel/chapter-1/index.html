@@ -178,7 +178,7 @@ function render(){
   if(i===9||i===19){const ad=document.createElement("div");ad.className="ad";ad.textContent=T[lang].ad;s.appendChild(ad);}
   const d=document.createElement("section");d.className="panel "+p[1];
   const txt=lang==="en"?p[7]:lang==="bn"?p[8]:p[9];
-  d.innerHTML=`<img loading="lazy" alt="Panel ${i+1}" src="${window.COMIC_IMGS[p[0]]}" style="object-position:${p[2]};transform:scale(${p[3]});filter:${p[4]||"none"}"><div class="${p[5]} ${p[6]}">${txt}</div>`;
+  d.innerHTML=`<img loading="lazy" alt="Panel ${i+1}" src="${window.COMIC_IMGS[p[0]]}" style="object-position:${p[2]};transform:scale(${p[3]});filter:${p[4]||"none"}" decoding="async"><div class="${p[5]} ${p[6]}">${txt}</div>`;
   s.appendChild(d);
  });
  const v=document.createElement("section");v.className="vote";
