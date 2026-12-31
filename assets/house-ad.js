@@ -10,7 +10,23 @@
   var TALK_SUBJECT='I want a website like MridhaToon';
   var scriptDir=(document.currentScript&&document.currentScript.src||'').replace(/[^/]*$/,'');
   function key(s,b){return 'mridha-unlock-'+s+'-'+b}
-  function isUnlocked(s,b){try{return localStorage.getItem(key(s,b))==='1'}catch(e){return false}}
+  /* Device memory: remember HOW FAR this device has unlocked per series
+     (highest episode), restored on every load, website + app same origin.
+     Stored in localStorage with a 1-year cookie mirror as backup. This is
+     per device/browser — clearing site data or another browser re-locks;
+     IP cannot be used (shared/changing, and static hosting has no server). */
+  function uptoKey(s){return 'mridha-unlocked-upto-'+s}
+  function cookieGet(s){var m=document.cookie.match(new RegExp('(?:^|; )mridha_unlock_'+s.replace(/-/g,'_')+'=(\\d+)'));return m?parseInt(m[1],10):0}
+  function highest(s){var h=0;try{h=parseInt(localStorage.getItem(uptoKey(s))||'0',10)||0}catch(e){}
+    if(!h){for(var b=6;b<=200;b+=5){try{if(localStorage.getItem(key(s,b))==='1')h=Math.max(h,b+4)}catch(e){}}}
+    var c=cookieGet(s); if(c>h){h=c;try{localStorage.setItem(uptoKey(s),String(h))}catch(e){}}
+    return h}
+  function remember(s,block){var h=Math.max(highest(s),block+4);
+    try{localStorage.setItem(key(s,block),'1');localStorage.setItem(uptoKey(s),String(h))}catch(e){}
+    try{document.cookie='mridha_unlock_'+s.replace(/-/g,'_')+'='+h+';path=/;max-age=31536000;SameSite=Lax'}catch(e){}
+    return h}
+  function isUnlocked(s,b){try{if(localStorage.getItem(key(s,b))==='1')return true}catch(e){}
+    return highest(s)>=b+4}
   function watch(series,block,label,onDone){
     /* Stay exactly where the reader was: remember scroll position before the
        ad, and restore it after unlock renders (gate hides + pages load change
@@ -45,7 +61,7 @@
     document.addEventListener('visibilitychange',function(){
       if(!document.hidden&&!done&&v.paused&&v.currentTime>0&&!v.ended)v.play().catch(function(){}); });
     function finish(){ if(done)return; done=true;
-      try{localStorage.setItem(key(series,block),'1')}catch(e){}
+      remember(series,block);
       ov.remove(); if(onDone)onDone();
       /* Render in place: keep restoring the saved position while episode
          pages/images load and page height settles; stop the moment the
@@ -70,5 +86,5 @@
       s.onload=start; s.onerror=function(){c.textContent='Tap to retry'};
       document.head.appendChild(s); }
   }
-  window.HouseAdUnlock={isUnlocked:isUnlocked,watch:watch};
+  window.HouseAdUnlock={isUnlocked:isUnlocked,watch:watch,highest:highest};
 })();

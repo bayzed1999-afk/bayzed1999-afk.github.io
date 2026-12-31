@@ -198,7 +198,7 @@ async function openStory(slug,ep,fromHistory){
 }
 document.querySelectorAll('#comicList button').forEach(b=>b.onclick=()=>read(b.dataset.t,b.dataset.u));
 let stopUnlocked={1:true,2:true,3:true,4:true,5:true};
-function blockUnlocked(series,block){try{return localStorage.getItem('mridha-unlock-'+series+'-'+block)==='1'}catch(e){return false}}
+function unlockedUpto(series){var h=0;try{h=parseInt(localStorage.getItem('mridha-unlocked-upto-'+series)||'0',10)||0}catch(e){}if(!h){for(var b=6;b<=200;b+=5){try{if(localStorage.getItem('mridha-unlock-'+series+'-'+b)==='1')h=Math.max(h,b+4)}catch(e){}}}var m=document.cookie.match(new RegExp('(?:^|; )mridha_unlock_'+series.replace(/-/g,'_')+'=(\\d+)'));if(m)h=Math.max(h,parseInt(m[1],10));return h}function blockUnlocked(series,block){try{if(localStorage.getItem('mridha-unlock-'+series+'-'+block)==='1')return true}catch(e){}return unlockedUpto(series)>=block+4}
 async function openStopoverEp(ep){
   if(ep>=6&&!blockUnlocked('stopover',6)){ $('rbody').innerHTML='<p>⭐ Premium episodes</p><button class="btn" onclick="unlockStopover('+ep+')">▶ Watch an ad to unlock Episodes 6-10</button><p style="opacity:.8">One short ad unlocks the next 5 episodes on this device.</p>'; return; }
   $('rbody').textContent='Loading episode...';
@@ -240,7 +240,7 @@ async function openFE(){
   $('rbody').innerHTML='<p>Episodes 1-5 free. Watch an ad to unlock the next 5 episodes.</p>';
 }
 let luUnlocked={1:true,2:true,3:true,4:true,5:true};
-function luBlockUnlocked(){try{return localStorage.getItem('mridha-unlock-level-up-with-love-6')==='1'}catch(e){return false}} const LU_TITLES={1:'Intimacy System Awakened',2:'The Premium Black Card',3:"The Influencer's Partner",4:'Campus Festival',5:'Seven Days',6:'His People',7:'Name Your Price',8:'The Kang Family Strikes',9:'The Cold Professor',10:'Her Test'};
+function luBlockUnlocked(){return blockUnlocked('level-up-with-love',6)} const LU_TITLES={1:'Intimacy System Awakened',2:'The Premium Black Card',3:"The Influencer's Partner",4:'Campus Festival',5:'Seven Days',6:'His People',7:'Name Your Price',8:'The Kang Family Strikes',9:'The Cold Professor',10:'Her Test'};
 async function openLUEp(ep){
   if(ep>=6&&!luBlockUnlocked()){ $('rbody').innerHTML='<p>⭐ Premium chapters</p><button class="btn" onclick="unlockLU('+ep+')">▶ Watch an ad to unlock Chapters 6-10</button><p style="opacity:.8">One short ad unlocks the next 5 chapters on this device.</p>'; return; }
   $('rbody').textContent='Loading chapter...';
