@@ -11,7 +11,7 @@ main{padding:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{border:0;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.55}
 .btn{background:#0284c7;color:#fff;width:100%}.gold{background:transparent;color:#fbbf24;border:2px solid #fbbf24;width:100%}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}.chip{background:#07304f;color:#bae6fd;white-space:nowrap;padding:10px 12px;font-size:14px}.chip.on{background:#38bdf8;color:#082f49}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px}.chip{background:#07304f;color:#bae6fd;white-space:nowrap;padding:8px 10px;font-size:13px}.persbanner{display:none;text-align:center;background:linear-gradient(135deg,#075985,#07304f);border:1px solid #38bdf888;border-radius:16px;padding:16px 12px;margin-bottom:14px}.persbanner b{font-size:18px;display:block;margin-bottom:6px}.persbanner p{opacity:.85;margin:0 0 12px}.wa{display:inline-block;background:#25d366;color:#052e16;font-weight:900;padding:11px 22px;border-radius:999px;text-decoration:none}.pers{font-size:12px;opacity:.85;padding:0 8px 8px;text-align:center}.pers .wa{display:block;margin-top:7px;padding:8px 6px;font-size:13px}.persdetail{display:none;text-align:center;background:#07304f;border:1px solid #38bdf888;border-radius:16px;padding:14px 12px;margin-top:12px}.persdetail p{margin:0 0 10px}.chip.on{background:#38bdf8;color:#082f49}
 nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;background:#03263f;padding:8px;gap:8px;z-index:6}
 nav button{background:transparent;color:#7dd3fc}nav button.on{background:#0284c7;color:#fff}
 .list{display:grid;gap:12px}.item{background:#07304f;border-radius:16px;padding:16px}.item h3{margin:0 0 6px}.item p{margin:0 0 12px;opacity:.85}
@@ -35,14 +35,14 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 
 <section id="comics" class="hide"><h2>Comics</h2><div class="list" id="comicList"></div></section>
 
-<section id="wallpapers" class="hide"><h2>Wallpapers</h2><div class="chips" id="chips"></div><div class="grid" id="grid">Loading wallpapers...</div>
+<section id="wallpapers" class="hide"><h2>Wallpapers</h2><div class="chips" id="chips"></div><div class="persbanner" id="persBanner"><b>✨ Personalised Donghua Look ✨</b><p>Send your picture to get your donghua look</p><a class="wa" href="https://wa.me/966595380849?text=Hi%2C%20I%20want%20my%20donghua%20look%20wallpaper.%20Sending%20my%20picture." target="_blank" rel="noopener">💬 Send on WhatsApp</a></div><div class="grid" id="grid">Loading wallpapers...</div>
 <button class="btn" id="moreBtn" style="margin-top:14px" onclick="more()">Load more</button></section>
 
 <section id="stories" class="hide"><h2>Stories</h2><div class="chips" id="storyChips"></div><div id="storyList">Loading stories...</div></section>
 
 <section id="reader" class="hide"><div class="readerbar"><button class="chip" onclick="goBack()">← Back</button><h2 id="rtitle"></h2><button id="fsBtn" onclick="toggleFS()" aria-label="Fullscreen" title="Fullscreen">⛶</button></div><img id="rimg" style="width:100%;border-radius:16px;display:none"><div id="epNav" class="chips"></div><div id="rbody" style="line-height:1.75;font-size:17px;white-space:pre-wrap"></div><div class="row" id="epBtns"></div><iframe id="frame" class="hide"></iframe></section>
 </main>
-<div id="detail"><button class="chip" onclick="goBack()">← Back</button><h2 id="dtitle"></h2><img id="dimg" alt="">
+<div id="detail"><button class="chip" onclick="goBack()">← Back</button><h2 id="dtitle"></h2><img id="dimg" alt=""><div class="persdetail" id="persDetail"><p>Send your picture to get your donghua look</p><a class="wa" href="https://wa.me/966595380849?text=Hi%2C%20I%20want%20my%20donghua%20look%20wallpaper.%20Sending%20my%20picture." target="_blank" rel="noopener">💬 Send on WhatsApp</a></div>
 <div class="row"><button class="btn" id="dl">Download in HD</button>
 <button class="gold" id="adDl" onclick="downloadFull()">▶ Watch ad to download Full HD</button>
 <button class="btn" id="set">Set as Wallpaper</button></div></div>
@@ -275,8 +275,9 @@ function read(t,u){
   applyView('reader');
 }
 /* ---------- wallpaper categories: All / Beauty / Nature / Action / Romantic / Desktop ---------- */
-const CATS=['All','Beauty','Nature','Action','Romantic','Desktop'];
+const CATS=['All','Personalised','Beauty','Nature','Action','Romantic','Desktop'];
 function appCat(w){
+  if(w.cat==='Personalised')return 'Personalised';
   if(w.cat==='Desktop'||w.wide)return 'Desktop';
   const t=(w.title+' '+w.cat+' '+w.name).toLowerCase();
   if(/romantic|couple|wedding/.test(t))return 'Romantic';
@@ -343,16 +344,18 @@ function setCat(c,el){
   render();
 }
 function render(){
+  const pb=$('persBanner'); if(pb)pb.style.display=(cat==='Personalised')?'block':'none';
   const token=++renderToken;
   const q=$('q').value.trim().toLowerCase();
   const all=W.filter(w=>match(w)&&w.title.toLowerCase().includes(q));
   const list=all.slice(0,shown);
   $('moreBtn').style.display=all.length>shown?'block':'none';
   $('grid').innerHTML=list.map(w=>
-    `<div class="card ${w.wide?'wide':''}" data-wp="${w.wp}"><img alt="" loading="lazy" decoding="async" ${pvCache[w.wp]?`src="${pvCache[w.wp]}"`:''}><div><b>${w.title}</b></div></div>`
+    `<div class="card ${w.wide?'wide':''}" data-wp="${w.wp}"><img alt="" loading="lazy" decoding="async" ${pvCache[w.wp]?`src="${pvCache[w.wp]}"`:''}><div><b>${w.title}</b></div>${appCat(w)==='Personalised'?'<div class="pers">Send your picture to get your donghua look<a class="wa" href="https://wa.me/966595380849?text=Hi%2C%20I%20want%20my%20donghua%20look%20wallpaper.%20Sending%20my%20picture." target="_blank" rel="noopener">💬 WhatsApp</a></div>':''}</div>`
   ).join('')||'No wallpapers found.';
   document.querySelectorAll('#grid .card').forEach(card=>{
     card.onclick=()=>openW(+card.dataset.wp);
+    const wa=card.querySelector('.wa'); if(wa)wa.onclick=e=>e.stopPropagation();
     const w=W.find(x=>x.wp===+card.dataset.wp);
     const img=card.querySelector('img');
     if(w&&!pvCache[w.wp]){
@@ -371,7 +374,8 @@ async function openW(id,fromHistory){
     depth++;history.pushState({view:'detail',wp:id,depth:depth},'','#wallpaper-'+id);
   }
   $('dtitle').textContent=cur.title;
-  $('dl').textContent='Download in HD';$('adDl').textContent=cur.wide?'▶ Watch ad to download 4K':'▶ Watch ad to download Full HD';
+  $('persDetail').style.display=(cur.cat==='Personalised')?'block':'none';
+  $('dl').textContent='Download in HD';$('adDl').textContent=(cur.wide||cur.cat==='Personalised')?'▶ Watch ad to download 4K':'▶ Watch ad to download Full HD';
   $('detail').style.display='block';
   $('detail').scrollTop=0;
   const img=$('dimg');img.removeAttribute('src');delete img.dataset.hd;
@@ -406,7 +410,7 @@ async function download(){
 async function downloadFull(){
   if(!cur)return;
   // Original file: desktop truly 3840x2160 (4K), portrait 1080x1920 (Full HD). No fake 4K claim.
-  alert(cur.wide?'Rewarded ad placeholder. Play Store version-e ad dekhle original 3840x2160 (4K) download hobe. Test version-e click korlei download hocche.':'Rewarded ad placeholder. Play Store version-e ad dekhle original 1080x1920 (Full HD) download hobe. Test version-e click korlei download hocche.');
+  alert(cur.wide?'Rewarded ad placeholder. Play Store version-e ad dekhle original 3840x2160 (4K) download hobe. Test version-e click korlei download hocche.':(cur.cat==='Personalised'?'Rewarded ad placeholder for 4K. Play Store version-e ad dekhle 4K version download hobe. Test version-e click korlei original 1080x1920 download hocche.':'Rewarded ad placeholder. Play Store version-e ad dekhle original 1080x1920 (Full HD) download hobe. Test version-e click korlei download hocche.'));
   return downloadSized(0,0,cur.wide?'-4k-3840x2160':'-fullhd-1080x1920',$('adDl'));
 }
 $('dl').onclick=download;
