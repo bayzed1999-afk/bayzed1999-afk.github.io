@@ -82,7 +82,7 @@ window.addEventListener('popstate',e=>{
 if(!location.hash)history.replaceState({view:'home',depth:0},'','#home');
 
 /* ---------- comics & stories ---------- */
-const comics=[['Forever Eighteen','PREMIUM • Season 1 • EP 20','forever-eighteen','forever-eighteen'],['Stopover','PREMIUM • EP 10','stopover','stopover'],['Level Up With Love','PREMIUM • Chapters 1-10','level-up-with-love','level-up-with-love'],
+const comics=[['Forever Eighteen','PREMIUM • Season 1 • EP 30','forever-eighteen','forever-eighteen'],['Stopover','PREMIUM • EP 10','stopover','stopover'],['Level Up With Love','PREMIUM • Chapters 1-10','level-up-with-love','level-up-with-love'],
 ['Zombie Earth Fantasy','Comic series • EP 27',SITE+'/novel/zombie-earth-fantasy/','zombie-earth-fantasy'],
 ['Hundred Days Fiancée','Comic series • EP 15',SITE+'/novel/hundred-days-fiancee/','hundred-days-fiancee'],
 ['The Island That Smiles Back','Comic series • EP 15',SITE+'/novel/the-island-that-smiles-back/','the-island-that-smiles-back'],
@@ -216,15 +216,15 @@ function openStopover(){
 }
 
 let feUnlocked={1:true,2:true,3:true,4:true,5:true};
-function feBlock(ep){return ep<=10?6:ep<=15?11:16}
-const FE_TITLES={1:'The Boy They Threw Away',2:'The Road Teaches First',3:'Power Has A Price',4:'The Boy Who Would Not Kneel',5:'The Banner on the Road',6:'Eighteen, Forever',7:'Everyone You Love Will Age',8:'The Girl In The Herb Garden',9:'How Much Should I Show?',10:'The Banner Returns',11:'The Heir Arrives',12:'The Needle Meant For Him',13:'The Palm He Held Back',14:'Poison Has A Name',15:'The Spring Behind the Stone',16:'The Hidden Spring',17:'The Price of Alliance',18:'Embers at the Gate',19:'The Night He Stopped Hiding',20:'The Name at the Gate'};
+function feBlock(ep){return 6+5*Math.floor((Math.max(ep,6)-6)/5)}
+const FE_TITLES={1:'The Boy They Threw Away',2:'The Road Teaches First',3:'Power Has A Price',4:'The Boy Who Would Not Kneel',5:'The Banner on the Road',6:'Eighteen, Forever',7:'Everyone You Love Will Age',8:'The Girl In The Herb Garden',9:'How Much Should I Show?',10:'The Banner Returns',11:'The Heir Arrives',12:'The Needle Meant For Him',13:'The Palm He Held Back',14:'Poison Has A Name',15:'The Spring Behind the Stone',16:'The Hidden Spring',17:'The Price of Alliance',18:'Embers at the Gate',19:'The Night He Stopped Hiding',20:'The Name at the Gate',21:'The Name He Refused',22:'The Price of a Surname',23:'What the Poison Left',24:'A Mountain in the Dantian',25:'Foundation',26:'The Girl Who Protected Him',27:'Emerald Petals',28:'Inner Sect',29:'The Summons',30:'The Gate of Falling Stars'};
 async function openFEEp(ep){
   if(ep>=6&&!blockUnlocked('forever-eighteen',feBlock(ep))){ var b=feBlock(ep); $('rbody').innerHTML='<p>⭐ Premium episodes</p><button class="btn" onclick="unlockFE('+ep+')">▶ Watch an ad to unlock Episodes '+b+'-'+(b+4)+'</button><p style="opacity:.8">One short ad unlocks the next 5 episodes on this device.</p>'; return; }
   $('rbody').textContent='Loading episode...';
   try{ await loadScript(SITE+'/novel/forever-eighteen/episode-'+ep+'/pages.js'); const pages=window['FE_EP'+ep]||[];
     $('rbody').innerHTML='<h3>Episode '+ep+' — '+FE_TITLES[ep]+'</h3>'+pages.map(src=>'<img src="'+src+'" style="width:100%;display:block;margin:0 auto;background:#070b16">').join('')
       +'<p>'+(ep>1?'<button class="btn" onclick="openFEEp('+(ep-1)+')">← Episode '+(ep-1)+'</button> ':'')
-      +(ep<20?'<button class="btn" onclick="openFEEp('+(ep+1)+')">Episode '+(ep+1)+' →</button>':'')+'</p>';
+      +(ep<30?'<button class="btn" onclick="openFEEp('+(ep+1)+')">Episode '+(ep+1)+' →</button>':'')+'</p>';
   }catch(e){ $('rbody').textContent='Episode could not load. Please try again.'; }
 }
 async function unlockFE(ep){ var b=feBlock(ep); try{ await loadScript(SITE+'/assets/house-ad.js'); }catch(e){}
@@ -235,7 +235,7 @@ async function openFE(){
     if(window.FE_POSTER){const i=$('rimg');i.src=window.FE_POSTER;i.style.display='block';i.style.objectFit='contain';i.style.background='#070b16';i.style.width='100%';i.style.maxHeight='78vh';}
   }catch(e){}
   $('epNav').innerHTML='<span class="chip" style="background:#fbbf24;color:#451a03;font-weight:800">⭐ PREMIUM • Season 1</span>';
-  $('epBtns').innerHTML=Array.from({length:20},(_,i)=>'<button class="chip" onclick="openFEEp('+(i+1)+')">'+((i+1<=5||blockUnlocked('forever-eighteen',feBlock(i+1)))?'EP '+(i+1):'🔒 EP '+(i+1))+'</button>').join('');
+  $('epBtns').innerHTML=Array.from({length:30},(_,i)=>'<button class="chip" onclick="openFEEp('+(i+1)+')">'+((i+1<=5||blockUnlocked('forever-eighteen',feBlock(i+1)))?'EP '+(i+1):'🔒 EP '+(i+1))+'</button>').join('');
   $('rbody').innerHTML='<p>Episodes 1-5 free. Watch an ad to unlock the next 5 episodes.</p>';
 }
 let luUnlocked={1:true,2:true,3:true,4:true,5:true};
