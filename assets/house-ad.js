@@ -27,7 +27,8 @@
     return h}
   function isUnlocked(s,b){try{if(localStorage.getItem(key(s,b))==='1')return true}catch(e){}
     return highest(s)>=b+4}
-  function watch(series,block,label,onDone){
+  function track(ev,series,block){try{if(window.gtag)gtag('event',ev,{surface:'website',ad_type:'house',series:series,block:block})}catch(e){}}
+  function watch(series,block,label,onDone){track('ad_start',series,block);
     /* Stay exactly where the reader was: remember scroll position before the
        ad, and restore it after unlock renders (gate hides + pages load change
        page height, which otherwise throws the reader back to the top). */
@@ -62,7 +63,7 @@
       if(!document.hidden&&!done&&v.paused&&v.currentTime>0&&!v.ended)v.play().catch(function(){}); });
     function finish(){ if(done)return; done=true;
       remember(series,block);
-      ov.remove(); if(onDone)onDone();
+      ov.remove(); track('ad_complete',series,block); if(onDone)onDone();
       /* Render in place: keep restoring the saved position while episode
          pages/images load and page height settles; stop the moment the
          reader scrolls/touches themselves. */
