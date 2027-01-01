@@ -44,7 +44,7 @@ input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:10px}
 </main>
 <div id="detail"><button class="chip" onclick="goBack()">← Back</button><h2 id="dtitle"></h2><img id="dimg" alt=""><div class="persdetail" id="persDetail"><p>Send your picture to get your donghua look</p><a class="wa" href="https://wa.me/966595380849?text=Hi%2C%20I%20want%20my%20donghua%20look%20wallpaper.%20Sending%20my%20picture." target="_blank" rel="noopener">💬 Send on WhatsApp</a></div>
 <div class="row"><button class="btn" id="dl">Download in HD</button>
-<button class="gold" id="adDl" onclick="downloadFull()">▶ Watch ad to download Full HD</button>
+<button class="gold" id="adDl" onclick="downloadFull()">▶ Watch ad · Download in 4K</button>
 <button class="btn" id="set">Set as Wallpaper</button></div></div>
 <nav><button data-s="comics" onclick="show('comics')">📚 Comics</button><button data-s="wallpapers" onclick="show('wallpapers')">🌸 Wallpapers</button><button data-s="stories" onclick="show('stories')">👻 Stories</button></nav>
 <script>
@@ -374,7 +374,9 @@ async function openW(id,fromHistory){
   }
   $('dtitle').textContent=cur.title;
   $('persDetail').style.display=(cur.cat==='Personalised')?'block':'none';
-  $('dl').textContent='Download in HD';$('adDl').textContent=cur.wide?'▶ Watch ad to download 4K':'▶ Watch ad to download Full HD';
+  $('dl').textContent='Download in HD';
+  $('adDl').style.display=cur.q4?'':'none';
+  $('adDl').textContent=q4Unlocked(cur.wp)?'Download in 4K':'▶ Watch ad · Download in 4K';
   $('detail').style.display='block';
   $('detail').scrollTop=0;
   const img=$('dimg');img.removeAttribute('src');delete img.dataset.hd;
@@ -400,21 +402,37 @@ async function downloadSized(maxW,maxH,suffix,btn){
   }catch(e){alert('Download holo na, abar try koro.');}
   finally{btn.disabled=false;btn.textContent=label;}
 }
+function q4Unlocked(wp){try{if(localStorage.getItem('mridha-4k-'+wp)==='1')return true}catch(e){}return document.cookie.indexOf('mridha_4k_'+wp+'=1')>=0}
 async function download(){
   if(!cur)return;
-  mtTrack('hd_download',{surface:'app',wallpaper:cur.name,quality:cur.wide?'hd_1920x1080':'hd_720x1280'});
-  // Free = HD: portrait 720x1280, desktop 1920x1080
+  mtTrack('hd_download',{surface:'app',wallpaper:cur.name,quality:cur.wide?'hd_1920x1080':'hd_1080x1920'});
+  // HD is FREE: portrait 1080x1920, desktop 1920x1080 (HD free / 4K house-ad rule)
   if(cur.wide)return downloadSized(1920,1080,'-hd-1920x1080',$('dl'));
-  return downloadSized(720,1280,'-hd-720x1280',$('dl'));
+  return downloadSized(1080,1920,'-hd-1080x1920',$('dl'));
+}
+async function save4K(){
+  mtTrack('4k_download',{surface:'app',wallpaper:cur.name,quality:cur.wide?'4k_3840x2160':'4k_2160x3840'});
+  const btn=$('adDl');btn.disabled=true;btn.textContent='Loading 4K...';
+  try{
+    let href;
+    if(cur.wide){href=await hd(cur);} // desktop src is the real 3840x2160 file
+    else{
+      await loadScript(`${SITE}/wallpapers/4k/q4-${cur.wp}.js`);
+      href=(window.Q4||{})[cur.wp];
+      if(!href)throw new Error('4K not found');
+    }
+    const a=document.createElement('a');a.href=href;
+    a.download=cur.name+'-4k-'+(cur.wide?'3840x2160':'2160x3840')+'.jpg';
+    document.body.appendChild(a);a.click();a.remove();
+  }catch(e){alert('Download holo na, abar try koro.');}
+  finally{btn.disabled=false;btn.textContent='Download in 4K';}
 }
 async function downloadFull(){
-  if(!cur)return;
-  mtTrack('ad_start',{surface:'app',ad_type:'rewarded_placeholder',wallpaper:cur.name,quality:cur.wide?'4k_3840x2160':'fullhd_1080x1920'});
-  // Original file: desktop truly 3840x2160 (4K), portrait 1080x1920 (Full HD). No fake 4K claim.
-  alert(cur.wide?'Rewarded ad placeholder. Play Store version-e ad dekhle original 3840x2160 (4K) download hobe. Test version-e click korlei download hocche.':'Rewarded ad placeholder. Play Store version-e ad dekhle original 1080x1920 (Full HD) download hobe. Test version-e click korlei download hocche.');
-  mtTrack('ad_complete',{surface:'app',ad_type:'rewarded_placeholder',wallpaper:cur.name});
-  mtTrack(cur.wide?'4k_download':'fullhd_download',{surface:'app',wallpaper:cur.name,quality:cur.wide?'4k_3840x2160':'fullhd_1080x1920'});
-  return downloadSized(0,0,cur.wide?'-4k-3840x2160':'-fullhd-1080x1920',$('adDl'));
+  if(!cur||!cur.q4)return;
+  if(q4Unlocked(cur.wp))return save4K();
+  try{ await loadScript(SITE+'/assets/house-ad.js'); }catch(e){}
+  if(window.HouseAdUnlock)HouseAdUnlock.watchKey('mridha-4k-'+cur.wp,'the 4K wallpaper',save4K,
+    {surface:'app',wallpaper:cur.name,quality:cur.wide?'4k_3840x2160':'4k_2160x3840'});
 }
 $('dl').onclick=download;
 $('set').onclick=async()=>{await download();alert('Downloaded. Now set it as wallpaper from your Gallery / Photos app. In the Android APK version this can be one tap.');};

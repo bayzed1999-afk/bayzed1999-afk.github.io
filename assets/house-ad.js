@@ -27,8 +27,16 @@
     return h}
   function isUnlocked(s,b){try{if(localStorage.getItem(key(s,b))==='1')return true}catch(e){}
     return highest(s)>=b+4}
-  function track(ev,series,block){try{if(window.gtag)gtag('event',ev,{surface:'website',ad_type:'house',series:series,block:block})}catch(e){}}
-  function watch(series,block,label,onDone){track('ad_start',series,block);
+  function track(ev,series,block,meta){try{if(window.gtag){var p={surface:(meta&&meta.surface)||'website',ad_type:'house',series:series,block:block};if(meta){for(var k in meta)p[k]=meta[k]}gtag('event',ev,p)}}catch(e){}}
+  /* Per-wallpaper 4K unlock (HD free / 4K house-ad rule): unlock is remembered
+     per wallpaper on this device/browser (localStorage + 1-year cookie). */
+  function isKeyUnlocked(k){try{if(localStorage.getItem(k)==='1')return true}catch(e){}
+    return document.cookie.indexOf(k.replace(/-/g,'_')+'=1')>=0}
+  function rememberKey(k){try{localStorage.setItem(k,'1')}catch(e){}
+    try{document.cookie=k.replace(/-/g,'_')+'=1;path=/;max-age=31536000;SameSite=Lax'}catch(e){}}
+  function watchKey(k,label,onDone,meta){watchInternal(k,0,label,onDone,{key:k,meta:meta})}
+  function watch(series,block,label,onDone){watchInternal(series,block,label,onDone,null)}
+  function watchInternal(series,block,label,onDone,custom){track('ad_start',series,block,custom&&custom.meta);
     /* Stay exactly where the reader was: remember scroll position before the
        ad, and restore it after unlock renders (gate hides + pages load change
        page height, which otherwise throws the reader back to the top). */
@@ -62,8 +70,8 @@
     document.addEventListener('visibilitychange',function(){
       if(!document.hidden&&!done&&v.paused&&v.currentTime>0&&!v.ended)v.play().catch(function(){}); });
     function finish(){ if(done)return; done=true;
-      remember(series,block);
-      ov.remove(); track('ad_complete',series,block); if(onDone)onDone();
+      if(custom&&custom.key)rememberKey(custom.key); else remember(series,block);
+      ov.remove(); track('ad_complete',series,block,custom&&custom.meta); if(onDone)onDone();
       /* Render in place: keep restoring the saved position while episode
          pages/images load and page height settles; stop the moment the
          reader scrolls/touches themselves. */
@@ -87,5 +95,6 @@
       s.onload=start; s.onerror=function(){c.textContent='Tap to retry'};
       document.head.appendChild(s); }
   }
-  window.HouseAdUnlock={isUnlocked:isUnlocked,watch:watch,highest:highest};
+  window.HouseAdUnlock={isUnlocked:isUnlocked,watch:watch,highest:highest,
+    isKeyUnlocked:isKeyUnlocked,watchKey:watchKey};
 })();
