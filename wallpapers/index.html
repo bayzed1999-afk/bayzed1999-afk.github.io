@@ -18,7 +18,7 @@ nav.main{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:1
 <div class="persbanner" id="persBanner"><b>✨ Personalised Donghua Look ✨</b><p>Send your picture to get your donghua look</p><a class="wa" href="https://wa.me/966595380849?text=Hi%2C%20I%20want%20my%20donghua%20look%20wallpaper.%20Sending%20my%20picture." target="_blank" rel="noopener">💬 Send on WhatsApp</a></div><div class="filters" id="filters"></div><div id="wpload"><div class="spin"></div>🌸 Please wait, wallpapers are loading…</div><div class="grid" id="grid"></div><div style="text-align:center;margin:24px"><button id="prev" style="background:#071a0e;color:#ecfdf5;border:1px solid #22c55e55;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer;margin-right:8px">← Previous</button><button id="more" style="background:#22c55e;color:#031007;border:0;border-radius:999px;padding:12px 28px;font-weight:800;cursor:pointer">Next →</button><p id="count" style="color:#a7c4b5;margin-top:8px"></p></div>
 <p class="note">Love anime stories? Read free comics &amp; stories on <a href="../">MridhaToon homepage</a> 📚</p>
 </main>
-<script src="wp-data.js?v=20270101hd4k"></script>
+<script src="wp-data.js?v=20270101r2"></script>
 <script>
 var g=document.getElementById('grid'),f=document.getElementById('filters');
 var cats=['All','Personalised','Donghua Goddess','Anime & Cute','Samurai & Boys','Our Characters','Ai Art','Desktop'];
@@ -49,7 +49,7 @@ window.dl4K=function(num,name,wide,btn){
   function go(href){var a=document.createElement('a');a.href=href;a.download='mridhatoon-'+name+'-4k-'+(wide?'3840x2160':'2160x3840')+'.jpg';document.body.appendChild(a);a.click();a.remove();btn.textContent='Download in 4K'}
   if(wide){var before=window.WALLPAPERS.length;
    loadScript('wp-'+(num<100?String(num).padStart(2,'0'):num)+'.js',function(){var src='';for(var i=window.WALLPAPERS.length-1;i>=before;i--){if(window.WALLPAPERS[i].src)src=window.WALLPAPERS[i].src}window.WALLPAPERS.length=before;go(src)})}
-  else loadScript('4k/q4-'+num+'.js',function(){go((window.Q4||{})[num])});}
+  else{var url='https://files.mridhatoon.com/q4-'+num+'.jpg';fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){go(URL.createObjectURL(b))}).catch(function(){window.open(url,'_blank');btn.textContent='Download in 4K'})}}
  if(q4Unlocked(num))return save4K();
  loadScript('../assets/house-ad.js',function(){
   if(window.HouseAdUnlock)HouseAdUnlock.watchKey('mridha-4k-'+num,'the 4K wallpaper',save4K,{surface:'website',wallpaper:name,quality:wide?'4k_3840x2160':'4k_2160x3840'});

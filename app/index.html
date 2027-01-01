@@ -417,9 +417,9 @@ async function save4K(){
     let href;
     if(cur.wide){href=await hd(cur);} // desktop src is the real 3840x2160 file
     else{
-      await loadScript(`${SITE}/wallpapers/4k/q4-${cur.wp}.js`);
-      href=(window.Q4||{})[cur.wp];
-      if(!href)throw new Error('4K not found');
+      const url='https://files.mridhatoon.com/q4-'+cur.wp+'.jpg';
+      try{const r=await fetch(url);if(!r.ok)throw 0;href=URL.createObjectURL(await r.blob());}
+      catch(e){window.open(url,'_blank');return;}
     }
     const a=document.createElement('a');a.href=href;
     a.download=cur.name+'-4k-'+(cur.wide?'3840x2160':'2160x3840')+'.jpg';
