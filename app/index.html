@@ -274,9 +274,10 @@ function read(t,u){
   applyView('reader');
 }
 /* ---------- wallpaper categories: All / Beauty / Nature / Action / Romantic / Desktop ---------- */
-const CATS=['All','Personalised','Beauty','Nature','Action','Romantic','Desktop'];
+const CATS=['All','Personalised','Tattoo','Beauty','Nature','Action','Romantic','Desktop'];
 function appCat(w){
   if(w.cat==='Personalised')return 'Personalised';
+  if(w.cat==='Tattoo')return 'Tattoo';
   if(w.cat==='Desktop'||w.wide)return 'Desktop';
   const t=(w.title+' '+w.cat+' '+w.name).toLowerCase();
   if(/romantic|couple|wedding/.test(t))return 'Romantic';
