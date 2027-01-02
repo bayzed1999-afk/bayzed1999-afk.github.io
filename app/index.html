@@ -329,7 +329,9 @@ async function hd(w){
 async function init(){
   try{
     await loadScript(SITE+'/wallpapers/wp-data.js?v='+Date.now());
-    W=[...window.WALLPAPERS].sort((a,b)=>((b.batch||0)-(a.batch||0))||((a.pos||0)-(b.pos||0))||(b.wp-a.wp));
+    /* Tattoo wallpapers go last in the default grid (Bayzed 2027-01-02):
+       visitors should not see them first; Tattoo tab still shows them. */
+    W=[...window.WALLPAPERS].sort((a,b)=>((appCat(a)==='Tattoo'?1:0)-(appCat(b)==='Tattoo'?1:0))||((b.batch||0)-(a.batch||0))||((a.pos||0)-(b.pos||0))||(b.wp-a.wp));
     $('chips').innerHTML=CATS.map(c=>`<button class="chip ${c==='All'?'on':''}" data-c="${c}">${c}</button>`).join('');
     document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>setCat(b.dataset.c,b));
     render();
