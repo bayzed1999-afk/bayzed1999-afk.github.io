@@ -56,9 +56,14 @@ window.dl4K=function(num,name,wide,btn){
  loadScript('../assets/house-ad.js',function(){
   if(window.HouseAdUnlock)HouseAdUnlock.watchKey('mridha-4k-'+num,'the 4K wallpaper',save4K,{surface:'website',wallpaper:name,quality:wide?'4k_3840x2160':'4k_2160x3840'});
   else btn.textContent='▶ Watch ad · Download in 4K';});};
-var cur='All',PAGE=18,page=Math.max(1,parseInt(new URLSearchParams(location.search).get('page')||'1',10)||1);
+var _qs=new URLSearchParams(location.search),_hashCat=decodeURIComponent((location.hash.match(/cat=([^&]+)/)||[])[1]||'');
+var cur=_qs.get('cat')||_hashCat||localStorage.getItem('mt-wp-cat')||'All';if(cats.indexOf(cur)<0)cur='All';
+var PAGE=18,page=Math.max(1,parseInt(_qs.get('page')||localStorage.getItem('mt-wp-page')||'1',10)||1);
+var _restoreScroll=parseInt(sessionStorage.getItem('mt-wp-scroll')||localStorage.getItem('mt-wp-scroll')||'0',10)||0;
+function wpPersist(){try{localStorage.setItem('mt-wp-cat',cur);localStorage.setItem('mt-wp-page',page)}catch(e){}var u=new URL(location.href);u.searchParams.set('cat',cur);u.searchParams.set('page',page);u.hash='cat='+encodeURIComponent(cur);history.replaceState({},'',u)}
+addEventListener('scroll',function(){try{sessionStorage.setItem('mt-wp-scroll',scrollY);localStorage.setItem('mt-wp-scroll',scrollY)}catch(e){}},{passive:true});
 function list(){return window.WALLPAPERS.filter(function(w){return cur==='All'?catOf(w)!=='Desktop':catOf(w)===cur})}
-function wpShow(){var e=document.getElementById('wpload');if(e)e.style.display='block'}function wpHide(){var e=document.getElementById('wpload');if(e)e.style.display='none'}function render(c,keepPage){wpShow();cur=c;var isPers=(c==='Personalised');document.getElementById('persBanner').style.display=isPers?'block':'none';document.getElementById('dongEx').style.display=isPers?'block':'none';if(isPers&&!window.DONGHUA_EXAMPLE&&!window._dongLoading){window._dongLoading=1;var sc=document.createElement('script');sc.src='donghua-example.js?v=20270102';sc.onload=function(){document.querySelectorAll('[data-dong]').forEach(function(im){im.src=window.DONGHUA_EXAMPLE[im.dataset.dong]})};document.head.appendChild(sc)}else if(isPers&&window.DONGHUA_EXAMPLE){document.querySelectorAll('[data-dong]').forEach(function(im){if(!im.src)im.src=window.DONGHUA_EXAMPLE[im.dataset.dong]})}if(!keepPage)page=1;var L=list(),pages=Math.max(1,Math.ceil(L.length/PAGE));if(page>pages)page=pages;
+function wpShow(){var e=document.getElementById('wpload');if(e)e.style.display='block'}function wpHide(){var e=document.getElementById('wpload');if(e)e.style.display='none'}function render(c,keepPage){wpShow();cur=c;wpPersist();var isPers=(c==='Personalised');document.getElementById('persBanner').style.display=isPers?'block':'none';document.getElementById('dongEx').style.display=isPers?'block':'none';if(isPers&&!window.DONGHUA_EXAMPLE&&!window._dongLoading){window._dongLoading=1;var sc=document.createElement('script');sc.src='donghua-example.js?v=20270102';sc.onload=function(){document.querySelectorAll('[data-dong]').forEach(function(im){im.src=window.DONGHUA_EXAMPLE[im.dataset.dong]})};document.head.appendChild(sc)}else if(isPers&&window.DONGHUA_EXAMPLE){document.querySelectorAll('[data-dong]').forEach(function(im){if(!im.src)im.src=window.DONGHUA_EXAMPLE[im.dataset.dong]})}if(!keepPage)page=1;var L=list(),pages=Math.max(1,Math.ceil(L.length/PAGE));if(page>pages)page=pages;
  var slice=L.slice((page-1)*PAGE,page*PAGE);g.innerHTML='';
  slice.forEach(function(w){var d=document.createElement('div');d.className='card'+(w.wide?' wide':'');
   var thumb=w.hd?((window.TH||{})[w.name]||''): ((window.PV||{})[w.wp]||'');
@@ -66,18 +71,18 @@ function wpShow(){var e=document.getElementById('wpload');if(e)e.style.display='
   if(w.q4)dl+='<a class="dl4k" href="javascript:void(0)" onclick="dl4K('+w.wp+',\''+w.name+'\','+(w.wide?1:0)+',this)">'+(q4Unlocked(w.wp)?'Download in 4K':'▶ Watch ad · Download in 4K')+'</a>';
   d.innerHTML='<img loading="lazy" alt="'+w.title+' wallpaper" data-name="'+w.name+'" data-wp="'+(w.wp||'')+'" src="'+thumb+'"><div class="t">'+w.title+'</div><span class="cat">'+catOf(w)+'</span>'+dl+(catOf(w)==='Personalised'?'<div class="pers">Send your picture to get your donghua look<a class="wa" href="https://wa.me/966595380849?text=Hi%2C%20I%20want%20my%20donghua%20look%20wallpaper.%20Sending%20my%20picture." target="_blank" rel="noopener">💬 WhatsApp</a></div>':'');
   g.appendChild(d);});
- ensureThumbs(slice,function(){wpHide();slice.forEach(function(w){var im=g.querySelector('img[data-name="'+w.name+'"]');if(!im)return;if(w.hd){if(!im.src.startsWith('data:'))im.src=(window.TH||{})[w.name]||im.src}else if(w.wp){im.src=(window.PV||{})[w.wp]||im.src}})});
+ ensureThumbs(slice,function(){wpHide();if(_restoreScroll){var y=_restoreScroll;_restoreScroll=0;setTimeout(function(){scrollTo(0,y)},50)}slice.forEach(function(w){var im=g.querySelector('img[data-name="'+w.name+'"]');if(!im)return;if(w.hd){if(!im.src.startsWith('data:'))im.src=(window.TH||{})[w.name]||im.src}else if(w.wp){im.src=(window.PV||{})[w.wp]||im.src}})});
  document.getElementById('count').textContent='Page '+page+' of '+pages;
  document.getElementById('more').style.display=page>=pages?'none':'inline-block';
  document.getElementById('prev').style.display=page<=1?'none':'inline-block';}
-function go(d){page+=d;var u=new URL(location.href);u.searchParams.set('page',page);history.pushState({},'',u);
+function go(d){page+=d;var u=new URL(location.href);u.searchParams.set('cat',cur);u.searchParams.set('page',page);u.hash='cat='+encodeURIComponent(cur);history.pushState({},'',u);try{localStorage.setItem('mt-wp-page',page);sessionStorage.setItem('mt-wp-scroll',0);localStorage.setItem('mt-wp-scroll',0)}catch(e){}
  if(window.gtag)gtag('event','page_view',{page_location:u.href,page_title:document.title+' - Page '+page});
  render(cur,true);window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('more').onclick=function(){go(1)};
 document.getElementById('prev').onclick=function(){go(-1)};
-window.onpopstate=function(){page=Math.max(1,parseInt(new URLSearchParams(location.search).get('page')||'1',10)||1);render(cur,true)};
-cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c==='All')b.className='on';
- b.onclick=function(){f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render(c)};f.appendChild(b);});
-render('All',true);
+window.onpopstate=function(){var q=new URLSearchParams(location.search);page=Math.max(1,parseInt(q.get('page')||'1',10)||1);var c=q.get('cat')||cur;if(cats.indexOf(c)<0)c='All';f.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.textContent===c)});render(c,true)};
+cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c===cur)b.className='on';
+ b.onclick=function(){f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');try{sessionStorage.setItem('mt-wp-scroll',0);localStorage.setItem('mt-wp-scroll',0)}catch(e){}_restoreScroll=0;render(c);scrollTo(0,0)};f.appendChild(b);});
+render(cur,true);
 </script>
 <script src="../assets/lang.js?v=3" defer></script><footer style="border-top:1px solid #22c55e33;padding:28px 20px 90px;text-align:center;color:#a7c4b5"><b>MRIDHATOON</b> • By Bayzid Mridha<br><a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms</a> · <a href="../comics/">Comics</a> · <a href="../stories/">Stories</a><br>© 2026 MridhaToon — Bayzid Mridha</footer></body></html>

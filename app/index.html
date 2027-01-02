@@ -332,15 +332,16 @@ async function init(){
     /* Tattoo wallpapers go last in the default grid (Bayzed 2027-01-02):
        visitors should not see them first; Tattoo tab still shows them. */
     W=[...window.WALLPAPERS].sort((a,b)=>((appCat(a)==='Tattoo'?1:0)-(appCat(b)==='Tattoo'?1:0))||((b.batch||0)-(a.batch||0))||((a.pos||0)-(b.pos||0))||(b.wp-a.wp));
-    $('chips').innerHTML=CATS.map(c=>`<button class="chip ${c==='All'?'on':''}" data-c="${c}">${c}</button>`).join('');
+    try{const _c=localStorage.getItem('mt-wall-cat');if(_c&&CATS.includes(_c))cat=_c;shown=Math.max(18,parseInt(localStorage.getItem('mt-wall-shown')||'18',10)||18)}catch(e){}
+    $('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
     document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>setCat(b.dataset.c,b));
-    render();
+    render();try{const _st=JSON.parse(sessionStorage.getItem('mt-state')||'{}');if(_st.view==='wallpapers'&&_st.scroll)setTimeout(()=>scrollTo(0,_st.scroll),700)}catch(e){}
   }catch(e){
     $('grid').innerHTML='Wallpapers load holo na. Internet check kore abar khulo.';
   }
 }
 function setCat(c,el){
-  cat=c;shown=18;
+  cat=c;shown=18;try{localStorage.setItem('mt-wall-cat',c);localStorage.setItem('mt-wall-shown',shown);sessionStorage.setItem('mt-state',JSON.stringify(Object.assign(JSON.parse(sessionStorage.getItem('mt-state')||'{}'),{view:'wallpapers',wallCat:c,scroll:0})))}catch(e){}
   document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('on'));
   if(el)el.classList.add('on');
   render();
@@ -365,7 +366,7 @@ function render(){
     }
   });
 }
-function more(){shown+=18;render();}
+function more(){shown+=18;try{localStorage.setItem('mt-wall-shown',shown)}catch(e){}render();}
 $('q').oninput=()=>{if(last!=='wallpapers')show('wallpapers');shown=18;render();};
 
 /* ---------- detail + HD download ---------- */
